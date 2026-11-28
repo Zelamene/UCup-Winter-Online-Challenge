@@ -1,0 +1,155 @@
+{
+  "all_passed": true,
+  "factors": [
+    0.5,
+    2.0
+  ],
+  "frames": 3,
+  "manifest": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\manifest_rt_v2.json",
+  "results": [
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 1
+    },
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 1
+    },
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 2
+    },
+    {
+      "bits_valid": true,
+      "case": 1,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 2
+    },
+    {
+      "bits_valid": true,
+      "case": 5,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 5,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 8,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 8,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 10,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 10,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 10,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 1
+    },
+    {
+      "bits_valid": true,
+      "case": 10,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 1
+    },
+    {
+      "bits_valid": true,
+      "case": 11,
+      "extreme": "low",
+      "factor": 0.5,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    },
+    {
+      "bits_valid": true,
+      "case": 11,
+      "extreme": "high",
+      "factor": 2.0,
+      "frames": 3,
+      "pass": true,
+      "trajectory": 0
+    }
+  ]
+}

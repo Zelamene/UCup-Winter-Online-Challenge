@@ -1,0 +1,313 @@
+{
+  "all_passed": true,
+  "bootstrap_resamples": 1000,
+  "candidate_binary": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\final_rt_v2\\candidate.exe",
+  "frames": 100,
+  "max_regression": 3000.0,
+  "schedule_extremes": [
+    {
+      "case_index": 1,
+      "hard_bits_valid": true,
+      "log_multiplier": "low",
+      "max_abs_config_value": 2.975,
+      "pass": true
+    },
+    {
+      "case_index": 1,
+      "hard_bits_valid": true,
+      "log_multiplier": "high",
+      "max_abs_config_value": 11.9,
+      "pass": true
+    },
+    {
+      "case_index": 5,
+      "hard_bits_valid": true,
+      "log_multiplier": "low",
+      "max_abs_config_value": 4.6875,
+      "pass": true
+    },
+    {
+      "case_index": 5,
+      "hard_bits_valid": true,
+      "log_multiplier": "high",
+      "max_abs_config_value": 18.75,
+      "pass": true
+    },
+    {
+      "case_index": 8,
+      "hard_bits_valid": true,
+      "log_multiplier": "low",
+      "max_abs_config_value": 4.6875,
+      "pass": true
+    },
+    {
+      "case_index": 8,
+      "hard_bits_valid": true,
+      "log_multiplier": "high",
+      "max_abs_config_value": 18.75,
+      "pass": true
+    },
+    {
+      "case_index": 10,
+      "hard_bits_valid": true,
+      "log_multiplier": "low",
+      "max_abs_config_value": 2.975,
+      "pass": true
+    },
+    {
+      "case_index": 10,
+      "hard_bits_valid": true,
+      "log_multiplier": "high",
+      "max_abs_config_value": 11.9,
+      "pass": true
+    },
+    {
+      "case_index": 11,
+      "hard_bits_valid": true,
+      "log_multiplier": "low",
+      "max_abs_config_value": 4.6875,
+      "pass": true
+    },
+    {
+      "case_index": 11,
+      "hard_bits_valid": true,
+      "log_multiplier": "high",
+      "max_abs_config_value": 18.75,
+      "pass": true
+    }
+  ],
+  "seed": 6060,
+  "snr_cases": [
+    {
+      "candidate_errors": 2284,
+      "case_index": 1,
+      "gain": 1915.6319432944292,
+      "gain_ci_95": [
+        232.17475236720094,
+        4362.616190800691
+      ],
+      "k": 324,
+      "n": 648,
+      "offset_db": -0.3,
+      "pass": true,
+      "snr": 5.7,
+      "v17_errors": 2387
+    },
+    {
+      "candidate_errors": 1204,
+      "case_index": 1,
+      "gain": 3231.3489162274054,
+      "gain_ci_95": [
+        -289.8955394505498,
+        7342.08292384825
+      ],
+      "k": 324,
+      "n": 648,
+      "offset_db": 0.0,
+      "pass": true,
+      "snr": 6.0,
+      "v17_errors": 1297
+    },
+    {
+      "candidate_errors": 821,
+      "case_index": 1,
+      "gain": 5179.857561959187,
+      "gain_ci_95": [
+        925.9663873789352,
+        11660.329338599608
+      ],
+      "k": 324,
+      "n": 648,
+      "offset_db": 0.3,
+      "pass": true,
+      "snr": 6.3,
+      "v17_errors": 925
+    },
+    {
+      "candidate_errors": 2131,
+      "case_index": 5,
+      "gain": 385.5010201403056,
+      "gain_ci_95": [
+        -1964.6722342868131,
+        2462.0422803434867
+      ],
+      "k": 864,
+      "n": 1296,
+      "offset_db": -0.3,
+      "pass": true,
+      "snr": 8.7,
+      "v17_errors": 2150
+    },
+    {
+      "candidate_errors": 1307,
+      "case_index": 5,
+      "gain": 4807.7268203892745,
+      "gain_ci_95": [
+        2158.5415047641045,
+        7248.129964951338
+      ],
+      "k": 864,
+      "n": 1296,
+      "offset_db": 0.0,
+      "pass": true,
+      "snr": 9.0,
+      "v17_errors": 1460
+    },
+    {
+      "candidate_errors": 858,
+      "case_index": 5,
+      "gain": 2027.2403884523374,
+      "gain_ci_95": [
+        -1672.4731100345277,
+        5888.746027523953
+      ],
+      "k": 864,
+      "n": 1296,
+      "offset_db": 0.3,
+      "pass": true,
+      "snr": 9.3,
+      "v17_errors": 899
+    },
+    {
+      "candidate_errors": 3102,
+      "case_index": 8,
+      "gain": 2290.5959182700026,
+      "gain_ci_95": [
+        301.9214111340792,
+        4272.24474537333
+      ],
+      "k": 1296,
+      "n": 1944,
+      "offset_db": -0.3,
+      "pass": true,
+      "snr": 8.7,
+      "v17_errors": 3270
+    },
+    {
+      "candidate_errors": 2004,
+      "case_index": 8,
+      "gain": 2668.573251899361,
+      "gain_ci_95": [
+        351.596065706556,
+        4939.620087430011
+      ],
+      "k": 1296,
+      "n": 1944,
+      "offset_db": 0.0,
+      "pass": true,
+      "snr": 9.0,
+      "v17_errors": 2131
+    },
+    {
+      "candidate_errors": 1195,
+      "case_index": 8,
+      "gain": 5521.194237558026,
+      "gain_ci_95": [
+        1889.9366306246434,
+        9251.012536503407
+      ],
+      "k": 1296,
+      "n": 1944,
+      "offset_db": 0.3,
+      "pass": true,
+      "snr": 9.3,
+      "v17_errors": 1357
+    },
+    {
+      "candidate_errors": 13007,
+      "case_index": 10,
+      "gain": 973.9803253683203,
+      "gain_ci_95": [
+        -438.81239017069345,
+        2614.3078035424132
+      ],
+      "k": 1944,
+      "n": 3888,
+      "offset_db": -0.3,
+      "pass": true,
+      "snr": 5.7,
+      "v17_errors": 13302
+    },
+    {
+      "candidate_errors": 3678,
+      "case_index": 10,
+      "gain": 2478.4222281954135,
+      "gain_ci_95": [
+        -3926.707899250528,
+        8996.069033267719
+      ],
+      "k": 1944,
+      "n": 3888,
+      "offset_db": 0.0,
+      "pass": true,
+      "snr": 6.0,
+      "v17_errors": 3894
+    },
+    {
+      "candidate_errors": 1310,
+      "case_index": 10,
+      "gain": 13217.166578681761,
+      "gain_ci_95": [
+        5292.328224810623,
+        22163.041786860595
+      ],
+      "k": 1944,
+      "n": 3888,
+      "offset_db": 0.3,
+      "pass": true,
+      "snr": 6.3,
+      "v17_errors": 1776
+    },
+    {
+      "candidate_errors": 6095,
+      "case_index": 11,
+      "gain": 1998.3089903091022,
+      "gain_ci_95": [
+        560.8618596871493,
+        3514.5706382873577
+      ],
+      "k": 2592,
+      "n": 3888,
+      "offset_db": -0.3,
+      "pass": true,
+      "snr": 8.7,
+      "v17_errors": 6382
+    },
+    {
+      "candidate_errors": 3882,
+      "case_index": 11,
+      "gain": 3367.6434112375136,
+      "gain_ci_95": [
+        1553.770577483593,
+        5354.023091569778
+      ],
+      "k": 2592,
+      "n": 3888,
+      "offset_db": 0.0,
+      "pass": true,
+      "snr": 9.0,
+      "v17_errors": 4195
+    },
+    {
+      "candidate_errors": 2473,
+      "case_index": 11,
+      "gain": 4626.6474028386,
+      "gain_ci_95": [
+        2380.0546279629693,
+        7131.42535350566
+      ],
+      "k": 2592,
+      "n": 3888,
+      "offset_db": 0.3,
+      "pass": true,
+      "snr": 9.3,
+      "v17_errors": 2751
+    }
+  ],
+  "snr_offsets": [
+    -0.3,
+    0.0,
+    0.3
+  ],
+  "v17_binary": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\v19.exe"
+}

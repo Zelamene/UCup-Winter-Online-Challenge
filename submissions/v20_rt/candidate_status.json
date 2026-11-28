@@ -1,0 +1,23 @@
+{
+  "status": "ready_for_approval",
+  "judge_status": "not_submitted",
+  "base": "v19",
+  "base_judge_score": 2081900,
+  "changed_cases": [1, 5, 8, 10, 11],
+  "unchanged_cases": [2, 3, 4, 6, 7, 9, 12],
+  "submitted": false,
+  "approval_required": true,
+  "judge_score": null,
+  "projected_score_range": [2100936, 2101097],
+  "final_gate": "submissions/v20_rt/final_gate.json",
+  "final_gate_all_passed": true,
+  "gate_total_gains": {
+    "2024": 19036.278,
+    "31337": 19197.781
+  },
+  "combo_gates_all_passed": true,
+  "fresh_seed_6060_all_passed": true,
+  "source_sha256": "0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF",
+  "source_bytes": 47323,
+  "public_output_sha256": "1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A"
+}

@@ -1,0 +1,85 @@
+{
+  "all_passed": true,
+  "bootstrap_seed": 5150,
+  "cache_dir": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\baseline_cache_v19",
+  "candidate": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\manifest_rt_v2.json",
+  "differing_cases": [
+    5,
+    8,
+    11
+  ],
+  "min_gain": 1000.0,
+  "reference": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\manifest_t_only.json",
+  "results": [
+    {
+      "cases": [
+        {
+          "candidate_errors": 12731,
+          "case": 5,
+          "gain": 3668.132,
+          "reference_errors": 13853,
+          "seed": 2024
+        },
+        {
+          "candidate_errors": 19110,
+          "case": 8,
+          "gain": 2685.533,
+          "reference_errors": 20329,
+          "seed": 2024
+        },
+        {
+          "candidate_errors": 36769,
+          "case": 11,
+          "gain": 3102.731,
+          "reference_errors": 39492,
+          "seed": 2024
+        }
+      ],
+      "elapsed_s": 560.983,
+      "frames": 1000,
+      "gain_ci_95": [
+        7930.177,
+        10956.314
+      ],
+      "min_gain": 1000.0,
+      "pass": true,
+      "seed": 2024,
+      "total_gain": 9456.396
+    },
+    {
+      "cases": [
+        {
+          "candidate_errors": 13106,
+          "case": 5,
+          "gain": 2595.062,
+          "reference_errors": 13913,
+          "seed": 31337
+        },
+        {
+          "candidate_errors": 18402,
+          "case": 8,
+          "gain": 2438.938,
+          "reference_errors": 19465,
+          "seed": 31337
+        },
+        {
+          "candidate_errors": 36315,
+          "case": 11,
+          "gain": 2872.329,
+          "reference_errors": 38798,
+          "seed": 31337
+        }
+      ],
+      "elapsed_s": 595.852,
+      "frames": 1000,
+      "gain_ci_95": [
+        6347.345,
+        9325.019
+      ],
+      "min_gain": 1000.0,
+      "pass": true,
+      "seed": 31337,
+      "total_gain": 7906.329
+    }
+  ]
+}
