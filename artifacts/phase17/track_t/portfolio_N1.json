@@ -1,0 +1,244 @@
+{
+  "best_single": {
+    "config": {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 2.6784,
+      "xi": 1.0
+    },
+    "flag": 0,
+    "name": "t2_v19_best",
+    "training_gain": 651.9235613720957
+  },
+  "candidate_count": 62,
+  "case": 1,
+  "final_gate": {
+    "fresh_seed": {
+      "candidate_errors": 4289,
+      "gain": 4661.7329680692055,
+      "gain_ci_95": [
+        2366.160388304892,
+        7183.530278253241
+      ],
+      "passed": true,
+      "reference_errors": 4775
+    },
+    "gate_seeds": [
+      {
+        "candidate_errors": 12711,
+        "frames": 1000,
+        "gain": 3852.2527016963577,
+        "gain_ci_95": [
+          2654.206433147328,
+          5186.627867462259
+        ],
+        "passed": true,
+        "reference_errors": 13890,
+        "seed": 2024
+      },
+      {
+        "candidate_errors": 11945,
+        "frames": 1000,
+        "gain": 4888.028279943799,
+        "gain_ci_95": [
+          3281.914326781819,
+          6479.043837972811
+        ],
+        "passed": true,
+        "reference_errors": 13368,
+        "seed": 31337
+      }
+    ],
+    "minimum_gain": 3852.2527016963577,
+    "robustness": [
+      {
+        "candidate_errors": 2429,
+        "gain": 1338.0215398134023,
+        "offset_db": -0.3,
+        "passed": true,
+        "reference_errors": 2505,
+        "snr": 5.7
+      },
+      {
+        "candidate_errors": 1473,
+        "gain": 4558.055249267345,
+        "offset_db": 0.0,
+        "passed": true,
+        "reference_errors": 1636,
+        "snr": 6.0
+      },
+      {
+        "candidate_errors": 737,
+        "gain": 6246.207222553639,
+        "offset_db": 0.3,
+        "passed": true,
+        "reference_errors": 851,
+        "snr": 6.3
+      }
+    ]
+  },
+  "fresh_seed": {
+    "frames": 300,
+    "reference": {},
+    "seed": 6060,
+    "v19": {
+      "candidate_errors": 4289,
+      "gain": 4661.7329680692055,
+      "gain_ci_95": [
+        2366.160388304892,
+        7183.530278253241
+      ],
+      "reference_errors": 4775
+    }
+  },
+  "gate_passed": true,
+  "gate_seeds": [
+    {
+      "frames": 1000,
+      "reference": {},
+      "seed": 2024,
+      "v19": {
+        "candidate_errors": 12711,
+        "gain": 3852.2527016963577,
+        "gain_ci_95": [
+          2654.206433147328,
+          5186.627867462259
+        ],
+        "reference_errors": 13890
+      }
+    },
+    {
+      "frames": 1000,
+      "reference": {},
+      "seed": 31337,
+      "v19": {
+        "candidate_errors": 11945,
+        "gain": 4888.028279943799,
+        "gain_ci_95": [
+          3281.914326781819,
+          6479.043837972811
+        ],
+        "reference_errors": 13368
+      }
+    }
+  ],
+  "history": [
+    {
+      "gain": 651.9235613720957,
+      "select_unclipped": [
+        0
+      ],
+      "selected": [
+        "t2_v19_best"
+      ],
+      "step": 0,
+      "trajectory_count": 1
+    },
+    {
+      "added": "v19_base",
+      "added_select_unclipped": 0,
+      "gain": 2031.8294008497905,
+      "select_unclipped": [
+        0,
+        0
+      ],
+      "selected": [
+        "t2_v19_best",
+        "v19_base"
+      ],
+      "step": 1,
+      "trajectory_count": 2
+    },
+    {
+      "best_next_gain": 2412.7412886293896,
+      "best_next_name": "tau0.8_pg0.2_clip0.7_dt0.85",
+      "best_next_select_unclipped": 0,
+      "gain": 2031.8294008497905,
+      "min_add": 500.0,
+      "select_unclipped": [
+        0,
+        0
+      ],
+      "selected": [
+        "t2_v19_best",
+        "v19_base"
+      ],
+      "step": 2,
+      "stopped": true,
+      "trajectory_count": 2
+    }
+  ],
+  "rule": "portfolio must gain >= +1500 over the best single trajectory on both gate seeds with CI low > 0",
+  "select_unclipped": 1,
+  "select_unclipped_flags": [
+    1,
+    1,
+    1
+  ],
+  "selected_names": [
+    "v19_base",
+    "tau0.8_pg0.1_clip0.7_dt1.15",
+    "t2_v19_best"
+  ],
+  "selected_trajectories": [
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 1,
+      "tau": 2.976,
+      "xi": 1.0
+    },
+    {
+      "beta": 0.317,
+      "clip": 1.9599999999999997,
+      "delta": 3.441,
+      "dt": 0.5405,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.1,
+      "pair_scale": 1.0,
+      "select_unclipped": 1,
+      "tau": 2.3808000000000002,
+      "xi": 1.0
+    },
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 1,
+      "tau": 2.6784,
+      "xi": 1.0
+    }
+  ],
+  "selection_note": "selected by exact final-gate bootstrap conventions on gate seeds, fresh seed, and all three SNR offsets",
+  "training_frames": 300,
+  "training_gain": 2031.8294008497905,
+  "training_seed": 911,
+  "variant_count": 124
+}

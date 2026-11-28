@@ -1,0 +1,233 @@
+{
+  "best_single": {
+    "config": {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.2,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 4.092,
+      "xi": 1.0
+    },
+    "flag": 0,
+    "name": "t2_tau_x1_25_best",
+    "training_gain": -989.131701726903
+  },
+  "candidate_count": 66,
+  "case": 7,
+  "fresh_seed": {
+    "frames": 300,
+    "reference": {
+      "candidate_errors": 6666,
+      "candidate_score": 164092.22103214258,
+      "gain": 5108.012676102051,
+      "gain_ci_95": [
+        1685.9284536137857,
+        9155.983369296882
+      ],
+      "reference_errors": 7498,
+      "reference_score": 158984.20835604053
+    },
+    "seed": 6060,
+    "v19": {
+      "candidate_errors": 6666,
+      "candidate_score": 164092.22103214258,
+      "gain": 909.0441280087107,
+      "gain_ci_95": [
+        -1100.2533387755095,
+        2921.2028176045183
+      ],
+      "reference_errors": 6807,
+      "reference_score": 163183.17690413387
+    }
+  },
+  "gate_passed": true,
+  "gate_seeds": [
+    {
+      "frames": 1000,
+      "reference": {
+        "candidate_errors": 23615,
+        "candidate_score": 161447.83150135557,
+        "gain": 3018.998181014089,
+        "gain_ci_95": [
+          1548.685675396784,
+          4693.0837887937705
+        ],
+        "reference_errors": 25315,
+        "reference_score": 158428.83332034148
+      },
+      "seed": 2024,
+      "v19": {
+        "candidate_errors": 23615,
+        "candidate_score": 161447.83150135557,
+        "gain": 633.5113917835406,
+        "gain_ci_95": [
+          -1134.1953320066234,
+          2516.0743051133272
+        ],
+        "reference_errors": 23962,
+        "reference_score": 160814.32010957203
+      }
+    },
+    {
+      "frames": 1000,
+      "reference": {
+        "candidate_errors": 24806,
+        "candidate_score": 159310.95255626182,
+        "gain": 4103.283372294973,
+        "gain_ci_95": [
+          2533.209106757212,
+          5781.621514123046
+        ],
+        "reference_errors": 27264,
+        "reference_score": 155207.66918396685
+      },
+      "seed": 31337,
+      "v19": {
+        "candidate_errors": 24806,
+        "candidate_score": 159310.95255626182,
+        "gain": 863.2439544009976,
+        "gain_ci_95": [
+          -562.9145656557455,
+          2372.722658913926
+        ],
+        "reference_errors": 25304,
+        "reference_score": 158447.70860186082
+      }
+    }
+  ],
+  "history": [
+    {
+      "gain": -989.131701726903,
+      "select_unclipped": [
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best"
+      ],
+      "step": 0,
+      "trajectory_count": 1
+    },
+    {
+      "added": "v19_base",
+      "added_select_unclipped": 0,
+      "gain": 2686.3060646644444,
+      "select_unclipped": [
+        0,
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best",
+        "v19_base"
+      ],
+      "step": 1,
+      "trajectory_count": 2
+    },
+    {
+      "added": "t2_v19_best",
+      "added_select_unclipped": 0,
+      "gain": 3604.510418463906,
+      "select_unclipped": [
+        0,
+        0,
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best",
+        "v19_base",
+        "t2_v19_best"
+      ],
+      "step": 2,
+      "trajectory_count": 3
+    },
+    {
+      "best_next_gain": 3604.510418463906,
+      "best_next_name": "tau0.8_pg0_clip0.7_dt0.85",
+      "best_next_select_unclipped": 0,
+      "gain": 3604.510418463906,
+      "min_add": 500.0,
+      "select_unclipped": [
+        0,
+        0,
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best",
+        "v19_base",
+        "t2_v19_best"
+      ],
+      "step": 3,
+      "stopped": true,
+      "trajectory_count": 3
+    }
+  ],
+  "rule": "portfolio must gain >= +1500 over the best single trajectory on both gate seeds with CI low > 0",
+  "select_unclipped": 0,
+  "select_unclipped_flags": [
+    0,
+    0,
+    0
+  ],
+  "selected_names": [
+    "t2_tau_x1_25_best",
+    "v19_base",
+    "t2_v19_best"
+  ],
+  "selected_trajectories": [
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.2,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 4.092,
+      "xi": 1.0
+    },
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 2.976,
+      "xi": 1.0
+    },
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.1,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 4.464,
+      "xi": 1.0
+    }
+  ],
+  "training_frames": 300,
+  "training_gain": 3604.510418463906,
+  "training_seed": 911,
+  "variant_count": 132
+}

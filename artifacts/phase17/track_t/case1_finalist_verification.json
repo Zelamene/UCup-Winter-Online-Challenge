@@ -1,0 +1,53 @@
+{
+  "all_match": true,
+  "checks": [
+    {
+      "baseline_match": true,
+      "check": "seed_2024_f1000",
+      "gain": 3852.3,
+      "portfolio_match": true
+    },
+    {
+      "baseline_match": true,
+      "check": "seed_31337_f1000",
+      "gain": 4888.0,
+      "portfolio_match": true
+    },
+    {
+      "baseline_match": true,
+      "check": "seed_6060_f300",
+      "gain": 4661.7,
+      "portfolio_match": true
+    },
+    {
+      "check": "snr_offset_-0.3",
+      "gain": 1338.0,
+      "portfolio_match": true
+    },
+    {
+      "check": "snr_offset_+0.0",
+      "gain": 4558.1,
+      "portfolio_match": true
+    },
+    {
+      "check": "snr_offset_+0.3",
+      "gain": 6246.2,
+      "portfolio_match": true
+    }
+  ],
+  "flags": [
+    1,
+    1,
+    1
+  ],
+  "names": [
+    "v19_base",
+    "tau0.8_pg0.1_clip0.7_dt1.15",
+    "t2_v19_best"
+  ],
+  "specs": [
+    "0{select_unclipped=1}",
+    "0{tau=2.3808000000000002,dt=0.54049999999999998,clip=1.9599999999999997,pair_gamma=0.10000000000000001,select_unclipped=1}",
+    "0{tau=2.6783999999999999,select_unclipped=1}"
+  ]
+}

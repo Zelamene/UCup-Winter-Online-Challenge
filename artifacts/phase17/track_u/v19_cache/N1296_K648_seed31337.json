@@ -1,0 +1,16 @@
+{
+  "array": "N1296_K648_seed31337.npy",
+  "binary": "artifacts\\phase17\\v19.exe",
+  "binary_sha256": "532e4ab5e36a6b96ebea8834998e00c653a601da7a8ff63fdd3876d5ac175a7c",
+  "k": 648,
+  "llr_sigma": "nominal",
+  "n": 1296,
+  "noise_scale": 1.00112,
+  "samples": 1000,
+  "score": 148101.91968075978,
+  "seconds": 35.176,
+  "seed": 31337,
+  "snr": 6.0,
+  "total_info_errors": 21407,
+  "total_wall_seconds": 40.187
+}

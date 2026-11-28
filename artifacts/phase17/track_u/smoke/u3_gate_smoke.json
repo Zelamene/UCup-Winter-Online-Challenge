@@ -1,0 +1,63 @@
+{
+  "all_passed": false,
+  "baseline": "artifacts/phase17/v19_cache copied from phase12-tap-tuning/artifacts/baseline_cache_v19 (compiled v19 binary)",
+  "checkpoint": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-u\\artifacts\\phase17\\smoke\\timing.pt",
+  "checkpoint_step": 0,
+  "ci_level": 0.95,
+  "frames": 1000,
+  "fresh_seed": 6060,
+  "min_gain": 2000.0,
+  "recommendation": "KILL track U",
+  "required_seeds": [
+    2024,
+    31337
+  ],
+  "results": [
+    {
+      "baseline_errors": 21732,
+      "baseline_score": 147447.530950891,
+      "candidate_errors": 21732,
+      "candidate_score": 147447.530950891,
+      "frames": 1000,
+      "gain": 0.0,
+      "gain_ci_95": [
+        0.0,
+        0.0
+      ],
+      "gate_passed": false,
+      "role": "required",
+      "seed": 2024
+    },
+    {
+      "baseline_errors": 21407,
+      "baseline_score": 148101.91968075978,
+      "candidate_errors": 21407,
+      "candidate_score": 148101.91968075978,
+      "frames": 1000,
+      "gain": 0.0,
+      "gain_ci_95": [
+        0.0,
+        0.0
+      ],
+      "gate_passed": false,
+      "role": "required",
+      "seed": 31337
+    },
+    {
+      "baseline_errors": 21293,
+      "baseline_score": 148333.8151775677,
+      "candidate_errors": 21293,
+      "candidate_score": 148333.8151775677,
+      "frames": 1000,
+      "gain": 0.0,
+      "gain_ci_95": [
+        0.0,
+        0.0
+      ],
+      "gate_passed": false,
+      "role": "fresh",
+      "seed": 6060
+    }
+  ],
+  "version": "phase17-u3"
+}

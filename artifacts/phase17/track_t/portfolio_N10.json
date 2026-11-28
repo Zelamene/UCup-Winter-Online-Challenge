@@ -1,0 +1,197 @@
+{
+  "best_single": {
+    "config": {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 4.092,
+      "xi": 1.0
+    },
+    "flag": 0,
+    "name": "t2_tau_x1_25_best",
+    "training_gain": 9570.666207583155
+  },
+  "candidate_count": 64,
+  "case": 10,
+  "fresh_seed": {
+    "frames": 300,
+    "reference": {
+      "candidate_errors": 11421,
+      "candidate_score": 170811.33837758887,
+      "gain": 7311.191850071482,
+      "gain_ci_95": [
+        4361.284906479899,
+        10571.901416763472
+      ],
+      "reference_errors": 13515,
+      "reference_score": 163500.14652751738
+    },
+    "seed": 6060,
+    "v19": {
+      "candidate_errors": 11421,
+      "candidate_score": 170811.33837758887,
+      "gain": 5473.328578781395,
+      "gain_ci_95": [
+        2213.7301396126177,
+        9132.425770928348
+      ],
+      "reference_errors": 12955,
+      "reference_score": 165338.00979880747
+    }
+  },
+  "gate_passed": true,
+  "gate_seeds": [
+    {
+      "frames": 1000,
+      "reference": {
+        "candidate_errors": 32949,
+        "candidate_score": 177085.40222693997,
+        "gain": 5875.247241297504,
+        "gain_ci_95": [
+          4382.96659658065,
+          7678.066155954807
+        ],
+        "reference_errors": 37722,
+        "reference_score": 171210.15498564247
+      },
+      "seed": 2024,
+      "v19": {
+        "candidate_errors": 32949,
+        "candidate_score": 177085.40222693997,
+        "gain": 5727.6298765834945,
+        "gain_ci_95": [
+          3821.781018130737,
+          7643.47084557656
+        ],
+        "reference_errors": 37594,
+        "reference_score": 171357.77235035648
+      }
+    },
+    {
+      "frames": 1000,
+      "reference": {
+        "candidate_errors": 31504,
+        "candidate_score": 179033.0561796213,
+        "gain": 6133.749000142503,
+        "gain_ci_95": [
+          4502.42469341598,
+          7798.621447834859
+        ],
+        "reference_errors": 36283,
+        "reference_score": 172899.30717947878
+      },
+      "seed": 31337,
+      "v19": {
+        "candidate_errors": 31504,
+        "candidate_score": 179033.0561796213,
+        "gain": 6403.423877278605,
+        "gain_ci_95": [
+          4354.977027291052,
+          8688.716894953775
+        ],
+        "reference_errors": 36509,
+        "reference_score": 172629.63230234268
+      }
+    }
+  ],
+  "history": [
+    {
+      "gain": 9570.666207583155,
+      "select_unclipped": [
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best"
+      ],
+      "step": 0,
+      "trajectory_count": 1
+    },
+    {
+      "added": "t2_v19_best",
+      "added_select_unclipped": 0,
+      "gain": 12021.66342034645,
+      "select_unclipped": [
+        0,
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best",
+        "t2_v19_best"
+      ],
+      "step": 1,
+      "trajectory_count": 2
+    },
+    {
+      "best_next_gain": 12021.66342034645,
+      "best_next_name": "tau0.8_pg0_clip0.7_dt0.85",
+      "best_next_select_unclipped": 0,
+      "gain": 12021.66342034645,
+      "min_add": 500.0,
+      "select_unclipped": [
+        0,
+        0
+      ],
+      "selected": [
+        "t2_tau_x1_25_best",
+        "t2_v19_best"
+      ],
+      "step": 2,
+      "stopped": true,
+      "trajectory_count": 2
+    }
+  ],
+  "rule": "portfolio must gain >= +1500 over the best single trajectory on both gate seeds with CI low > 0",
+  "select_unclipped": 0,
+  "select_unclipped_flags": [
+    0,
+    0
+  ],
+  "selected_names": [
+    "t2_tau_x1_25_best",
+    "t2_v19_best"
+  ],
+  "selected_trajectories": [
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.0,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 4.092,
+      "xi": 1.0
+    },
+    {
+      "beta": 0.317,
+      "clip": 2.8,
+      "delta": 3.441,
+      "dt": 0.47,
+      "energy_lambda": 1.0,
+      "g": 0.98,
+      "joint_pairs": 1,
+      "lambd": 1.0,
+      "pair_gamma": 0.2,
+      "pair_scale": 1.0,
+      "select_unclipped": 0,
+      "tau": 3.7199999999999998,
+      "xi": 1.0
+    }
+  ],
+  "training_frames": 200,
+  "training_gain": 12021.66342034645,
+  "training_seed": 911,
+  "variant_count": 128
+}

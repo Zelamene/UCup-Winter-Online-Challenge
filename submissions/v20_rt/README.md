@@ -1,6 +1,6 @@
 # v20 R+T - accepted-v19 based tuned K-spin portfolio
 
-Status: **ready for submission, not submitted**. Explicit approval is required before submission.
+Status: **approved for submission; user will submit manually**. Not submitted by the agent.
 
 Base: accepted v19 (`submissions/v19_kspin/`), judge score `2,081,900`.
 
@@ -61,4 +61,4 @@ All unchanged cases are byte-identical under `6060`.
 - Public case-9 SHA-256: `1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A`.
 - Source SHA-256: `0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF`.
 
-Track U was killed and is excluded. Status remains **ready, not submitted** until explicit approval is given.
+Track U was killed and is excluded. Submission was explicitly approved by the user; the user will submit `submission.cpp` manually. This package remains **not submitted by the agent**.

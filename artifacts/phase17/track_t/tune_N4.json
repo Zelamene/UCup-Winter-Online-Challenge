@@ -1,0 +1,19 @@
+{
+  "baseline": "artifacts/baseline_cache_v19",
+  "case": 4,
+  "llr_sigma": "nominal",
+  "noise_scale": 1.00112,
+  "t3": {
+    "best_single_name": "v19_base",
+    "best_single_select_unclipped": 0,
+    "candidate_count": 61,
+    "case": 4,
+    "gate_passed": false,
+    "selected_names": [
+      "v19_base"
+    ],
+    "training_gain": 0.0,
+    "trajectory_count": 1,
+    "variant_count": 122
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "array": "N1296_K864_seed6060.npy",
+  "binary": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\v19.exe",
+  "binary_sha256": "532e4ab5e36a6b96ebea8834998e00c653a601da7a8ff63fdd3876d5ac175a7c",
+  "k": 864,
+  "llr_sigma": "nominal",
+  "n": 1296,
+  "noise_scale": 1.00112,
+  "samples": 300,
+  "score": 178821.96450441476,
+  "seconds": 2.454,
+  "seed": 6060,
+  "snr": 9.0,
+  "total_info_errors": 4221,
+  "total_wall_seconds": 3.421
+}

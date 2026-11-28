@@ -290,7 +290,7 @@ Step 0 tooling:
 - The exporter now supports optional learned K-spin taps: per-step `g`, per-step `beta`, and parity-class `tau_cls`/`xi_cls`/`beta_cls`. These fields are emitted only when requested, and a v19 manifest still re-exports byte-identically (`tools/tests/test_export_unfold_taps.py`). Smoke-tuned exports compile under strict flags, pass the manifest validator, and match the exact numpy unrolled decoder bit-for-bit on both constant and varying tap schedules.
 - Track U **KILL**: the step-500 learned checkpoint loses by `-11,823.25` / `-10,415.68` on gate seeds `2024` / `31337`, with entirely negative CIs; fresh `6060` also loses by `-10,454.01`. Held-out error never beat exact v19 step 0, so segments 6–8 were skipped and no U case enters v20 (`artifacts/phase17/track_u/`).
 - `tools/phase17_build_manifest.py` now keeps bsb-only parameters out of kspin replacements; regression tests cover the mode switch (`f38e98e`).
-- `submissions/v20_rt/` is fully gated and ready for approval. It is **not submitted**; submission requires explicit user approval. No v21 source is submitted until its full checklist passes and submission is explicitly approved.
+- `submissions/v20_rt/` is fully gated and explicitly approved; the **user will submit manually** using `submission.cpp`. The agent did not submit. No v21 source is submitted until its full checklist passes and submission is explicitly approved.
 
 Official endgame rule (challenge home page): **the last three non-zero-scoring submissions**, not just the final one, undergo post-contest System Test. The last submission therefore still matters, but v19 will remain inside the three-submission window if the schedule is v19 → v20 → v21. Plan: submit v20 on Fri 4 Dec, submit v21 on Sun 6 Dec only if it is strictly better than v20, and make no further submission unless a v20/v21 regression is discovered; in that case resubmit the best accepted source last. This is robust whether the System Test ranking takes the best of the three or uses the latest one. Avoid submitting anything on 8 Dec unless it is the best known source.
 
@@ -318,7 +318,7 @@ Official endgame rule (challenge home page): **the last three non-zero-scoring s
 | v17 | `2,038,794` | `+14,797` vs v16 | accepted new best: joint Gray-pair coupling on cases 4, 7, 10 |
 | v18b | `2,051,900` | `+13,106` vs v17 | accepted new best: energy-selected tau/xi portfolios on cases 7, 10 |
 | v19 | `2,081,900` | `+30,000` vs v18b | accepted new best: eliminated-spin K-spin decoder on cases 1, 4, 7, 10 |
-| v20_rt | not submitted | `+19,036` / `+19,198` bench | fully gated R+T portfolios on cases 1, 5, 8, 10, 11; awaiting approval |
+| v20_rt | not submitted by agent | `+19,036` / `+19,198` bench | fully gated R+T portfolios on cases 1, 5, 8, 10, 11; approved, user will submit manually |
 
 Rate-level totals show where all durable progress came from:
 
