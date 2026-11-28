@@ -1,0 +1,60 @@
+{
+  "version": "v20",
+  "submission_label": "v20_rt",
+  "status": "Accepted",
+  "score": 2102884,
+  "delta_vs_v19": 20984,
+  "base": "v19",
+  "base_score": 2081900,
+  "changed_cases": [1, 5, 8, 10, 11],
+  "unchanged_cases": [2, 3, 4, 6, 7, 9, 12],
+  "submitted_by": "user",
+  "submission_method": "manual",
+  "agent_submitted": false,
+  "result_source": "user-reported accepted judge result",
+  "per_case": [
+    {"case": 1, "status": "Accepted", "score": 140701, "delta_vs_v19": 5175, "time_ms": 1598, "time_delta_vs_v19_ms": 698, "memory_mib": 4.2, "memory_delta_vs_v19_mib": 0.5},
+    {"case": 2, "status": "Accepted", "score": 177394, "delta_vs_v19": 0, "time_ms": 450, "time_delta_vs_v19_ms": 3, "memory_mib": 3.5, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 3, "status": "Accepted", "score": 185451, "delta_vs_v19": 0, "time_ms": 392, "time_delta_vs_v19_ms": -4, "memory_mib": 3.6, "memory_delta_vs_v19_mib": 0.1},
+    {"case": 4, "status": "Accepted", "score": 154670, "delta_vs_v19": 0, "time_ms": 1776, "time_delta_vs_v19_ms": -6, "memory_mib": 6.7, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 5, "status": "Accepted", "score": 182680, "delta_vs_v19": 2878, "time_ms": 704, "time_delta_vs_v19_ms": -235, "memory_mib": 6.7, "memory_delta_vs_v19_mib": -0.1},
+    {"case": 6, "status": "Accepted", "score": 183299, "delta_vs_v19": 0, "time_ms": 816, "time_delta_vs_v19_ms": -9, "memory_mib": 6.7, "memory_delta_vs_v19_mib": -0.1},
+    {"case": 7, "status": "Accepted", "score": 159042, "delta_vs_v19": 0, "time_ms": 4949, "time_delta_vs_v19_ms": -19, "memory_mib": 10.4, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 8, "status": "Accepted", "score": 186556, "delta_vs_v19": 2392, "time_ms": 1096, "time_delta_vs_v19_ms": -348, "memory_mib": 10.0, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 9, "status": "Accepted", "score": 184485, "delta_vs_v19": 0, "time_ms": 1270, "time_delta_vs_v19_ms": 2, "memory_mib": 10.0, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 10, "status": "Accepted", "score": 177359, "delta_vs_v19": 6903, "time_ms": 7821, "time_delta_vs_v19_ms": 2157, "memory_mib": 19.8, "memory_delta_vs_v19_mib": 0.3},
+    {"case": 11, "status": "Accepted", "score": 186223, "delta_vs_v19": 3636, "time_ms": 2461, "time_delta_vs_v19_ms": -748, "memory_mib": 19.4, "memory_delta_vs_v19_mib": 0.0},
+    {"case": 12, "status": "Accepted", "score": 185024, "delta_vs_v19": 0, "time_ms": 2841, "time_delta_vs_v19_ms": -16, "memory_mib": 19.4, "memory_delta_vs_v19_mib": 0.0}
+  ],
+  "per_case_note": "Scores, time costs, and memory costs are copied from the user-reported accepted judge result. Deltas are versus accepted v19 on the same 12 cases. Unchanged cases have identical scores; their small time/memory differences are judge measurement noise.",
+  "max_time_ms": 7821,
+  "total_time_ms": 26174,
+  "max_memory_mib": 19.8,
+  "rate_totals": {
+    "R=1/2": 631772,
+    "R=2/3": 732853,
+    "R=3/4": 738259
+  },
+  "rate_delta_vs_v19": {
+    "R=1/2": 12078,
+    "R=2/3": 8906,
+    "R=3/4": 0
+  },
+  "source_sha256": "0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF",
+  "source_bytes": 47323,
+  "public_case9_output_sha256": "1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A",
+  "pre_submission_projection": [2100936, 2101097],
+  "projection_error_low": 1787,
+  "projection_error_high": 1948,
+  "findings": [
+    "All 12 cases were accepted; total 2,102,884 is a new best and +20,984 over accepted v19.",
+    "All five changed cases gained: case 1 +5,175, case 5 +2,878, case 8 +2,392, case 10 +6,903, and case 11 +3,636.",
+    "All seven unchanged cases (2, 3, 4, 6, 7, 9, 12) kept their exact v19 scores, confirming byte-identical source was preserved.",
+    "Public case 9 remained unchanged at 184,485 and its output SHA-256 remained 1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A.",
+    "The official total was above the bench-implied projection range by +1,787 to +1,948; the 1,000-frame seed estimate was conservative.",
+    "Worst official runtime was 7,821 ms on case 10, up from 5,664 ms under v19 but far below the 120 s per-case limit; total judge time rose by 1,475 ms to 26,174 ms.",
+    "Peak memory was 19.8 MiB on case 10, essentially unchanged from v19's 19.5 MiB.",
+    "The official rate split is R=1/2 631,772 (+12,078), R=2/3 732,853 (+8,906), and R=3/4 738,259 (unchanged).",
+    "Track U was killed before submission and remains excluded; the accepted source uses only QAIA K-spin dynamics, at most three trajectories on any changed case, and at most 50 steps."
+  ]
+}

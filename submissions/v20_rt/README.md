@@ -1,12 +1,12 @@
-# v20 R+T - accepted-v19 based tuned K-spin portfolio
+# v20 R+T — accepted-v19 based tuned K-spin portfolio
 
-Status: **approved for submission; user will submit manually**. Not submitted by the agent.
+Status: **Accepted at `2,102,884`** (`+20,984` vs v19). Submitted manually by the user; the agent did not submit.
 
 Base: accepted v19 (`submissions/v19_kspin/`), judge score `2,081,900`.
 
 Changed cases: **1, 5, 8, 10, 11**. Cases 2, 3, 4, 6, 7, 9, and 12 are byte-identical to v19. Public case 9 is byte-identical and its output SHA-256 is unchanged.
 
-Bench-implied score range: `2,100,936` to `2,101,097` (v19 score plus the two 1,000-frame total gate gains). This is a projection, not a judge result.
+Bench-implied score range: `2,100,936` to `2,101,097` (v19 score plus the two 1,000-frame total gate gains). This was a projection, not a judge result; the official score came in `+1,787` to `+1,948` above it.
 
 ## Decoder
 
@@ -54,11 +54,48 @@ Evidence: `combo_gate.json` and `combo_vs_r.json`.
 
 All unchanged cases are byte-identical under `6060`.
 
+## Official judge result
+
+`judge_result.json` records the accepted scoreboard result reported by the user.
+
+| Case | Status | Score | Δ vs v19 | Time ms | Δ time vs v19 | Memory MiB |
+|---:|:---|---:|---:|---:|---:|---:|
+| 1 | Accepted | `140,701` | `+5,175` | `1,598` | `+698` | `4.2` |
+| 2 | Accepted | `177,394` | `0` | `450` | `+3` | `3.5` |
+| 3 | Accepted | `185,451` | `0` | `392` | `-4` | `3.6` |
+| 4 | Accepted | `154,670` | `0` | `1,776` | `-6` | `6.7` |
+| 5 | Accepted | `182,680` | `+2,878` | `704` | `-235` | `6.7` |
+| 6 | Accepted | `183,299` | `0` | `816` | `-9` | `6.7` |
+| 7 | Accepted | `159,042` | `0` | `4,949` | `-19` | `10.4` |
+| 8 | Accepted | `186,556` | `+2,392` | `1,096` | `-348` | `10.0` |
+| 9 | Accepted | `184,485` | `0` | `1,270` | `+2` | `10.0` |
+| 10 | Accepted | `177,359` | `+6,903` | `7,821` | `+2,157` | `19.8` |
+| 11 | Accepted | `186,223` | `+3,636` | `2,461` | `-748` | `19.4` |
+| 12 | Accepted | `185,024` | `0` | `2,841` | `-16` | `19.4` |
+
+| Rate | v19 total | v20 total | Δ |
+|---|---:|---:|---:|
+| `R=1/2` | `619,694` | `631,772` | `+12,078` |
+| `R=2/3` | `723,947` | `732,853` | `+8,906` |
+| `R=3/4` | `738,259` | `738,259` | `0` |
+| **Total** | **`2,081,900`** | **`2,102,884`** | **`+20,984`** |
+
+Findings:
+
+- All 12 cases were accepted, and v20 is the new best at `2,102,884`.
+- All five changed cases gained on the hidden judge: case 1 `+5,175`, case 5 `+2,878`, case 8 `+2,392`, case 10 `+6,903`, and case 11 `+3,636`.
+- All seven unchanged cases kept their exact v19 scores; their small time/memory differences are judge measurement noise, not source changes.
+- Public case 9 remained unchanged at `184,485` and its output SHA-256 is unchanged.
+- The official total was above the bench-implied projection by `+1,787` to `+1,948`; the 1,000-frame seed estimate was conservative.
+- Worst official runtime was `7,821 ms` on case 10, up from `5,664 ms` under v19 but far below the `120 s` per-case limit. Total judge time rose by `1,475 ms` to `26,174 ms`.
+- Peak memory was `19.8 MiB` on case 10, essentially unchanged from v19's `19.5 MiB`.
+- Track U was killed and remains excluded; the accepted source uses only QAIA K-spin dynamics, at most three trajectories on any changed case, and at most 50 steps.
+
 ## Limits and hashes
 
 - Source size: `47,323` bytes, under 512 KiB.
-- Worst estimated judge time: `6.125 s` on case 10, well under the `60 s` internal cap and `120 s` contest limit.
+- Pre-submission worst runtime estimate: `6.125 s`; official worst judge time: `7.821 s` on case 10, well under the `60 s` internal cap and `120 s` contest limit.
 - Public case-9 SHA-256: `1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A`.
 - Source SHA-256: `0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF`.
 
-Track U was killed and is excluded. Submission was explicitly approved by the user; the user will submit `submission.cpp` manually. This package remains **not submitted by the agent**.
+v20 is accepted and is the new base. No v21 source has been submitted.

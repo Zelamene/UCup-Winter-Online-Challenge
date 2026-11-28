@@ -17,10 +17,10 @@ Objective: increase the judge score beyond the current accepted best while keepi
 
 | Item | Value |
 |---|---:|
-| Best accepted | v19, `2,081,900` |
-| Last submitted | v19, `2,081,900` (`+30,000` vs v18b) |
-| Local candidate | none; v19 is accepted and is the new base |
-| Active decision | use v19 as the base for all future candidates; v18b remains the fallback |
+| Best accepted | v20_rt, `2,102,884` |
+| Last submitted | v20_rt, `2,102,884` (`+20,984` vs v19); user submitted manually |
+| Local candidate | none; v20 is accepted and is the new base |
+| Active decision | use v20 as the base for all future candidates; v19 is the immediate fallback and v18b the older fallback |
 | Public input dispatch | `N=1944, R=3/4, SNR≈10.3` (nearest configured `10.5`) |
 | Public BER, v8–v13c | `0.024784636` |
 | Public BER, v14 | `0.019216735` |
@@ -33,6 +33,9 @@ Objective: increase the judge score beyond the current accepted best while keepi
 | v19 per-case scores | `[135526,177394,185451,154670,179802,183299,159042,184164,184485,170456,182587,185024]` |
 | v19 judge runtime | `396–5,664ms` per case — well under the 2-minute limit |
 | v19 source | `46,677` bytes; SHA-256 `9A940D50831F1A2FAAE7E3BF9435E588259C5868BDC784EAF0FDE1516F2696B7` |
+| v20 per-case scores | `[140701,177394,185451,154670,182680,183299,159042,186556,184485,177359,186223,185024]` |
+| v20 judge runtime | `392–7,821ms` per case; total `26,174ms` — well under the 2-minute limit |
+| v20 source | `47,323` bytes; SHA-256 `0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF` |
 | Torch | `2.15.0+cpu` installed from the CPU wheel index; no numpy-adjoint fallback needed |
 | Phase 17 baseline | `artifacts/baseline_cache_v19/` (generated from the submitted v19 source) |
 | Phase 17 gate | `tools/phase17_case_gate.py` — 1,000-frame seeds against v19 |
@@ -267,11 +270,17 @@ Two identity defects found during the gate were fixed and covered by tests: scal
 
 The submitted source was accepted on all 12 cases at `2,081,900`, exactly `+30,000` over v18b. Per-case scores are `[135526, 177394, 185451, 154670, 179802, 183299, 159042, 184164, 184485, 170456, 182587, 185024]`: case 1 gained `+5,547`, case 4 `+9,519`, case 7 `+9,012`, case 10 `+5,922`, and the eight unchanged cases kept their v18b scores. Judge runtime was `396–5,664ms` with `19.5 MiB` peak memory. The result landed inside the pre-submission projection of `2,080,000–2,087,000`. `submissions/v19_kspin/judge_result.json` records the full result.
 
-Status: **submitted and accepted**. v19 is the new best submission and the base for future work; v18b remains the fallback.
+Status: **submitted and accepted**. v19 became the accepted base for v20; v18b remains an older fallback.
 
-## Phase 17 — v20/v21 research tracks (v20 ready, not submitted)
+## v20 — accepted official result
 
-Phase 17 starts from accepted v19 (`2,081,900`) and targets submission on Fri 4 Dec, with an optional v21 on Sun 6 Dec and a fallback-only window on 7–8 Dec. All comparisons are paired against the exact v19 frames; gate seeds are `2024` and `31337` at `1,000` frames plus fresh seed `6060` at `300`, with `1,000`-resample bootstrap CIs. Training seeds are disjoint from all gate seeds.
+The user manually submitted `submissions/v20_rt/submission.cpp` and it was accepted at `2,102,884`, `+20,984` over v19 and a new best. All 12 cases were accepted. All five changed cases gained: case 1 `+5,175`, case 5 `+2,878`, case 8 `+2,392`, case 10 `+6,903`, and case 11 `+3,636`. The seven unchanged cases kept their exact v19 scores, including public case 9 at `184,485`. Worst judge runtime was `7,821ms` on case 10 and peak memory was `19.8 MiB`; the official total was `+1,787` to `+1,948` above the bench-implied projection. `submissions/v20_rt/judge_result.json` records the full per-case result and findings.
+
+Status: **submitted and accepted**. v20 is the new best and the base for future work; v19 is the immediate fallback.
+
+## Phase 17 — v20/v21 research tracks (v20 accepted)
+
+Phase 17 started from accepted v19 (`2,081,900`); v20 was manually submitted by the user and accepted at `2,102,884`. All comparisons were paired against the exact v19 frames; gate seeds are `2024` and `31337` at `1,000` frames plus fresh seed `6060` at `300`, with `1,000`-resample bootstrap CIs. Training seeds are disjoint from all gate seeds. The original v21 target was Sun 6 Dec; v21 remains optional and is not submitted.
 
 Three parallel worktrees:
 
@@ -290,9 +299,9 @@ Step 0 tooling:
 - The exporter now supports optional learned K-spin taps: per-step `g`, per-step `beta`, and parity-class `tau_cls`/`xi_cls`/`beta_cls`. These fields are emitted only when requested, and a v19 manifest still re-exports byte-identically (`tools/tests/test_export_unfold_taps.py`). Smoke-tuned exports compile under strict flags, pass the manifest validator, and match the exact numpy unrolled decoder bit-for-bit on both constant and varying tap schedules.
 - Track U **KILL**: the step-500 learned checkpoint loses by `-11,823.25` / `-10,415.68` on gate seeds `2024` / `31337`, with entirely negative CIs; fresh `6060` also loses by `-10,454.01`. Held-out error never beat exact v19 step 0, so segments 6–8 were skipped and no U case enters v20 (`artifacts/phase17/track_u/`).
 - `tools/phase17_build_manifest.py` now keeps bsb-only parameters out of kspin replacements; regression tests cover the mode switch (`f38e98e`).
-- `submissions/v20_rt/` is fully gated and explicitly approved; the **user will submit manually** using `submission.cpp`. The agent did not submit. No v21 source is submitted until its full checklist passes and submission is explicitly approved.
+- `submissions/v20_rt/` was fully gated and explicitly approved; the **user submitted it manually** and it was accepted at `2,102,884`. The agent did not submit. No v21 source is submitted until its full checklist passes and submission is explicitly approved.
 
-Official endgame rule (challenge home page): **the last three non-zero-scoring submissions**, not just the final one, undergo post-contest System Test. The last submission therefore still matters, but v19 will remain inside the three-submission window if the schedule is v19 → v20 → v21. Plan: submit v20 on Fri 4 Dec, submit v21 on Sun 6 Dec only if it is strictly better than v20, and make no further submission unless a v20/v21 regression is discovered; in that case resubmit the best accepted source last. This is robust whether the System Test ranking takes the best of the three or uses the latest one. Avoid submitting anything on 8 Dec unless it is the best known source.
+Official endgame rule (challenge home page): **the last three non-zero-scoring submissions**, not just the final one, undergo post-contest System Test. The last submission therefore still matters. With v19 → v20 already submitted, v19 and v20 are both inside the three-submission window. Plan: submit v21 only if it is strictly better than v20, and make no further submission unless a v20/v21 regression is discovered; in that case resubmit the best accepted source last. This is robust whether the System Test ranking takes the best of the three or uses the latest one. Avoid submitting anything on 8 Dec unless it is the best known source.
 
 ## Submission history
 
@@ -318,7 +327,7 @@ Official endgame rule (challenge home page): **the last three non-zero-scoring s
 | v17 | `2,038,794` | `+14,797` vs v16 | accepted new best: joint Gray-pair coupling on cases 4, 7, 10 |
 | v18b | `2,051,900` | `+13,106` vs v17 | accepted new best: energy-selected tau/xi portfolios on cases 7, 10 |
 | v19 | `2,081,900` | `+30,000` vs v18b | accepted new best: eliminated-spin K-spin decoder on cases 1, 4, 7, 10 |
-| v20_rt | not submitted by agent | `+19,036` / `+19,198` bench | fully gated R+T portfolios on cases 1, 5, 8, 10, 11; approved, user will submit manually |
+| v20_rt | `2,102,884` | `+20,984` vs v19 | accepted new best: fully gated R+T portfolios on cases 1, 5, 8, 10, 11; all five changed cases gained |
 
 Rate-level totals show where all durable progress came from:
 
@@ -339,8 +348,9 @@ Rate-level totals show where all durable progress came from:
 | v16 | `561,791` | `723,947` | `738,259` | `2,023,997` |
 | v18b | `589,694` | `723,947` | `738,259` | `2,051,900` |
 | v19 | `619,694` | `723,947` | `738,259` | `2,081,900` |
+| v20_rt | `631,772` | `732,853` | `738,259` | `2,102,884` |
 
-v17 per-case judge scores were not published, so its rate split is omitted. v18b's split is computed from its published per-case scores: all `R=2/3` and `R=3/4` totals remain at v15/v16 levels, while `R=1/2` rises to `589,694`. v19 leaves both high-rate totals unchanged and lifts `R=1/2` to `619,694`.
+v17 per-case judge scores were not published, so its rate split is omitted. v18b's split is computed from its published per-case scores: all `R=2/3` and `R=3/4` totals remain at v15/v16 levels, while `R=1/2` rises to `589,694`. v19 leaves both high-rate totals unchanged and lifts `R=1/2` to `619,694`. v20 adds `+12,078` at `R=1/2` and `+8,906` at `R=2/3` while leaving `R=3/4` unchanged.
 
 Through v12, `R=1/2` had never improved over v1 and every durable gain came from high-rate per-case tuning. v13c changed that: scheduled bSB lifted `R=1/2` from `360,797` to `454,231` while leaving the eight high-rate cases bit-identical to v12. v14 completed the transition by replacing all eight high-rate dSB portfolios with tuned bSB trajectories, adding `+97,040` at `R=2/3` and `+50,156` at `R=3/4` with no regression in any case.
 
