@@ -2,7 +2,7 @@
 
 ## Status
 
-The old step-500 KILL remains the historical result, but it is **superseded for decision-making**: that run trained with a wrong gradient. No new U candidate has been submitted, and the re-pilot has not yet been run.
+The old step-500 KILL was superseded for one bounded re-pilot, which has now completed and **failed U3 on all three seeds**. Track U remains excluded from v21. No U candidate has been submitted.
 
 ## Symptom
 
@@ -62,13 +62,27 @@ Default training LR was lowered from `3e-3` to `1e-3`. The gradient check uses i
 - `tools/tests/test_unfold_equivalence.py` still confirms the exact hard path is bit-identical to `kspin_reference` on cases 4 and 10.
 - Focused run: both tests pass in `319.733 s`.
 
-## Next step
+## Bounded case-4 re-pilot outcome
 
-Bounded re-pilot on case 4 only, decide by Mon 30 Nov:
+Ran 500 minibatches with the fixed gradient, `soft_wall=0.15`, LR `1e-3`, batch 128, in `3,989 s`. Evidence: `repilot/train.log` and `repilot/unfold_N1296.json`.
 
-1. train about 3 h with the fixed gradient, `soft_wall=0.15`, and LR `1e-3`;
-2. keep the best checkpoint by held-out BER;
-3. gate with the unchanged U3 rule (`+2,000` on seeds `2024` and `31337`, positive on `6060`);
-4. only if case 4 passes, repeat for case 10.
+- Step 0 exactly matched the v19 cache: `11,193` errors.
+- Best held-out checkpoint was step 50 at `10,897` errors (`BER 0.033632716`), a `296`-error improvement on held-out seed 4242.
+- No later checkpoint beat that; after kappa switched to 8 at step 275, held-out errors stayed around `11.4k–11.8k`.
+- Training loss remained noisy (`0.126–0.240`), but unlike the killed run it did not show the same sustained early rise.
 
-No v21 submission should be made from Track U until that gate passes and a full final gate is green.
+U3 gate evidence: `repilot/u3_gate.json`.
+
+| Seed | Role | v19 errors | Candidate errors | Gain | 95% CI | Gate |
+|---:|:---|---:|---:|---:|:---|:---|
+| 2024 | required | 21,732 | 22,018 | `-567.82` | `[-2,071.82,+865.97]` | FAIL |
+| 31337 | required | 21,407 | 21,429 | `-44.61` | `[-1,564.29,+1,583.73]` | FAIL |
+| 6060 | fresh | 21,293 | 21,643 | `-708.06` | `[-2,440.67,+912.62]` | FAIL |
+
+## Decision
+
+**Track U is killed again and remains excluded from v21.** The gradient fix removed the catastrophic regression, but the held-out improvement did not generalise to the gate seeds, and no seed showed a positive gain. Do not run case 10 U after case 4 failed.
+
+Likely contributors: overfitting to held-out seed 4242, soft-wall/exact-decoder mismatch, and noisy late training after the kappa switch. This is a genuinely negative re-pilot result, not the old gradient artifact.
+
+Next work is the non-U plan: case 10 up to six trajectories, then case 7 from the T2-tuned single trajectory. No v21 submission should be made unless a full final gate passes.

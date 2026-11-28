@@ -1,0 +1,63 @@
+{
+  "all_passed": false,
+  "baseline": "artifacts/phase17/v19_cache copied from phase12-tap-tuning/artifacts/baseline_cache_v19 (compiled v19 binary)",
+  "checkpoint": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\track_u\\repilot\\unfold_N1296.pt",
+  "checkpoint_step": 50,
+  "ci_level": 0.95,
+  "frames": 1000,
+  "fresh_seed": 6060,
+  "min_gain": 2000.0,
+  "recommendation": "KILL track U",
+  "required_seeds": [
+    2024,
+    31337
+  ],
+  "results": [
+    {
+      "baseline_errors": 21732,
+      "baseline_score": 147447.530950891,
+      "candidate_errors": 22018,
+      "candidate_score": 146879.7138483346,
+      "frames": 1000,
+      "gain": -567.8171025564079,
+      "gain_ci_95": [
+        -2071.8172170908792,
+        865.9723365015888
+      ],
+      "gate_passed": false,
+      "role": "required",
+      "seed": 2024
+    },
+    {
+      "baseline_errors": 21407,
+      "baseline_score": 148101.91968075978,
+      "candidate_errors": 21429,
+      "candidate_score": 148057.31010263885,
+      "frames": 1000,
+      "gain": -44.609578120929655,
+      "gain_ci_95": [
+        -1564.286045151981,
+        1583.7267811681586
+      ],
+      "gate_passed": false,
+      "role": "required",
+      "seed": 31337
+    },
+    {
+      "baseline_errors": 21293,
+      "baseline_score": 148333.8151775677,
+      "candidate_errors": 21643,
+      "candidate_score": 147625.75464257438,
+      "frames": 1000,
+      "gain": -708.0605349933321,
+      "gain_ci_95": [
+        -2440.6707149690146,
+        912.6247845074298
+      ],
+      "gate_passed": false,
+      "role": "fresh",
+      "seed": 6060
+    }
+  ],
+  "version": "phase17-u3"
+}
