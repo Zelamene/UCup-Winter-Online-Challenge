@@ -306,11 +306,11 @@ Official endgame rule (challenge home page): **the last three non-zero-scoring s
 v21 work order, in priority order:
 
 1. **Track U is closed**: the fixed-gradient, soft-wall case-4 re-pilot failed U3 on all three seeds, so there is no proven route to `+10k` from unfolding. Do not run case 10 U.
-2. **Case 10 trajectories**: rerun greedy selection up to six trajectories, `select_unclipped` both ways. It has two trajectories and `7.8 s` of the available runtime; expected `+1–3k`.
+2. **Case 10 trajectories**: T4 forced K=3..6 from v20 with both `select_unclipped` flags, but every added trajectory was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case10_result.md`). The oracle gap is still `+15,134` on seed 911, so the bounded next probe is per-trajectory `energy_lambda` tuning, not more trajectories at lambda 1.
 3. **Case 7 trajectories**: use the T2-tuned single trajectory as the base of a new greedy portfolio; expected pool is smaller than case 10's.
 4. **Stop** rate 3/4, case 2, and further rate-2/3 tuning.
 
-With U closed, the realistic v21 range is `2.105–2.108M` from trajectory work alone. Submit v21 only if strictly better than v20 under the three-submission rule.
+With U closed and case-10 T4 at zero gain, the realistic v21 range is now mostly case-7 trajectory work plus any case-10 `energy_lambda` result. Submit v21 only if strictly better than v20 under the three-submission rule.
 
 ## Submission history
 
