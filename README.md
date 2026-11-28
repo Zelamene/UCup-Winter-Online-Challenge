@@ -307,10 +307,10 @@ v21 work order, in priority order:
 
 1. **Track U is closed**: the fixed-gradient, soft-wall case-4 re-pilot failed U3 on all three seeds, so there is no proven route to `+10k` from unfolding. Do not run case 10 U.
 2. **Case 10 trajectories — CLOSED**: T4 forced K=3..6 from v20 with both `select_unclipped` flags, but every added trajectory was inert (`artifacts/phase17/track_t4/case10_result.md`). T5 proved `energy_lambda` is ignored by the K-spin energy-combine path (`artifacts/phase17/track_t5/case10_result.md`). T6 seeded all flag combinations and T7 evaluated all `15,876` pair states; the best remained the coordinated `[1,1]` flip at `+1,727` training and `+1,227` / `+1,928` / `+640` on the gates, below the bar (`artifacts/phase17/track_t6/case10_result.md`, `artifacts/phase17/track_t7/case10_result.md`). No case-10 v21 candidate.
-3. **Case 7 trajectories**: T4 forced K=4..6 from the accepted three-trajectory portfolio with both `select_unclipped` flags; every addition was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case7_result.md`). T6 seeded all eight flag combinations; the best was `[1,1,1]` at `+1,972` training and `+1,081` / `+1,058` / `+955` on the gates, so no finalist (`artifacts/phase17/track_t6/case7_result.md`). As in case 10, a coordinated flag flip is positive but below the per-case bar.
-4. **Stop** rate 3/4, case 2, further rate-2/3 tuning, and any `energy_lambda` tuning.
+3. **Case 7 trajectories — CLOSED**: T4 forced K=4..6 from the accepted three-trajectory portfolio with both `select_unclipped` flags; every addition was inert (`artifacts/phase17/track_t4/case7_result.md`). T6 seeded all eight flag combinations and T7 evaluated `93,752` pair states; the best remained the coordinated `[1,1,1]` flip at `+1,972` training and `+1,081` / `+1,058` / `+955` on the gates, below the bar (`artifacts/phase17/track_t6/case7_result.md`, `artifacts/phase17/track_t7/case7_result.md`). No case-7 v21 candidate.
+4. **Stop** rate 3/4, case 2, further rate-2/3 tuning, any `energy_lambda` tuning, and all further v21 trajectory search.
 
-With U closed, both T4 extensions inert, T5 proven inert, and both T6 replacement searches below the gate, there is still no v21 candidate. A final bounded T7 search now tests coordinated two-trajectory replacements before closing trajectory work. Submit v21 only if strictly better than v20 under the three-submission rule.
+**v21 decision: no candidate exists.** U is closed, T4/T5 are inert, and T6/T7 cannot clear the per-case gate on cases 10 or 7. Keep accepted v20 at `2,102,884` as the best source and make no further submission unless a v20 regression is discovered. Do not submit v21.
 
 ## Submission history
 
