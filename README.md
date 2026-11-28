@@ -306,11 +306,11 @@ Official endgame rule (challenge home page): **the last three non-zero-scoring s
 v21 work order, in priority order:
 
 1. **Track U is closed**: the fixed-gradient, soft-wall case-4 re-pilot failed U3 on all three seeds, so there is no proven route to `+10k` from unfolding. Do not run case 10 U.
-2. **Case 10 trajectories**: T4 forced K=3..6 from v20 with both `select_unclipped` flags, but every added trajectory was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case10_result.md`). The oracle gap is still `+15,134` on seed 911. T5 showed that `energy_lambda` is ignored by the K-spin energy-combine path, so λ multipliers are a no-op (`artifacts/phase17/track_t5/case10_result.md`). Next: greedy replacement/tuning of the accepted trajectories' real selection fields (`tau`, `dt`, `g`, `clip`, `pair_gamma`, `select_unclipped`).
-3. **Case 7 trajectories**: T4 forced K=4..6 from the accepted three-trajectory portfolio with both `select_unclipped` flags; every addition was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case7_result.md`). The oracle gap is `+16,632` on seed 911. Do not run the case-7 λ probe; use the same replacement search after case 10.
+2. **Case 10 trajectories**: T4 forced K=3..6 from v20 with both `select_unclipped` flags, but every added trajectory was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case10_result.md`). T5 showed that `energy_lambda` is ignored by the K-spin energy-combine path, so λ multipliers are a no-op (`artifacts/phase17/track_t5/case10_result.md`). T6 seeded all four flag combinations and tried one-at-a-time replacements; the best was `[1,1]` at `+1,727` training but only `+1,227` / `+1,928` / `+640` on the gates, so no finalist (`artifacts/phase17/track_t6/case10_result.md`). A coordinated flag flip is positive but below the per-case bar.
+3. **Case 7 trajectories**: T4 forced K=4..6 from the accepted three-trajectory portfolio with both `select_unclipped` flags; every addition was inert and all gate gains were exactly `0` (`artifacts/phase17/track_t4/case7_result.md`). The oracle gap is `+16,632` on seed 911. T6 is now running the same flag-seeded replacement search on case 7; the case-7 λ probe is cancelled.
 4. **Stop** rate 3/4, case 2, further rate-2/3 tuning, and any `energy_lambda` tuning.
 
-With U closed, both T4 portfolio extensions at zero gain, and T5 proven inert, v21 now depends on replacement searches over actual K-spin selection fields. There is no v21 candidate yet. Submit v21 only if strictly better than v20 under the three-submission rule.
+With U closed, both T4 extensions inert, T5 proven inert, and case-10 T6 below the gate, v21 now depends mainly on the case-7 T6 result. There is no v21 candidate yet. Submit v21 only if strictly better than v20 under the three-submission rule.
 
 ## Submission history
 

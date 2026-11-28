@@ -13,6 +13,7 @@ K-spin hard decisions and energy selection: ``tau``, ``dt``, ``g``, ``clip``,
 from __future__ import annotations
 
 import argparse
+import itertools
 import sys
 from pathlib import Path
 from typing import Any
@@ -32,11 +33,35 @@ MIN_REQUIRED_GAIN = 1500.0
 MODULES = {7: t4c7, 10: t4c10}
 
 
+def flag_starts(
+    pool: list[dict[str, Any]],
+    start: list[int],
+) -> list[list[int]]:
+    """Enumerate both select_unclipped values for every accepted trajectory."""
+    groups: list[list[int]] = []
+    for position in start:
+        name = pool[position]["name"].rsplit("_u", 1)[0]
+        group = [
+            index for index, item in enumerate(pool)
+            if item["name"].rsplit("_u", 1)[0] == name
+        ]
+        if len(group) != 2:
+            raise RuntimeError(f"expected two flag variants for {name}, got {group}")
+        groups.append(group)
+    combinations: list[list[int]] = []
+    for flags in itertools.product((0, 1), repeat=len(groups)):
+        combinations.append([
+            next(index for index in group if pool[index]["flag"] == flag)
+            for group, flag in zip(groups, flags)
+        ])
+    return combinations
+
+
 def greedy_replacements(
     index: int,
     cache: tt.EvalCache,
     pool: list[dict[str, Any]],
-    start: list[int],
+    initial_states: list[list[int]],
     errors: np.ndarray,
     energies: np.ndarray,
     max_replacements: int,
@@ -44,13 +69,13 @@ def greedy_replacements(
     k = tt.dims(index)[1]
     baseline = tt.baseline_errors(index, tt.TRAIN_SEED, errors.shape[1])
     baseline_score = tt.score(baseline, k)
-    accepted_errors = tt.portfolio_from_hard_cache(errors, energies, start)
+    accepted = initial_states[0]
+    accepted_errors = tt.portfolio_from_hard_cache(errors, energies, accepted)
     accepted_score = tt.score(accepted_errors, k)
 
-    current = list(start)
-    states: list[list[int]] = [list(current)]
+    states: list[list[int]] = []
     history: list[dict[str, Any]] = []
-    seen: set[tuple[int, ...]] = {tuple(current)}
+    seen: set[tuple[int, ...]] = set()
 
     def record(replacement: dict[str, Any] | None = None) -> None:
         chosen = [pool[position] for position in current]
@@ -68,46 +93,54 @@ def greedy_replacements(
             row.update(replacement)
         history.append(row)
         print(
-            f"T6 case {index}: step {len(history) - 1} "
-            f"{(replacement or {}).get('to', 'start')} "
-            f"train vs v20 {row['training_gain_vs_v20']:+.1f}",
+            f"T6 case {index}: state {len(history) - 1} "
+            f"{(replacement or {}).get('to', 'start')} flags "
+            f"{row['select_unclipped']} train vs v20 {row['training_gain_vs_v20']:+.1f}",
             flush=True,
         )
 
-    record()
-    for step in range(max_replacements):
-        current_score = float(history[-1]["training_score"])
-        trials: list[tuple[float, int, int, np.ndarray]] = []
-        for slot in range(len(current)):
-            for position in range(len(pool)):
-                if position == current[slot]:
-                    continue
-                trial = list(current)
-                trial[slot] = position
-                key = tuple(trial)
-                if key in seen:
-                    continue
-                trial_errors = tt.portfolio_from_hard_cache(errors, energies, trial)
-                gain = float(tt.score(trial_errors, k) - current_score)
-                trials.append((gain, slot, position, trial_errors))
-        if not trials:
-            break
-        gain, slot, position, _errors = max(
-            trials, key=lambda item: (item[0], -item[1], -item[2])
-        )
-        if gain <= 0.0:
-            break
-        old = pool[current[slot]]["name"]
-        new = pool[position]["name"]
-        current[slot] = position
+    for initial in initial_states:
+        if tuple(initial) in seen:
+            continue
+        current = list(initial)
         seen.add(tuple(current))
         states.append(list(current))
-        record({
-            "replaced_slot": int(slot),
-            "from": old,
-            "to": new,
-            "training_gain_vs_previous": float(gain),
-        })
+        record({"initial_state": True})
+
+        for _step in range(max_replacements):
+            current_score = float(history[-1]["training_score"])
+            trials: list[tuple[float, int, int, np.ndarray]] = []
+            for slot in range(len(current)):
+                for position in range(len(pool)):
+                    if position == current[slot]:
+                        continue
+                    trial = list(current)
+                    trial[slot] = position
+                    key = tuple(trial)
+                    if key in seen:
+                        continue
+                    trial_errors = tt.portfolio_from_hard_cache(errors, energies, trial)
+                    gain = float(tt.score(trial_errors, k) - current_score)
+                    trials.append((gain, slot, position, trial_errors))
+            if not trials:
+                break
+            gain, slot, position, _errors = max(
+                trials, key=lambda item: (item[0], -item[1], -item[2])
+            )
+            if gain <= 0.0:
+                break
+            old = pool[current[slot]]["name"]
+            new = pool[position]["name"]
+            current[slot] = position
+            seen.add(tuple(current))
+            states.append(list(current))
+            record({
+                "initial_state": False,
+                "replaced_slot": int(slot),
+                "from": old,
+                "to": new,
+                "training_gain_vs_previous": float(gain),
+            })
     return states, history
 
 
@@ -215,8 +248,13 @@ def main() -> None:
     errors_matrix = np.stack([errors[spec] for spec in specs])
     energies_matrix = np.stack([energies[spec] for spec in specs])
 
+    initial_states = flag_starts(pool, start)
+    print(
+        f"T6 case {index}: {len(initial_states)} initial flag states",
+        flush=True,
+    )
     states, history = greedy_replacements(
-        index, cache, pool, start, errors_matrix, energies_matrix,
+        index, cache, pool, initial_states, errors_matrix, energies_matrix,
         args.max_replacements,
     )
     report = gate(index, cache, pool, states, history)
