@@ -1,0 +1,152 @@
+{
+  "all_passed": true,
+  "changed_cases": [
+    1,
+    10
+  ],
+  "combo_reference": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase16_case_manifest_v19.json",
+  "manifest": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase17\\candidate_manifest.json",
+  "source": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase17\\candidate_raw.cpp",
+  "steps": [
+    {
+      "name": "strict C++17 compile",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 3.292,
+      "tail": []
+    },
+    {
+      "name": "source size under 512 KiB",
+      "ok": true,
+      "tail": [
+        "bytes=47332"
+      ]
+    },
+    {
+      "name": "unit tests",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 221.51,
+      "tail": [
+        "............................",
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 220.462s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "offline isolation",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.286,
+      "tail": [
+        "checked 7 Phase 13 tools and 4 submission-path files",
+        "required header: # OFFLINE ANALYSIS ONLY \u2014 never imported by the exporter",
+        "PASS: offline analysis tools are isolated from exporters",
+        "NOTE: --strict currently adds no extra checks"
+      ]
+    },
+    {
+      "name": "public case 9 output",
+      "ok": true,
+      "tail": [
+        "hash=1bbf2bbaa56e6ad871bb6ffe7f0ac4d501c31f3ce7a684195cafd8f1aaa8723a",
+        "expected=1BBF2BBAA56E6AD871BB6FFE7F0AC4D501C31F3CE7A684195CAFD8F1AAA8723A",
+        "seconds=9.231"
+      ]
+    },
+    {
+      "name": "manifest validator",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.267,
+      "tail": [
+        "{\n  \"source_under_512k\": true,\n  \"at_most_twelve_cases\": true,\n  \"at_most_six_trajectories\": true,\n  \"fifty_steps\": true,\n  \"valid_modes\": true,\n  \"valid_combines\": true,\n  \"no_forbidden_tokens\": true,\n  \"no_offline_ceiling_symbols\": true\n}"
+      ]
+    },
+    {
+      "name": "unchanged cases byte-identical to v19",
+      "ok": true,
+      "tail": [
+        "{\n  \"ok\": true,\n  \"different_unchanged_cases\": [],\n  \"changed_cases\": [\n    1,\n    10\n  ]\n}"
+      ]
+    },
+    {
+      "name": "three-way bit identity",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 330.674,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"binary\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\final\\\\candidate.exe\",\n  \"frames\": 3,\n  \"manifest\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\candidate_manifest.json\",\n  \"results\": [\n    {\n      \"all_equal\": true,\n      \"batched_equals_cpp_selected\": true,\n      \"frames\": 3,\n      \"k\": 324,\n      \"n\": 648,\n      \"per_trajectory_scalar_equals_batched\": [\n        true,\n        true,\n        true\n      ],\n      \"scalar_equals_batched_selected\": true,\n      \"scalar_equals_cpp_selected\": true,\n      \"selected_indices\": [\n        0,\n        0,\n        2\n      ],\n      \"snr\": 6.0,\n      \"trajectory_count\": 3\n    },\n    {\n      \"all_equal\": true,\n      \"batched_equals_cpp_selected\": true,\n      \"frames\": 3,\n      \"k\": 1944,\n      \"n\": 3888,\n      \"per_trajectory_scalar_equals_batched\": [\n        true,\n        true\n      ],\n      \"scalar_equals_batched_selected\": true,\n      \"scalar_equals_cpp_selected\": true,\n      \"selected_indices\": [\n        1,\n        1,\n        0\n      ],\n      \"snr\": 6.0,\n      \"trajectory_count\": 2\n    }\n  ],\n  \"seed\": 911\n}"
+      ]
+    },
+    {
+      "name": "gate seeds 2024 and 31337 vs v19 (>= +1500)",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 1157.993,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"baseline\": \"v19\",\n  \"baseline_cache_dir\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\baseline_cache_v19\",\n  \"manifest\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\candidate_manifest.json\",\n  \"min_gain\": 1500.0,\n  \"results\": [\n    {\n      \"baseline_errors\": 13890,\n      \"baseline_score\": 136784.27644689966,\n      \"candidate_errors\": 12711,\n      \"candidate_score\": 140636.52914859602,\n      \"case\": 1,\n      \"elapsed_s\": 95.83,\n      \"frames\": 1000,\n      \"gain\": 3852.2527016963577,\n      \"gain_ci_95\": [\n        2654.206433147328,\n        5186.627867462259\n      ],\n      \"gate_passed\": true,\n      \"k\": 324,\n      \"n\": 648,\n      \"seed\": 2024,\n      \"trajectory_count\": 3\n    },\n    {\n      \"baseline_errors\": 37594,\n      \"baseline_score\": 171357.77235035648,\n      \"candidate_errors\": 32949,\n      \"candidate_score\": 177085.40222693997,\n      \"case\": 10,\n      \"elapsed_s\": 423.85,\n      \"frames\": 1000,\n      \"gain\": 5727.6298765834945,\n      \"gain_ci_95\": [\n        3821.781018130737,\n        7643.47084557656\n      ],\n      \"gate_passed\": true,\n      \"k\": 1944,\n      \"n\": 3888,\n      \"seed\": 2024,\n      \"trajectory_count\": 2\n    },\n    {\n      \"baseline_errors\": 13368,\n      \"baseline_score\": 138447.85733212772,\n      \"candidate_errors\": 11945,\n      \"candidate_score\": 143335.88561207152,\n      \"case\": 1,\n      \"elapsed_s\": 63.25,\n      \"frames\": 1000,\n      \"gain\": 4888.028279943799,\n      \"gain_ci_95\": [\n        3281.914326781819,\n        6479.043837972811\n      ],\n      \"gate_passed\": true,\n      \"k\": 324,\n      \"n\": 648,\n      \"seed\": 31337,\n      \"trajectory_count\": 3\n    },\n    {\n      \"baseline_errors\": 36509,\n      \"baseline_score\": 172629.63230234268,\n      \"candidate_errors\": 31504,\n      \"candidate_score\": 179033.0561796213,\n      \"case\": 10,\n      \"elapsed_s\": 339.351,\n      \"frames\": 1000,\n      \"gain\": 6403.423877278605,\n      \"gain_ci_95\": [\n        4354.977027291052,\n        8688.716894953775\n      ],\n      \"gate_passed\": true,\n      \"k\": 1944,\n      \"n\": 3888,\n      \"seed\": 31337,\n      \"trajectory_count\": 2\n    }\n  ],\n  \"seeds\": [\n    2024,\n    31337\n  ]\n}"
+      ]
+    },
+    {
+      "name": "combination beats better single manifest (>= +1000)",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 1179.309,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"bootstrap_seed\": 5150,\n  \"cache_dir\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\baseline_cache_v19\",\n  \"candidate\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\candidate_manifest.json\",\n  \"differing_cases\": [\n    1,\n    10\n  ],\n  \"min_gain\": 1000.0,\n  \"reference\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase16_case_manifest_v19.json\",\n  \"results\": [\n    {\n      \"cases\": [\n        {\n          \"candidate_errors\": 12711,\n          \"case\": 1,\n          \"gain\": 3852.253,\n          \"reference_errors\": 13890,\n          \"seed\": 2024\n        },\n        {\n          \"candidate_errors\": 32949,\n          \"case\": 10,\n          \"gain\": 5727.63,\n          \"reference_errors\": 37594,\n          \"seed\": 2024\n        }\n      ],\n      \"elapsed_s\": 606.444,\n      \"frames\": 1000,\n      \"gain_ci_95\": [\n        7420.596,\n        11801.368\n      ],\n      \"min_gain\": 1000.0,\n      \"pass\": true,\n      \"seed\": 2024,\n      \"total_gain\": 9579.883\n    },\n    {\n      \"cases\": [\n        {\n          \"candidate_errors\": 11945,\n          \"case\": 1,\n          \"gain\": 4888.028,\n          \"reference_errors\": 13368,\n          \"seed\": 31337\n        },\n        {\n          \"candidate_errors\": 31504,\n          \"case\": 10,\n          \"gain\": 6403.424,\n          \"reference_errors\": 36509,\n          \"seed\": 31337\n        }\n      ],\n      \"elapsed_s\": 572.257,\n      \"frames\": 1000,\n      \"gain_ci_95\": [\n        8674.189,\n        14003.798\n      ],\n      \"min_gain\": 1000.0,\n      \"pass\": true,\n      \"seed\": 31337,\n      \"total_gain\": 11291.452\n    }\n  ]\n}"
+      ]
+    },
+    {
+      "name": "fresh seed 6060 vs v19",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 273.884,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"bootstrap_resamples\": 1000,\n  \"cases\": [\n    {\n      \"baseline_errors\": 4775,\n      \"baseline_score\": 130869.28890065095,\n      \"byte_identical\": false,\n      \"candidate_errors\": 4289,\n      \"candidate_score\": 135531.02186872016,\n      \"case_index\": 1,\n      \"changed\": true,\n      \"gain\": 4661.7329680692055,\n      \"gain_ci_95\": [\n        2366.160388304892,\n        7183.530278253241\n      ],\n      \"gate_passed\": true,\n      \"k\": 324,\n      \"n\": 648,\n      \"rate\": 0.5,\n      \"snr\": 6.0\n    },\n    {\n      \"baseline_errors\": 2353,\n      \"baseline_score\": 174098.30743585533,\n      \"byte_identical\": true,\n      \"candidate_errors\": 2353,\n      \"candidate_score\": 174098.30743585533,\n      \"case_index\": 2,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 432,\n      \"n\": 648,\n      \"rate\": 0.6666666666666666,\n      \"snr\": 9.0\n    },\n    {\n      \"baseline_errors\": 2208,\n      \"baseline_score\": 181975.84549247945,\n      \"byte_identical\": true,\n      \"candidate_errors\": 2208,\n      \"candidate_score\": 181975.84549247945,\n      \"case_index\": 3,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 486,\n      \"n\": 648,\n      \"rate\": 0.75,\n      \"snr\": 10.5\n    },\n    {\n      \"baseline_errors\": 7512,\n      \"baseline_score\": 141294.0681332201,\n      \"byte_identical\": true,\n      \"candidate_errors\": 7512,\n      \"candidate_score\": 141294.0681332201,\n      \"case_index\": 4,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 648,\n      \"n\": 1296,\n      \"rate\": 0.5,\n      \"snr\": 6.0\n    },\n    {\n      \"baseline_errors\": 4221,\n      \"baseline_score\": 178821.96450441476,\n      \"byte_identical\": true,\n      \"candidate_errors\": 4221,\n      \"candidate_score\": 178821.96450441476,\n      \"case_index\": 5,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 864,\n      \"n\": 1296,\n      \"rate\": 0.6666666666666666,\n      \"snr\": 9.0\n    },\n    {\n      \"baseline_errors\": 4261,\n      \"baseline_score\": 183527.59854454838,\n      \"byte_identical\": true,\n      \"candidate_errors\": 4261,\n      \"candidate_score\": 183527.59854454838,\n      \"case_index\": 6,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 972,\n      \"n\": 1296,\n      \"rate\": 0.75,\n      \"snr\": 10.5\n    },\n    {\n      \"baseline_errors\": 6807,\n      \"baseline_score\": 163183.17690413387,\n      \"byte_identical\": true,\n      \"candidate_errors\": 6807,\n      \"candidate_score\": 163183.17690413387,\n      \"case_index\": 7,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 972,\n      \"n\": 1944,\n      \"rate\": 0.5,\n      \"snr\": 6.0\n    },\n    {\n      \"baseline_errors\": 6005,\n      \"baseline_score\": 181121.32445153123,\n      \"byte_identical\": true,\n      \"candidate_errors\": 6005,\n      \"candidate_score\": 181121.32445153123,\n      \"case_index\": 8,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 1296,\n      \"n\": 1944,\n      \"rate\": 0.6666666666666666,\n      \"snr\": 9.0\n    },\n    {\n      \"baseline_errors\": 6364,\n      \"baseline_score\": 183714.86077270744,\n      \"byte_identical\": true,\n      \"candidate_errors\": 6364,\n      \"candidate_score\": 183714.86077270744,\n      \"case_index\": 9,\n      \"changed\": false,\n      \"gain\": 0.0,\n      \"gain_ci_95\": null,\n      \"gate_passed\": true,\n      \"k\": 1458,\n      \"n\": 1944,\n      \"rate\": 0.75,\n      \"snr\": 10.5\n    },\n    {\n      \"baseline_errors\": 12955,\n      \"baseline_score\": 165338.00979880747,\n      \"byte_identical\": false,\n      \"candidate_errors\": 11421,\n      \"candidate_score\": 170811.33837758887,\n      \"case_index\": 10,\n      \"changed\": true,\n      \"gain\": 5473.328578781395,\n      \"gain_ci_95\": [\n        2116.605103258149,\n        8935.540709612766\n      ],\n      \"ga"
+      ]
+    },
+    {
+      "name": "strict SNR robustness ahead of v19",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 264.386,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"bootstrap_resamples\": 1000,\n  \"candidate_binary\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\final\\\\candidate.exe\",\n  \"frames\": 100,\n  \"max_regression\": 3000.0,\n  \"schedule_extremes\": [\n    {\n      \"case_index\": 1,\n      \"hard_bits_valid\": true,\n      \"log_multiplier\": \"low\",\n      \"max_abs_config_value\": 2.975,\n      \"pass\": true\n    },\n    {\n      \"case_index\": 1,\n      \"hard_bits_valid\": true,\n      \"log_multiplier\": \"high\",\n      \"max_abs_config_value\": 11.9,\n      \"pass\": true\n    },\n    {\n      \"case_index\": 10,\n      \"hard_bits_valid\": true,\n      \"log_multiplier\": \"low\",\n      \"max_abs_config_value\": 2.975,\n      \"pass\": true\n    },\n    {\n      \"case_index\": 10,\n      \"hard_bits_valid\": true,\n      \"log_multiplier\": \"high\",\n      \"max_abs_config_value\": 11.9,\n      \"pass\": true\n    }\n  ],\n  \"seed\": 6060,\n  \"snr_cases\": [\n    {\n      \"candidate_errors\": 2284,\n      \"case_index\": 1,\n      \"gain\": 1915.6319432944292,\n      \"gain_ci_95\": [\n        232.17475236720094,\n        4362.616190800691\n      ],\n      \"k\": 324,\n      \"n\": 648,\n      \"offset_db\": -0.3,\n      \"pass\": true,\n      \"snr\": 5.7,\n      \"v17_errors\": 2387\n    },\n    {\n      \"candidate_errors\": 1204,\n      \"case_index\": 1,\n      \"gain\": 3231.3489162274054,\n      \"gain_ci_95\": [\n        -289.8955394505498,\n        7342.08292384825\n      ],\n      \"k\": 324,\n      \"n\": 648,\n      \"offset_db\": 0.0,\n      \"pass\": true,\n      \"snr\": 6.0,\n      \"v17_errors\": 1297\n    },\n    {\n      \"candidate_errors\": 821,\n      \"case_index\": 1,\n      \"gain\": 5179.857561959187,\n      \"gain_ci_95\": [\n        925.9663873789352,\n        11660.329338599608\n      ],\n      \"k\": 324,\n      \"n\": 648,\n      \"offset_db\": 0.3,\n      \"pass\": true,\n      \"snr\": 6.3,\n      \"v17_errors\": 925\n    },\n    {\n      \"candidate_errors\": 13007,\n      \"case_index\": 10,\n      \"gain\": 973.9803253683203,\n      \"gain_ci_95\": [\n        -438.81239017069345,\n        2614.3078035424132\n      ],\n      \"k\": 1944,\n      \"n\": 3888,\n      \"offset_db\": -0.3,\n      \"pass\": true,\n      \"snr\": 5.7,\n      \"v17_errors\": 13302\n    },\n    {\n      \"candidate_errors\": 3678,\n      \"case_index\": 10,\n      \"gain\": 2478.4222281954135,\n      \"gain_ci_95\": [\n        -3926.707899250528,\n        8996.069033267719\n      ],\n      \"k\": 1944,\n      \"n\": 3888,\n      \"offset_db\": 0.0,\n      \"pass\": true,\n      \"snr\": 6.0,\n      \"v17_errors\": 3894\n    },\n    {\n      \"candidate_errors\": 1310,\n      \"case_index\": 10,\n      \"gain\": 13217.166578681761,\n      \"gain_ci_95\": [\n        5292.328224810623,\n        22163.041786860595\n      ],\n      \"k\": 1944,\n      \"n\": 3888,\n      \"offset_db\": 0.3,\n      \"pass\": true,\n      \"snr\": 6.3,\n      \"v17_errors\": 1776\n    }\n  ],\n  \"snr_offsets\": [\n    -0.3,\n    0.0,\n    0.3\n  ],\n  \"v17_binary\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\v19.exe\"\n}"
+      ]
+    },
+    {
+      "name": "SNR offsets strictly ahead",
+      "ok": true,
+      "tail": [
+        "[]"
+      ]
+    },
+    {
+      "name": "NaN/Inf guard at learned extremes",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 42.867,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"factors\": [\n    0.5,\n    2.0\n  ],\n  \"frames\": 3,\n  \"manifest\": \"C:\\\\Users\\\\shazi\\\\.local\\\\share\\\\opencode\\\\worktree\\\\bd12e4\\\\phase17-track-t\\\\artifacts\\\\phase17\\\\candidate_manifest.json\",\n  \"results\": [\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"low\",\n      \"factor\": 0.5,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 0\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"high\",\n      \"factor\": 2.0,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 0\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"low\",\n      \"factor\": 0.5,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 1\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"high\",\n      \"factor\": 2.0,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 1\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"low\",\n      \"factor\": 0.5,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 2\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 1,\n      \"extreme\": \"high\",\n      \"factor\": 2.0,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 2\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 10,\n      \"extreme\": \"low\",\n      \"factor\": 0.5,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 0\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 10,\n      \"extreme\": \"high\",\n      \"factor\": 2.0,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 0\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 10,\n      \"extreme\": \"low\",\n      \"factor\": 0.5,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 1\n    },\n    {\n      \"bits_valid\": true,\n      \"case\": 10,\n      \"extreme\": \"high\",\n      \"factor\": 2.0,\n      \"frames\": 3,\n      \"pass\": true,\n      \"trajectory\": 1\n    }\n  ]\n}"
+      ]
+    },
+    {
+      "name": "runtime judge estimate",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 432.01,
+      "tail": [
+        "{\n  \"all_passed\": true,\n  \"base_version\": \"v19\",\n  \"cases\": [\n    {\n      \"base_judge_seconds\": 0.9,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 2.727,\n      \"case\": 1,\n      \"judge_estimate_seconds\": 1.07,\n      \"k\": 324,\n      \"local_ratio\": 1.1886,\n      \"n\": 648,\n      \"pass\": true,\n      \"rate\": 0.5,\n      \"v18_judge_seconds\": 0.9,\n      \"v18_local_seconds\": 2.295\n    },\n    {\n      \"base_judge_seconds\": 0.447,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 0.987,\n      \"case\": 2,\n      \"judge_estimate_seconds\": 0.435,\n      \"k\": 432,\n      \"local_ratio\": 0.9741,\n      \"n\": 648,\n      \"pass\": true,\n      \"rate\": 0.6666666666666666,\n      \"v18_judge_seconds\": 0.447,\n      \"v18_local_seconds\": 1.013\n    },\n    {\n      \"base_judge_seconds\": 0.396,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 0.957,\n      \"case\": 3,\n      \"judge_estimate_seconds\": 0.385,\n      \"k\": 486,\n      \"local_ratio\": 0.9717,\n      \"n\": 648,\n      \"pass\": true,\n      \"rate\": 0.75,\n      \"v18_judge_seconds\": 0.396,\n      \"v18_local_seconds\": 0.985\n    },\n    {\n      \"base_judge_seconds\": 1.782,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 9.999,\n      \"case\": 4,\n      \"judge_estimate_seconds\": 1.911,\n      \"k\": 648,\n      \"local_ratio\": 1.0726,\n      \"n\": 1296,\n      \"pass\": true,\n      \"rate\": 0.5,\n      \"v18_judge_seconds\": 1.782,\n      \"v18_local_seconds\": 9.323\n    },\n    {\n      \"base_judge_seconds\": 0.939,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 2.022,\n      \"case\": 5,\n      \"judge_estimate_seconds\": 0.925,\n      \"k\": 864,\n      \"local_ratio\": 0.9849,\n      \"n\": 1296,\n      \"pass\": true,\n      \"rate\": 0.6666666666666666,\n      \"v18_judge_seconds\": 0.939,\n      \"v18_local_seconds\": 2.053\n    },\n    {\n      \"base_judge_seconds\": 0.825,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 1.956,\n      \"case\": 6,\n      \"judge_estimate_seconds\": 0.814,\n      \"k\": 972,\n      \"local_ratio\": 0.987,\n      \"n\": 1296,\n      \"pass\": true,\n      \"rate\": 0.75,\n      \"v18_judge_seconds\": 0.825,\n      \"v18_local_seconds\": 1.982\n    },\n    {\n      \"base_judge_seconds\": 4.968,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 21.383,\n      \"case\": 7,\n      \"judge_estimate_seconds\": 3.716,\n      \"k\": 972,\n      \"local_ratio\": 0.748,\n      \"n\": 1944,\n      \"pass\": true,\n      \"rate\": 0.5,\n      \"v18_judge_seconds\": 4.968,\n      \"v18_local_seconds\": 28.587\n    },\n    {\n      \"base_judge_seconds\": 1.444,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 3.468,\n      \"case\": 8,\n      \"judge_estimate_seconds\": 1.475,\n      \"k\": 1296,\n      \"local_ratio\": 1.0218,\n      \"n\": 1944,\n      \"pass\": true,\n      \"rate\": 0.6666666666666666,\n      \"v18_judge_seconds\": 1.444,\n      \"v18_local_seconds\": 3.394\n    },\n    {\n      \"base_judge_seconds\": 1.268,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 3.419,\n      \"case\": 9,\n      \"judge_estimate_seconds\": 1.44,\n      \"k\": 1458,\n      \"local_ratio\": 1.1354,\n      \"n\": 1944,\n      \"pass\": true,\n      \"rate\": 0.75,\n      \"v18_judge_seconds\": 1.268,\n      \"v18_local_seconds\": 3.011\n    },\n    {\n      \"base_judge_seconds\": 5.664,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 54.804,\n      \"case\": 10,\n      \"judge_estimate_seconds\": 6.787,\n      \"k\": 1944,\n      \"local_ratio\": 1.1983,\n      \"n\": 3888,\n      \"pass\": true,\n      \"rate\": 0.5,\n      \"v18_judge_seconds\": 5.664,\n      \"v18_local_seconds\": 45.735\n    },\n    {\n      \"base_judge_seconds\": 3.209,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 12.598,\n      \"case\": 11,\n      \"judge_estimate_seconds\": 3.134,\n      \"k\": 2592,\n      \"local_ratio\": 0.9766,\n      \"n\": 3888,\n      \"pass\": true,\n      \"rate\": 0.6666666666666666,\n      \"v18_judge_seconds\": 3.209,\n      \"v18_local_seconds\": 12.899\n    },\n    {\n      \"base_judge_seconds\": 2.857,\n      \"base_version\": \"v19\",\n      \"candidate_local_seconds\": 12.339,\n      \"case\""
+      ]
+    }
+  ],
+  "total_gate_gains": {
+    "2024": 9579.883,
+    "31337": 11291.452
+  },
+  "v19_binary": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase17\\v19.exe",
+  "wall_seconds": 3915.854
+}

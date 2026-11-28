@@ -1,0 +1,70 @@
+{
+  "all_passed": true,
+  "bootstrap_seed": 5150,
+  "cache_dir": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\baseline_cache_v19",
+  "candidate": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase17\\candidate_manifest.json",
+  "differing_cases": [
+    1,
+    10
+  ],
+  "min_gain": 1000.0,
+  "reference": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase16_case_manifest_v19.json",
+  "results": [
+    {
+      "cases": [
+        {
+          "candidate_errors": 12711,
+          "case": 1,
+          "gain": 3852.253,
+          "reference_errors": 13890,
+          "seed": 2024
+        },
+        {
+          "candidate_errors": 32949,
+          "case": 10,
+          "gain": 5727.63,
+          "reference_errors": 37594,
+          "seed": 2024
+        }
+      ],
+      "elapsed_s": 606.444,
+      "frames": 1000,
+      "gain_ci_95": [
+        7420.596,
+        11801.368
+      ],
+      "min_gain": 1000.0,
+      "pass": true,
+      "seed": 2024,
+      "total_gain": 9579.883
+    },
+    {
+      "cases": [
+        {
+          "candidate_errors": 11945,
+          "case": 1,
+          "gain": 4888.028,
+          "reference_errors": 13368,
+          "seed": 31337
+        },
+        {
+          "candidate_errors": 31504,
+          "case": 10,
+          "gain": 6403.424,
+          "reference_errors": 36509,
+          "seed": 31337
+        }
+      ],
+      "elapsed_s": 572.257,
+      "frames": 1000,
+      "gain_ci_95": [
+        8674.189,
+        14003.798
+      ],
+      "min_gain": 1000.0,
+      "pass": true,
+      "seed": 31337,
+      "total_gain": 11291.452
+    }
+  ]
+}

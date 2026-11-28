@@ -1,0 +1,95 @@
+{
+  "1": {
+    "combine": "energy",
+    "dt": 0.47,
+    "mode": "kspin",
+    "note": "Phase 17 Track T selected t3_portfolio",
+    "steps": 50,
+    "trajectories": [
+      {
+        "beta": 0.317,
+        "clip": 2.8,
+        "delta": 3.441,
+        "dt": 0.47,
+        "energy_lambda": 1.0,
+        "g": 0.98,
+        "joint_pairs": 1,
+        "lambd": 1.0,
+        "pair_gamma": 0.0,
+        "pair_scale": 1.0,
+        "select_unclipped": 1,
+        "tau": 2.976,
+        "xi": 1.0
+      },
+      {
+        "beta": 0.317,
+        "clip": 1.9599999999999997,
+        "delta": 3.441,
+        "dt": 0.5405,
+        "energy_lambda": 1.0,
+        "g": 0.98,
+        "joint_pairs": 1,
+        "lambd": 1.0,
+        "pair_gamma": 0.1,
+        "pair_scale": 1.0,
+        "select_unclipped": 1,
+        "tau": 2.3808000000000002,
+        "xi": 1.0
+      },
+      {
+        "beta": 0.317,
+        "clip": 2.8,
+        "delta": 3.441,
+        "dt": 0.47,
+        "energy_lambda": 1.0,
+        "g": 0.98,
+        "joint_pairs": 1,
+        "lambd": 1.0,
+        "pair_gamma": 0.0,
+        "pair_scale": 1.0,
+        "select_unclipped": 1,
+        "tau": 2.6784,
+        "xi": 1.0
+      }
+    ]
+  },
+  "10": {
+    "combine": "energy",
+    "dt": 0.47,
+    "mode": "kspin",
+    "note": "Phase 17 Track T selected t3_portfolio",
+    "steps": 50,
+    "trajectories": [
+      {
+        "beta": 0.317,
+        "clip": 2.8,
+        "delta": 3.441,
+        "dt": 0.47,
+        "energy_lambda": 1.0,
+        "g": 0.98,
+        "joint_pairs": 1,
+        "lambd": 1.0,
+        "pair_gamma": 0.0,
+        "pair_scale": 1.0,
+        "select_unclipped": 0,
+        "tau": 4.092,
+        "xi": 1.0
+      },
+      {
+        "beta": 0.317,
+        "clip": 2.8,
+        "delta": 3.441,
+        "dt": 0.47,
+        "energy_lambda": 1.0,
+        "g": 0.98,
+        "joint_pairs": 1,
+        "lambd": 1.0,
+        "pair_gamma": 0.2,
+        "pair_scale": 1.0,
+        "select_unclipped": 0,
+        "tau": 3.7199999999999998,
+        "xi": 1.0
+      }
+    ]
+  }
+}

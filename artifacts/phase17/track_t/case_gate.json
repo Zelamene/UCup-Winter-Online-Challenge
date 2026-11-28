@@ -1,0 +1,89 @@
+{
+  "all_passed": true,
+  "baseline": "v19",
+  "baseline_cache_dir": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\baseline_cache_v19",
+  "manifest": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-t\\artifacts\\phase17\\candidate_manifest.json",
+  "min_gain": 1500.0,
+  "results": [
+    {
+      "baseline_errors": 13890,
+      "baseline_score": 136784.27644689966,
+      "candidate_errors": 12711,
+      "candidate_score": 140636.52914859602,
+      "case": 1,
+      "elapsed_s": 95.83,
+      "frames": 1000,
+      "gain": 3852.2527016963577,
+      "gain_ci_95": [
+        2654.206433147328,
+        5186.627867462259
+      ],
+      "gate_passed": true,
+      "k": 324,
+      "n": 648,
+      "seed": 2024,
+      "trajectory_count": 3
+    },
+    {
+      "baseline_errors": 37594,
+      "baseline_score": 171357.77235035648,
+      "candidate_errors": 32949,
+      "candidate_score": 177085.40222693997,
+      "case": 10,
+      "elapsed_s": 423.85,
+      "frames": 1000,
+      "gain": 5727.6298765834945,
+      "gain_ci_95": [
+        3821.781018130737,
+        7643.47084557656
+      ],
+      "gate_passed": true,
+      "k": 1944,
+      "n": 3888,
+      "seed": 2024,
+      "trajectory_count": 2
+    },
+    {
+      "baseline_errors": 13368,
+      "baseline_score": 138447.85733212772,
+      "candidate_errors": 11945,
+      "candidate_score": 143335.88561207152,
+      "case": 1,
+      "elapsed_s": 63.25,
+      "frames": 1000,
+      "gain": 4888.028279943799,
+      "gain_ci_95": [
+        3281.914326781819,
+        6479.043837972811
+      ],
+      "gate_passed": true,
+      "k": 324,
+      "n": 648,
+      "seed": 31337,
+      "trajectory_count": 3
+    },
+    {
+      "baseline_errors": 36509,
+      "baseline_score": 172629.63230234268,
+      "candidate_errors": 31504,
+      "candidate_score": 179033.0561796213,
+      "case": 10,
+      "elapsed_s": 339.351,
+      "frames": 1000,
+      "gain": 6403.423877278605,
+      "gain_ci_95": [
+        4354.977027291052,
+        8688.716894953775
+      ],
+      "gate_passed": true,
+      "k": 1944,
+      "n": 3888,
+      "seed": 31337,
+      "trajectory_count": 2
+    }
+  ],
+  "seeds": [
+    2024,
+    31337
+  ]
+}
