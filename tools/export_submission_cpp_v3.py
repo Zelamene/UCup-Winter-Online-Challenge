@@ -22,6 +22,48 @@ MAX_TRAJECTORIES = 6
 STEPS = 50
 PARAM_KEYS = ("tau", "xi", "lambd", "delta")
 SCHEDULE_KEYS = ("tau", "xi", "lambd", "delta", "dt")
+U_TOKENS = (
+    "__U_STRUCT_FIELDS__", "__U_G_UPDATE__", "__U_TAU_VALUE__",
+    "__U_XI_MULT__", "__U_REACTION_COND__", "__U_BETA_VALUE__",
+)
+
+
+def u_token_replacements(enabled: bool) -> dict[str, str]:
+    """Return exporter token expansions for optional learned K-spin taps.
+
+    The empty expansions are chosen so an unchanged manifest re-exports
+    byte-for-byte the same source as before these taps existed.
+    """
+    if not enabled:
+        return {
+            "__U_STRUCT_FIELDS__": "",
+            "__U_G_UPDATE__": "",
+            "__U_TAU_VALUE__": "tau",
+            "__U_XI_MULT__": "",
+            "__U_REACTION_COND__": "cfg.beta != 0.0",
+            "__U_BETA_VALUE__": "cfg.beta",
+        }
+    return {
+        "__U_STRUCT_FIELDS__": (
+            "\n    const double* g_values;"
+            "\n    const double* tau_cls_values;"
+            "\n    const double* xi_cls_values;"
+            "\n    const double* beta_cls_values;"
+        ),
+        "__U_G_UPDATE__": (
+            "\n        if (cfg.g_values != nullptr) {"
+            "\n            weights = kspin_parity_weights(llr, k, m, cfg.g_values[step], cfg.clip);"
+            "\n        }"
+        ),
+        "__U_TAU_VALUE__": "(cfg.tau_cls_values ? cfg.tau_cls_values[col & 1] : tau)",
+        "__U_XI_MULT__": " * (cfg.xi_cls_values ? cfg.xi_cls_values[col & 1] : 1.0)",
+        "__U_REACTION_COND__": "cfg.beta != 0.0 || cfg.beta_values != nullptr",
+        "__U_BETA_VALUE__": (
+            "(cfg.beta_values ? cfg.beta_values[step] : cfg.beta)"
+            " * (cfg.beta_cls_values ? cfg.beta_cls_values[col & 1] : 1.0)"
+        ),
+    }
+
 
 CPP_TEMPLATE = r'''// Single-file structural QAIA decoder for the v3 manifest.
 // dSB/bSB check-product dynamics, at most six trajectories, fifty steps.
@@ -64,7 +106,7 @@ struct TrajectoryConfig {
     double pair_scale;    // diagnostic scale on the pair coupling; 1 is exact
     double g;             // KSpin parity-coupling scale
     double clip;          // KSpin soft-clip radius for parity LLRs
-    int select_unclipped; // KSpin energy selection uses raw parity LLRs
+    int select_unclipped; // KSpin energy selection uses raw parity LLRs__U_STRUCT_FIELDS__
 };
 
 struct CaseConfig {
@@ -453,10 +495,10 @@ static std::vector<int> run_kspin_trajectory(
 
     const double tau = cfg.tau_values ? cfg.tau_values[0] : cfg.tau;
     for (int col = 0; col < k; ++col) {
-        x[static_cast<size_t>(col)] = std::tanh(llr[static_cast<size_t>(col)] / tau);
+        x[static_cast<size_t>(col)] = std::tanh(llr[static_cast<size_t>(col)] / __U_TAU_VALUE__);
     }
 
-    for (int step = 0; step < STEPS; ++step) {
+    for (int step = 0; step < STEPS; ++step) {__U_G_UPDATE__
         for (int col = 0; col < k; ++col) {
             double value = std::min(1.0, std::max(-1.0, x[static_cast<size_t>(col)]));
             if (std::fabs(value) < EPS) {
@@ -483,7 +525,7 @@ static std::vector<int> run_kspin_trajectory(
 
         std::fill(weighted.begin(), weighted.end(), 0.0);
         std::fill(reaction.begin(), reaction.end(), 0.0);
-        const bool use_reaction = (cfg.beta != 0.0);
+        const bool use_reaction = (__U_REACTION_COND__);
         for (int row = 0; row < m; ++row) {
             const int start = info_starts[static_cast<size_t>(row)];
             const int deg = info_starts[static_cast<size_t>(row + 1)] - start;
@@ -533,7 +575,7 @@ static std::vector<int> run_kspin_trajectory(
             for (int index = 0; index < deg; ++index) {
                 const int col = info_cols[static_cast<size_t>(start + index)];
                 const double value = spins[static_cast<size_t>(col)];
-                reaction[static_cast<size_t>(col)] += cfg.beta * w * w * value
+                reaction[static_cast<size_t>(col)] += __U_BETA_VALUE__ * w * w * value
                     * (qp[static_cast<size_t>(index)] * ps[static_cast<size_t>(index + 1)]
                        + pp[static_cast<size_t>(index)] * qs[static_cast<size_t>(index + 1)]);
             }
@@ -548,7 +590,7 @@ static std::vector<int> run_kspin_trajectory(
                              + weighted[static_cast<size_t>(col)]
                              - reaction[static_cast<size_t>(col)];
             const double pump = -(delta - schedule) * x[static_cast<size_t>(col)];
-            const double y_new = y[static_cast<size_t>(col)] + dt * (pump + xi * f);
+            const double y_new = y[static_cast<size_t>(col)] + dt * (pump + xi__U_XI_MULT__ * f);
             const double x_new = x[static_cast<size_t>(col)] + dt * y_new;
             if (std::fabs(x_new) > 1.0) {
                 x[static_cast<size_t>(col)] = (x_new >= 0.0) ? 1.0 : -1.0;
@@ -964,6 +1006,19 @@ def _beta_values(value: object, label: str) -> list[float]:
     return result
 
 
+def _class_values(value: object, label: str, *, positive: bool) -> list[float]:
+    """Validate and return two class multipliers indexed by ``col & 1``."""
+    if isinstance(value, (list, tuple)):
+        if len(value) != 2:
+            raise ValueError(f"{label} must have 2 values, got {len(value)}")
+        result = [_finite(item, f"{label}[{index}]") for index, item in enumerate(value)]
+    else:
+        result = [_finite(value, label)] * 2
+    if positive and any(item <= 0.0 for item in result):
+        raise ValueError(f"{label} must contain only positive finite values")
+    return result
+
+
 def validate_case(case: object, label: str) -> dict:
     if not isinstance(case, dict):
         raise ValueError(f"{label}: case must be an object")
@@ -989,6 +1044,9 @@ def validate_case(case: object, label: str) -> dict:
 
     schedules: list[dict[str, list[float]]] = []
     beta_schedules: list[list[float]] = []
+    g_schedules: list[list[float]] = []
+    class_schedules: list[dict[str, list[float] | None]] = []
+    case_u_extended = False
     for index, traj in enumerate(trajectories):
         if not isinstance(traj, dict):
             raise ValueError(f"{label}: trajectory {index} must be an object")
@@ -1003,6 +1061,31 @@ def validate_case(case: object, label: str) -> dict:
         schedules.append(entry)
         beta_values = _beta_values(traj.get("beta", 0.0), f"{label}: trajectory {index} beta")
         beta_schedules.append(beta_values)
+        g_values = _schedule_values(traj.get("g", 1.0), f"{label}: trajectory {index} g")
+        g_schedules.append(g_values)
+        class_entries: dict[str, list[float] | None] = {}
+        for key, default, positive in (
+            ("tau_cls", traj.get("tau", 2.976), True),
+            ("xi_cls", 1.0, True),
+            ("beta_cls", 1.0, False),
+        ):
+            if key in traj:
+                class_entries[key] = _class_values(
+                    traj[key], f"{label}: trajectory {index} {key}", positive=positive
+                )
+            else:
+                class_entries[key] = None
+        class_schedules.append(class_entries)
+        if mode != "kspin" and any(value is not None for value in class_entries.values()):
+            raise ValueError(
+                f"{label}: tau_cls/xi_cls/beta_cls require kspin mode (trajectory {index})"
+            )
+        if mode == "kspin" and (
+            isinstance(traj.get("g"), (list, tuple))
+            or isinstance(traj.get("beta"), (list, tuple))
+            or any(value is not None for value in class_entries.values())
+        ):
+            case_u_extended = True
         parity_scale = _finite(traj.get("parity_scale", 1.0), f"{label}: trajectory {index} parity_scale")
         if mode == "kspin":
             if parity_scale != 1.0:
@@ -1021,7 +1104,6 @@ def validate_case(case: object, label: str) -> dict:
                 raise ValueError(f"{label}: trajectory {index} joint_pairs requires n divisible by 4")
             _finite(traj.get("pair_gamma", 0.0), f"{label}: trajectory {index} pair_gamma")
             _finite(traj.get("pair_scale", 1.0), f"{label}: trajectory {index} pair_scale")
-        g_value = _finite(traj.get("g", 1.0), f"{label}: trajectory {index} g")
         clip_value = _finite(traj.get("clip", 1.0e30), f"{label}: trajectory {index} clip")
         if mode == "kspin" and clip_value <= 0.0:
             raise ValueError(f"{label}: kspin clip must be positive (trajectory {index})")
@@ -1059,10 +1141,13 @@ def validate_case(case: object, label: str) -> dict:
         "dt": dt,
         "schedules": schedules,
         "beta_schedules": beta_schedules,
+        "g_schedules": g_schedules,
+        "class_schedules": class_schedules,
+        "u_extended": case_u_extended,
     }
 
 
-def make_case_block(index: int, case: dict) -> tuple[str, str]:
+def make_case_block(index: int, case: dict, u_extended: bool = False) -> tuple[str, str]:
     prefix = f"TRAJ_{index}"
     schedule_blocks: list[str] = []
     case_dt_values = _schedule_values(case["dt"], f"{prefix} dt")
@@ -1077,8 +1162,11 @@ def make_case_block(index: int, case: dict) -> tuple[str, str]:
         case_dt_ptr = "nullptr"
 
     rows = []
-    for traj_index, (traj, schedule, beta_schedule) in enumerate(
-        zip(case["trajectories"], case["schedules"], case["beta_schedules"])
+    for traj_index, (traj, schedule, beta_schedule, g_schedule, class_entry) in enumerate(
+        zip(
+            case["trajectories"], case["schedules"], case["beta_schedules"],
+            case["g_schedules"], case["class_schedules"],
+        )
     ):
         names: dict[str, str] = {}
         for key in PARAM_KEYS:
@@ -1116,12 +1204,52 @@ def make_case_block(index: int, case: dict) -> tuple[str, str]:
         else:
             beta_ptr = "nullptr"
 
+        g_ptr = "nullptr"
+        if isinstance(traj.get("g"), (list, tuple)):
+            g_name = f"{prefix}_{traj_index}_G"
+            schedule_blocks.append(
+                f"static const double {g_name}[STEPS] = "
+                f"{{{', '.join(_fmt(v) for v in g_schedule)}}};"
+            )
+            g_ptr = g_name
+
+        class_ptrs: dict[str, str] = {}
+        for key in ("tau_cls", "xi_cls", "beta_cls"):
+            class_values = class_entry.get(key)
+            if class_values is None:
+                class_ptrs[key] = "nullptr"
+                continue
+            name = f"{prefix}_{traj_index}_{key.upper()}"
+            schedule_blocks.append(
+                f"static const double {name}[2] = "
+                f"{{{', '.join(_fmt(v) for v in class_values)}}};"
+            )
+            class_ptrs[key] = name
+
         defaults = [_fmt(schedule[key][0]) for key in PARAM_KEYS]
         pointers = [names[key] for key in PARAM_KEYS]
         energy_lambda = _finite(
             traj.get("energy_lambda", schedule["lambd"][0]),
             f"{prefix} energy_lambda",
         )
+        tail = [
+            _fmt(beta_schedule[0]),
+            _fmt(_finite(traj.get("parity_scale", 1.0), f"{prefix} parity_scale")),
+            beta_ptr,
+            str(int(traj.get("joint_pairs", 0))),
+            _fmt(_finite(traj.get("pair_gamma", 0.0), f"{prefix} pair_gamma")),
+            _fmt(_finite(traj.get("pair_scale", 1.0), f"{prefix} pair_scale")),
+            _fmt(g_schedule[0]),
+            _fmt(_finite(traj.get("clip", 1.0e30), f"{prefix} clip")),
+            str(int(traj.get("select_unclipped", 0))),
+        ]
+        if u_extended:
+            tail.extend([
+                g_ptr,
+                class_ptrs["tau_cls"],
+                class_ptrs["xi_cls"],
+                class_ptrs["beta_cls"],
+            ])
         rows.append(
             "{"
             + ", ".join(
@@ -1129,15 +1257,7 @@ def make_case_block(index: int, case: dict) -> tuple[str, str]:
                 + [_fmt(energy_lambda), _fmt(schedule["dt"][0])]
                 + pointers
                 + [dt_ptr, MODES[case["mode"]]]
-                + [_fmt(beta_schedule[0]),
-                   _fmt(_finite(traj.get("parity_scale", 1.0), f"{prefix} parity_scale")),
-                   beta_ptr,
-                   str(int(traj.get("joint_pairs", 0))),
-                   _fmt(_finite(traj.get("pair_gamma", 0.0), f"{prefix} pair_gamma")),
-                   _fmt(_finite(traj.get("pair_scale", 1.0), f"{prefix} pair_scale")),
-                    _fmt(_finite(traj.get("g", 1.0), f"{prefix} g")),
-                    _fmt(_finite(traj.get("clip", 1.0e30), f"{prefix} clip")),
-                    str(int(traj.get("select_unclipped", 0)))]
+                + tail
             )
             + "}"
         )
@@ -1168,9 +1288,13 @@ def main() -> None:
 
     pieces: list[str] = []
     case_entries: list[str] = []
+    validated: list[dict] = []
     for index, raw in enumerate([manifest["fallback"]] + cases):
         case = validate_case(raw, "fallback" if index == 0 else f"case {index}")
-        array, entry = make_case_block(index, case)
+        validated.append(case)
+    u_extended = any(case["u_extended"] for case in validated)
+    for index, case in enumerate(validated):
+        array, entry = make_case_block(index, case, u_extended)
         pieces.append(array)
         if index == 0:
             pieces.append(f"static const CaseConfig FALLBACK = {entry};")
@@ -1191,6 +1315,8 @@ def main() -> None:
         CPP_TEMPLATE.replace("__ARRAYS__", "\n\n".join(pieces))
         .replace("__COUNT__", str(case_count))
     )
+    for token, replacement in u_token_replacements(u_extended).items():
+        source = source.replace(token, replacement)
     if "__" in source:
         raise ValueError("unreplaced template token remains")
     forbidden = ("belief propagation", "min-sum", "minsum", "bit-flip", "bitflip")
