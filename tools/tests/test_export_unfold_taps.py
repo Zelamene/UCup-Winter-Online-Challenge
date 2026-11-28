@@ -50,6 +50,22 @@ class ExportUnfoldTapsTests(unittest.TestCase):
         ):
             self.assertIn(name, source)
 
+    def test_validator_accepts_learned_tap_manifest(self) -> None:
+        manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
+        traj = manifest["cases"][3]["trajectories"][0]
+        traj["g"] = [0.98 + 0.001 * index for index in range(50)]
+        traj["beta"] = [0.317] * 50
+        traj["tau_cls"] = [3.0, 2.9]
+        traj["xi_cls"] = [1.01, 0.99]
+        traj["beta_cls"] = [1.1, 0.9]
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            import validate_submission_v3 as validator
+            _, errors = validator.validate_case(manifest["cases"][3], "case 4")
+            self.assertEqual(errors, [])
+        finally:
+            sys.path.pop(0)
+
     def test_invalid_class_values_are_rejected(self) -> None:
         manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
         traj = copy.deepcopy(manifest["cases"][3]["trajectories"][0])

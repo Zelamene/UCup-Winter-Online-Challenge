@@ -108,11 +108,41 @@ def validate_case(case: dict, label: str) -> tuple[dict, list[str]]:
                 value = traj[pair_key]
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
                     errors.append(f"{label}: trajectory {index} invalid {pair_key}={value!r}")
-        for scalar_key in ("g", "clip"):
-            if scalar_key in traj:
-                value = traj[scalar_key]
-                if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-                    errors.append(f"{label}: trajectory {index} invalid {scalar_key}={value!r}")
+        if "g" in traj:
+            value = traj["g"]
+            if isinstance(value, (list, tuple)):
+                if len(value) != 50:
+                    errors.append(f"{label}: trajectory {index} g must have 50 values")
+                elif any(
+                    not isinstance(item, (int, float)) or not math.isfinite(item) or item <= 0
+                    for item in value
+                ):
+                    errors.append(f"{label}: trajectory {index} g has non-positive values")
+            elif not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                errors.append(f"{label}: trajectory {index} invalid g={value!r}")
+        if "clip" in traj:
+            value = traj["clip"]
+            if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                errors.append(f"{label}: trajectory {index} invalid clip={value!r}")
+        for class_key, positive in (
+            ("tau_cls", True), ("xi_cls", True), ("beta_cls", False)
+        ):
+            if class_key not in traj:
+                continue
+            if case.get("mode") != "kspin":
+                errors.append(f"{label}: trajectory {index} {class_key} requires kspin mode")
+            value = traj[class_key]
+            if isinstance(value, (list, tuple)):
+                if len(value) != 2:
+                    errors.append(f"{label}: trajectory {index} {class_key} must have 2 values")
+                elif any(
+                    not isinstance(item, (int, float)) or not math.isfinite(item)
+                    or (positive and item <= 0)
+                    for item in value
+                ):
+                    errors.append(f"{label}: trajectory {index} invalid {class_key}={value!r}")
+            elif not isinstance(value, (int, float)) or not math.isfinite(value) or (positive and value <= 0):
+                errors.append(f"{label}: trajectory {index} invalid {class_key}={value!r}")
         if "select_unclipped" in traj and traj["select_unclipped"] not in (0, 1):
             errors.append(f"{label}: trajectory {index} select_unclipped must be 0 or 1")
         if case.get("mode") == "kspin":
