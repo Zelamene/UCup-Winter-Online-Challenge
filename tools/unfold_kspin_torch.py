@@ -101,6 +101,7 @@ class KSpinUnfolded(nn.Module):
         base_params: dict[str, Any] | None = None,
         steps: int = STEPS,
         dtype: torch.dtype = torch.float64,
+        soft_wall: float = 0.0,
     ) -> None:
         super().__init__()
         cfg = normalise_params(dict(DEFAULT_PARAMS) if base_params is None else base_params)
@@ -115,6 +116,8 @@ class KSpinUnfolded(nn.Module):
             raise ValueError(f"K must be positive and divisible by 4, got {self.k}")
         self.base_params = dict(cfg)
         self.tail_start = max(0, self.steps - 5)
+        # Training-only smooth clamp.  Zero keeps the exact hard decoder path.
+        self.soft_wall = float(soft_wall)
 
         base_values = {
             "xi": float(cfg["xi"]),
@@ -355,11 +358,18 @@ class KSpinUnfolded(nn.Module):
             x_new = x + dt_values[step] * y_new
             clipped = torch.abs(x_new) > 1.0
             sign = torch.where(x_new >= 0.0, torch.ones_like(x_new), -torch.ones_like(x_new))
-            x_hard = torch.where(clipped, sign, x_new)
-            # Straight-through clamp: exact hard forward, identity gradient.
-            x = x_hard.detach() + (x_new - x_new.detach())
-            # A reset velocity contributes no gradient to earlier steps.
-            y = y_new.masked_fill(clipped, 0.0)
+            if self.soft_wall > 0.0:
+                # Training-only smooth clamp/reset.  The exact decode_exact path
+                # keeps the hard wall and is still the acceptance decoder.
+                gate = torch.sigmoid((torch.abs(x_new) - 1.0) / self.soft_wall)
+                x = (1.0 - gate) * x_new + gate * sign
+                y = y_new * (1.0 - gate)
+            else:
+                # True clamp derivative: identity while unsaturated, zero on a wall.
+                # Straight-through would describe an unclamped bSB system, not this decoder.
+                x = torch.where(clipped, sign, x_new)
+                # A reset velocity contributes no gradient to earlier steps.
+                y = y_new.masked_fill(clipped, 0.0)
             if step >= self.tail_start:
                 tail.append(x)
 

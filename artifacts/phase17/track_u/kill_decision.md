@@ -25,3 +25,9 @@ In the segmented trainer invocation, the kappa switch compared the segment-local
 ## Scope
 
 No commits, pushes, exporter edits, or final-gate edits were made in this worktree.
+
+## Superseding note (gradient bug found after v20)
+
+This KILL was based on a trainer that used a straight-through clamp, which backpropagated through the ~87% of spins pinned at `±1` as if they were not clamped. The rising training loss reported with the result is consistent with that wrong gradient. The exact hard path now uses the true clamp derivative, training uses the user-approved soft-wall backup, and a mandatory gradient sanity check has been added. See `gradient_fix_notes.md` and `gradient_sanity_soft_wall.json` / `gradient_sanity_hard_wall.json`.
+
+The historical gate numbers above are unchanged. The KILL is superseded for planning only: a bounded case-4 re-pilot must pass the same U3 gate before Track U can enter v21.

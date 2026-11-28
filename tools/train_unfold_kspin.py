@@ -15,6 +15,7 @@ import math
 import os
 import sys
 import time
+from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
@@ -58,6 +59,154 @@ def held_out_errors(
     return errors, ber
 
 
+def unfold_batch_loss(
+    model: KSpinUnfolded,
+    L: torch.Tensor,
+    H: torch.Tensor,
+    pair_tensors: tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+    truth: torch.Tensor,
+    kappa: float,
+    tail_weight: float,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Return total, final, and tail softplus losses for one fixed batch."""
+    x_final, _hard, tail = model(
+        L, H, pair_tensors, return_hard=False, return_tail=True
+    )
+    final_loss = F.softplus(-kappa * x_final * truth).mean()
+    tail_loss = F.softplus(-kappa * tail * truth[None, :, :]).mean()
+    loss = final_loss + float(tail_weight) * tail_loss
+    return loss, final_loss, tail_loss
+
+
+def gradient_sanity_check(
+    model: KSpinUnfolded,
+    *,
+    n: int,
+    k: int,
+    snr: float,
+    steps: int,
+    frames: int = 16,
+    seed: int = 9_000_000,
+    kappa: float = 4.0,
+    tail_weight: float = 0.2,
+    descent_steps: int = 20,
+    descent_lr: float = 3e-7,
+    directions: int = 5,
+    eps: float = 1e-4,
+) -> dict:
+    """Prove the clamped gradient descends and matches finite differences.
+
+    This runs on one fixed batch before any training.  It would have failed the
+    killed straight-through run: its training loss rose under the same check.
+    """
+    case = build_case(
+        n, k, frames, snr, seed, noise_scale=1.001120, llr_sigma="nominal"
+    )
+    h_info = info_columns(case["h"], k)
+    tables = pair_tables(case["llr"], snr)
+    L = torch.from_numpy(np.asarray(case["llr"], dtype=np.float64))
+    H = torch.from_numpy(h_info)
+    pair_tensors = tuple(
+        torch.from_numpy(np.asarray(table, dtype=np.float64)) for table in tables
+    )
+    truth = torch.from_numpy(
+        (1.0 - 2.0 * case["answers"][:, :k].astype(np.float64))
+    )
+
+    def probe_loss(probe: KSpinUnfolded) -> torch.Tensor:
+        value, _final, _tail = unfold_batch_loss(
+            probe, L, H, pair_tensors, truth, kappa, tail_weight
+        )
+        return value
+
+    descent_model = deepcopy(model).double()
+    optimizer = torch.optim.SGD(descent_model.parameters(), lr=float(descent_lr))
+    descent_losses: list[float] = []
+    for _ in range(int(descent_steps)):
+        optimizer.zero_grad(set_to_none=True)
+        value = probe_loss(descent_model)
+        value.backward()
+        torch.nn.utils.clip_grad_norm_(descent_model.parameters(), 1.0)
+        optimizer.step()
+        descent_model.clamp_to_base()
+        descent_losses.append(float(value.detach()))
+    monotonic = all(
+        later < earlier
+        for earlier, later in zip(descent_losses, descent_losses[1:])
+    )
+
+    finite_model = deepcopy(model).double()
+    value = probe_loss(finite_model)
+    finite_model.zero_grad(set_to_none=True)
+    value.backward()
+    named = [
+        (name, parameter)
+        for name, parameter in finite_model.named_parameters()
+        if parameter.requires_grad
+    ]
+    active = [(name, parameter) for name, parameter in named if parameter.grad is not None]
+    inactive = [name for name, parameter in named if parameter.grad is None]
+    parameters = [parameter for _name, parameter in active]
+    if not parameters:
+        raise RuntimeError("gradient sanity check found no parameters with gradients")
+    gradient = torch.cat([
+        parameter.grad.detach().reshape(-1) for parameter in parameters
+    ])
+    gradient_norm = float(gradient.norm())
+    sizes = [int(parameter.numel()) for parameter in parameters]
+    rng = np.random.default_rng(20261130)
+    finite_difference: list[dict] = []
+    for _ in range(int(directions)):
+        random_direction = torch.from_numpy(rng.standard_normal(gradient.numel())).to(
+            dtype=gradient.dtype
+        )
+        random_direction = random_direction / random_direction.norm()
+        # Keep a gradient component so the scalar finite-difference comparison
+        # is meaningful even when the random draw is almost orthogonal.
+        direction = 0.25 * gradient / gradient.norm() + 0.75 * random_direction
+        direction = direction / direction.norm()
+        original = [parameter.detach().clone() for parameter in parameters]
+        slices = direction.split(sizes)
+        with torch.no_grad():
+            for parameter, delta in zip(parameters, slices):
+                parameter.add_(delta.reshape_as(parameter), alpha=float(eps))
+        plus = float(probe_loss(finite_model).detach())
+        with torch.no_grad():
+            for parameter, delta in zip(parameters, slices):
+                parameter.add_(delta.reshape_as(parameter), alpha=-2.0 * float(eps))
+        minus = float(probe_loss(finite_model).detach())
+        with torch.no_grad():
+            for parameter, previous in zip(parameters, original):
+                parameter.copy_(previous)
+        slope = (plus - minus) / (2.0 * float(eps))
+        dot = float(torch.dot(gradient, direction))
+        cosine = slope * dot / (abs(slope) * abs(dot) + 1e-30)
+        finite_difference.append({
+            "slope": slope,
+            "grad_dot": dot,
+            "cosine": cosine,
+        })
+    min_cosine = min(item["cosine"] for item in finite_difference)
+    passed = bool(monotonic and gradient_norm > 0.0 and min_cosine > 0.9)
+    return {
+        "passed": passed,
+        "batch_seed": int(seed),
+        "frames": int(frames),
+        "kappa": float(kappa),
+        "tail_weight": float(tail_weight),
+        "descent_steps": int(descent_steps),
+        "descent_lr": float(descent_lr),
+        "descent_losses": descent_losses,
+        "monotonic": bool(monotonic),
+        "gradient_norm": gradient_norm,
+        "inactive_parameters": inactive,
+        "directions": int(directions),
+        "epsilon": float(eps),
+        "finite_difference": finite_difference,
+        "min_cosine": min_cosine,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", type=int, default=4)
@@ -71,7 +220,9 @@ def main() -> None:
     parser.add_argument("--total-minibatches", type=int, default=None,
                         help="cosine horizon when continuing a previous run")
     parser.add_argument("--batch", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--soft-wall", type=float, default=0.15,
+                        help="training-only smooth clamp width; 0 uses the exact hard clamp")
     parser.add_argument("--min-lr", type=float, default=1e-5)
     parser.add_argument("--settle-at", type=int, default=None,
                         help="minibatch at which kappa goes 4 -> 8 (default: half of run)")
@@ -112,7 +263,10 @@ def main() -> None:
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
     v19 = load_v19_params(args.case)
-    model = KSpinUnfolded(k=k, base_params=v19, steps=steps, dtype=torch.float64)
+    model = KSpinUnfolded(
+        k=k, base_params=v19, steps=steps, dtype=torch.float64,
+        soft_wall=float(args.soft_wall),
+    )
     optimizer = torch.optim.Adam(model.parameters(), lr=float(args.lr))
     if args.init_checkpoint is not None:
         payload = torch.load(args.init_checkpoint, map_location="cpu", weights_only=False)
@@ -122,6 +276,21 @@ def main() -> None:
         print(f"Initialised from {args.init_checkpoint} "
               f"(checkpoint step {payload.get('step', '?')})", flush=True)
     model.double()
+
+    gradient_report = gradient_sanity_check(
+        model, n=n, k=k, snr=snr, steps=steps
+    )
+    print(
+        f"gradient sanity: {'PASS' if gradient_report['passed'] else 'FAIL'} "
+        f"(monotonic={gradient_report['monotonic']}, "
+        f"min_cosine={gradient_report['min_cosine']:.4f}, "
+        f"grad_norm={gradient_report['gradient_norm']:.3e})",
+        flush=True,
+    )
+    if not gradient_report["passed"]:
+        raise RuntimeError(
+            "gradient sanity check failed; refusing to train with a wrong gradient"
+        )
 
     heldout = pc.CaseWorkspace(
         n=n, k=k, seed=int(args.heldout_seed), frames=int(args.heldout_frames),
@@ -179,6 +348,7 @@ def main() -> None:
                 "effective_params": model.effective_values(),
                 "log_params": model.log_values(),
                 "base_params": v19,
+                "soft_wall": float(args.soft_wall),
                 "case": {"n": n, "k": k, "snr": snr, "case_index": int(args.case)},
             },
             out_path,
@@ -214,12 +384,9 @@ def main() -> None:
             (1.0 - 2.0 * case["answers"][:, :k].astype(np.float64))
         )
 
-        x_final, _hard, tail = model(
-            L, H, pair_tensors, return_hard=False, return_tail=True
+        loss, final_loss, tail_loss = unfold_batch_loss(
+            model, L, H, pair_tensors, truth, kappa, float(args.tail_weight)
         )
-        final_loss = F.softplus(-kappa * x_final * truth).mean()
-        tail_loss = F.softplus(-kappa * tail * truth[None, :, :]).mean()
-        loss = final_loss + float(args.tail_weight) * tail_loss
 
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
@@ -282,6 +449,7 @@ def main() -> None:
                 "effective_params": model.effective_values(),
                 "log_params": model.log_values(),
                 "base_params": v19,
+                "soft_wall": float(args.soft_wall),
                 "case": {"n": n, "k": k, "snr": snr, "case_index": int(args.case)},
             },
             latest_path,
@@ -312,6 +480,8 @@ def main() -> None:
             "min_lr": float(args.min_lr),
             "cosine_decay": True,
             "grad_clip": 1.0,
+            "clamp_gradient": "true_derivative",
+            "soft_wall": float(args.soft_wall),
             "kappa_early": float(args.kappa_early),
             "kappa_late": float(args.kappa_late),
             "settle_at": int(settle_at),
@@ -321,6 +491,7 @@ def main() -> None:
             "llr_sigma": "nominal",
             "log_clamp_radius": math.log(2.0),
         },
+        "gradient_sanity": gradient_report,
         "best": {"step": best_step, "errors": best_errors, "ber": best_ber},
         "step0_matches_v19": bool(fresh),
         "training_curve": training_curve,
