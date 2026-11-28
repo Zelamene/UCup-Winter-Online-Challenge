@@ -1,0 +1,171 @@
+{
+  "recommendation": "KILL track U",
+  "u1": {
+    "cases": [
+      4,
+      10
+    ],
+    "frames_per_case": 50,
+    "log": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-u\\artifacts\\phase17\\test_unfold_equivalence.log",
+    "max_abs_x_difference": 0.0,
+    "status": "PASS"
+  },
+  "u2": {
+    "best": {
+      "ber": 0.0345462962962963,
+      "errors": 11193,
+      "step": 0
+    },
+    "heldout_curve": [
+      {
+        "ber": 0.0345462962962963,
+        "errors": 11193,
+        "step": 0,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.0385679012345679,
+        "errors": 12496,
+        "step": 50,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.04019135802469136,
+        "errors": 13022,
+        "step": 100,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.057194444444444444,
+        "errors": 18531,
+        "step": 150,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.03977160493827161,
+        "errors": 12886,
+        "step": 200,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.050700617283950616,
+        "errors": 16427,
+        "step": 250,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.0578858024691358,
+        "errors": 18755,
+        "step": 300,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.05054938271604938,
+        "errors": 16378,
+        "step": 350,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.06159567901234568,
+        "errors": 19957,
+        "step": 400,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.04877469135802469,
+        "errors": 15803,
+        "step": 450,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      },
+      {
+        "ber": 0.044194444444444446,
+        "errors": 14319,
+        "step": 500,
+        "v19_ber": 0.0345462962962963,
+        "v19_errors": 11193
+      }
+    ],
+    "reports": [
+      "segments\\unfold_N1296_seg001.json",
+      "segments\\unfold_N1296_seg002.json",
+      "segments\\unfold_N1296_seg003.json",
+      "segments\\unfold_N1296_seg004.json",
+      "segments\\unfold_N1296_seg005.json"
+    ],
+    "wall_seconds": 11372.778
+  },
+  "u3": {
+    "all_passed": false,
+    "baseline": "artifacts/phase17/v19_cache copied from phase12-tap-tuning/artifacts/baseline_cache_v19 (compiled v19 binary)",
+    "checkpoint": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase17-track-u\\artifacts\\phase17\\segments\\latest_0500.pt",
+    "checkpoint_step": 500,
+    "ci_level": 0.95,
+    "frames": 1000,
+    "fresh_seed": 6060,
+    "min_gain": 2000.0,
+    "recommendation": "KILL track U",
+    "required_seeds": [
+      2024,
+      31337
+    ],
+    "results": [
+      {
+        "baseline_errors": 21732,
+        "baseline_score": 147447.530950891,
+        "candidate_errors": 28532,
+        "candidate_score": 135624.27905219476,
+        "frames": 1000,
+        "gain": -11823.251898696239,
+        "gain_ci_95": [
+          -13856.812663112021,
+          -9648.635692668058
+        ],
+        "gate_passed": false,
+        "role": "required",
+        "seed": 2024
+      },
+      {
+        "baseline_errors": 21407,
+        "baseline_score": 148101.91968075978,
+        "candidate_errors": 27209,
+        "candidate_score": 137686.242522507,
+        "frames": 1000,
+        "gain": -10415.677158252773,
+        "gain_ci_95": [
+          -12425.277863638838,
+          -8326.750212377936
+        ],
+        "gate_passed": false,
+        "role": "required",
+        "seed": 31337
+      },
+      {
+        "baseline_errors": 21293,
+        "baseline_score": 148333.8151775677,
+        "candidate_errors": 27088,
+        "candidate_score": 137879.8065105733,
+        "frames": 1000,
+        "gain": -10454.0086669944,
+        "gain_ci_95": [
+          -12630.134046682404,
+          -8307.417008626257
+        ],
+        "gate_passed": false,
+        "role": "fresh",
+        "seed": 6060
+      }
+    ],
+    "version": "phase17-u3"
+  },
+  "u3_report": "u3_gate_early_0500.json"
+}

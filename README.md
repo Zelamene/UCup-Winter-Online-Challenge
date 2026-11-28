@@ -275,7 +275,7 @@ Phase 17 starts from accepted v19 (`2,081,900`) and targets submission on Fri 4 
 
 Three parallel worktrees:
 
-- **U — deep-unfolded K-spin:** learn per-step and per-bit-class coefficients of the same 50-step K-spin TAP-bSB dynamics, initialised from v19 so step 0 is exactly v19. CPU torch `2.15.0+cpu` is installed; the numpy-adjoint fallback is not needed. Case 4 is the pilot, with a kill rule after the first gate.
+- **U — deep-unfolded K-spin:** learn per-step and per-bit-class coefficients of the same 50-step K-spin TAP-bSB dynamics, initialised from v19 so step 0 is exactly v19. CPU torch `2.15.0+cpu` is installed; the numpy-adjoint fallback is not needed. Case 4 was the pilot with a kill rule after the first gate; **track U was killed** at the step-500 early gate and is excluded from v20 (`artifacts/phase17/track_u/kill_decision.md`).
 - **T — tuning and portfolios:** per-bit vs joint on case 1, coordinate tuning on cases 1/7/10, then greedy K-spin portfolios of at most six trajectories.
 - **R — rate extension:** tune case 5 in per-bit and joint modes, transfer to cases 11/8/2 only if case 5 passes, and screen rate 3/4 with no expectation of a win.
 
@@ -288,6 +288,7 @@ Step 0 tooling:
 - Track R passed: cases **5, 11, 8** move from bSB to tuned per-bit K-spin; case 2 and all rate-3/4 cases stay byte-identical to v19 (`artifacts/phase17/track_r_summary.json`). The R-only build passed the shared 1,000-frame gate on both required seeds and fresh `6060`, plus strict compile, validator, public case-9 SHA, three-way identity, SNR robustness, NaN/Inf guard, and runtime estimate (`artifacts/phase17/final_r_only/final_gate.json`). This is an integration checkpoint, not a submission.
 - Track T3 passed cases **1** and **10** versus v19; case 7's portfolio beat its own best single but not v19 by `+1,500`, so cases 4 and 7 remain byte-identical. The R+T combined manifest changes **1, 5, 8, 10, 11** and passes all five cases on `2024`, `31337`, and `6060` (`artifacts/phase17/rt_gate.json`). It also beats R-only by `+7,580`/`+8,531` and T-only by `+9,456`/`+7,906` on the two gate seeds, all with positive CIs (`rt_combo_vs_r.json`, `rt_combo_vs_t.json`).
 - The exporter now supports optional learned K-spin taps: per-step `g`, per-step `beta`, and parity-class `tau_cls`/`xi_cls`/`beta_cls`. These fields are emitted only when requested, and a v19 manifest still re-exports byte-identically (`tools/tests/test_export_unfold_taps.py`). Smoke-tuned exports compile under strict flags, pass the manifest validator, and match the exact numpy unrolled decoder bit-for-bit on both constant and varying tap schedules.
+- Track U **KILL**: the step-500 learned checkpoint loses by `-11,823.25` / `-10,415.68` on gate seeds `2024` / `31337`, with entirely negative CIs; fresh `6060` also loses by `-10,454.01`. Held-out error never beat exact v19 step 0, so segments 6–8 were skipped and no U case enters v20 (`artifacts/phase17/track_u/`).
 - `tools/phase17_build_manifest.py` now keeps bsb-only parameters out of kspin replacements; regression tests cover the mode switch (`f38e98e`).
 - No v20 or v21 source is submitted until its full checklist passes and submission is explicitly approved.
 
