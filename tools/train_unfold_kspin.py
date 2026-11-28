@@ -36,7 +36,7 @@ from unfold_kspin_torch import (  # noqa: E402
 )
 
 ROOT = TOOLS_DIR.parent
-DEFAULT_CACHE = ROOT / "artifacts" / "phase17" / "v19_cache"
+DEFAULT_CACHE = ROOT / "artifacts" / "phase17" / "track_u" / "v19_cache"
 DEFAULT_OUT = ROOT / "artifacts" / "phase17"
 
 
