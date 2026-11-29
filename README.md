@@ -276,11 +276,11 @@ Status: **submitted and accepted**. v19 became the accepted base for v20; v18b r
 
 The user manually submitted `submissions/v20_rt/submission.cpp` and it was accepted at `2,102,884`, `+20,984` over v19 and a new best. All 12 cases were accepted. All five changed cases gained: case 1 `+5,175`, case 5 `+2,878`, case 8 `+2,392`, case 10 `+6,903`, and case 11 `+3,636`. The seven unchanged cases kept their exact v19 scores, including public case 9 at `184,485`. Worst judge runtime was `7,821ms` on case 10 and peak memory was `19.8 MiB`; the official total was `+1,787` to `+1,948` above the bench-implied projection. `submissions/v20_rt/judge_result.json` records the full per-case result and findings.
 
-Status: **submitted and accepted**. v20 is the new best and the base for future work; v19 is the immediate fallback.
+Status: **submitted and accepted**. v21 is the new best at `2,123,197`; v20 (`2,102,884`) is the immediate fallback.
 
 ## Phase 17 — v20/v21 research tracks (v20 accepted)
 
-Phase 17 started from accepted v19 (`2,081,900`); v20 was manually submitted by the user and accepted at `2,102,884`. All comparisons were paired against the exact v19 frames; gate seeds are `2024` and `31337` at `1,000` frames plus fresh seed `6060` at `300`, with `1,000`-resample bootstrap CIs. Training seeds are disjoint from all gate seeds. The original v21 target was Sun 6 Dec; v21 remains optional and is not submitted.
+Phase 17 started from accepted v19 (`2,081,900`); v20 was manually submitted by the user and accepted at `2,102,884`. All comparisons were paired against the exact v19 frames; gate seeds are `2024` and `31337` at `1,000` frames plus fresh seed `6060` at `300`, with `1,000`-resample bootstrap CIs. Training seeds are disjoint from all gate seeds. The original v21 target was Sun 6 Dec; v21 was later completed under the Phase 18 shared-exact scorer and accepted at `2,123,197`.
 
 Three parallel worktrees:
 
@@ -299,18 +299,26 @@ Step 0 tooling:
 - The exporter now supports optional learned K-spin taps: per-step `g`, per-step `beta`, and parity-class `tau_cls`/`xi_cls`/`beta_cls`. These fields are emitted only when requested, and a v19 manifest still re-exports byte-identically (`tools/tests/test_export_unfold_taps.py`). Smoke-tuned exports compile under strict flags, pass the manifest validator, and match the exact numpy unrolled decoder bit-for-bit on both constant and varying tap schedules.
 - Track U **KILL (historical)**: the step-500 learned checkpoint loses by `-11,823.25` / `-10,415.68` on gate seeds `2024` / `31337`, with entirely negative CIs; fresh `6060` also loses by `-10,454.01`. Held-out error never beat exact v19 step 0, so segments 6–8 were skipped and no U case enters v20 (`artifacts/phase17/track_u/`). The run used a wrong straight-through clamp gradient. The exact path now uses the true clamp derivative, training uses soft walls (`0.15`) with LR `1e-3`, and a mandatory gradient sanity check passes on the soft path but fails on hard walls; see `artifacts/phase17/track_u/gradient_fix_notes.md`. The bounded case-4 re-pilot completed 500 minibatches and improved held-out seed 4242 from `11,193` to `10,897` errors, but U3 gains were `-567.82` / `-44.61` / `-708.06` on `2024` / `31337` / `6060`, so U is killed again and is not a v21 candidate (`artifacts/phase17/track_u/repilot/u3_gate.json`).
 - `tools/phase17_build_manifest.py` now keeps bsb-only parameters out of kspin replacements; regression tests cover the mode switch (`f38e98e`).
-- `submissions/v20_rt/` was fully gated and explicitly approved; the **user submitted it manually** and it was accepted at `2,102,884`. The agent did not submit. No v21 source is submitted until its full checklist passes and submission is explicitly approved.
+- `submissions/v20_rt/` was fully gated and explicitly approved; the **user submitted it manually** and it was accepted at `2,102,884`. The agent did not submit. The later v21 candidate was also submitted manually by the user after its per-case shared-exact gates passed; see Phase 18.
 
-Official endgame rule (challenge home page): **the last three non-zero-scoring submissions**, not just the final one, undergo post-contest System Test. The last submission therefore still matters. With v19 → v20 already submitted, v19 and v20 are both inside the three-submission window. Plan: submit v21 only if it is strictly better than v20, and make no further submission unless a v20/v21 regression is discovered; in that case resubmit the best accepted source last. This is robust whether the System Test ranking takes the best of the three or uses the latest one. Avoid submitting anything on 8 Dec unless it is the best known source.
+Official endgame rule (challenge home page): **the last three non-zero-scoring submissions**, not just the final one, undergo post-contest System Test. The last submission therefore still matters. With v19 → v20 → v21 submitted, v19 is outside the window and v20 plus v21 are inside it. v21 is strictly better than v20, so it is the correct final submission; make no further submission unless a v20/v21 regression is discovered, in which case resubmit the best accepted source last. This is robust whether the System Test ranking takes the best of the three or uses the latest one.
 
-v21 work order, in priority order:
+Phase 17 work order (historical, superseded by the Phase 18 shared-exact scoring fix):
 
 1. **Track U is closed**: the fixed-gradient, soft-wall case-4 re-pilot failed U3 on all three seeds, so there is no proven route to `+10k` from unfolding. Do not run case 10 U.
-2. **Case 10 trajectories — CLOSED**: T4 forced K=3..6 from v20 with both `select_unclipped` flags, but every added trajectory was inert (`artifacts/phase17/track_t4/case10_result.md`). T5 proved `energy_lambda` is ignored by the K-spin energy-combine path (`artifacts/phase17/track_t5/case10_result.md`). T6 seeded all flag combinations and T7 evaluated all `15,876` pair states; the best remained the coordinated `[1,1]` flip at `+1,727` training and `+1,227` / `+1,928` / `+640` on the gates, below the bar (`artifacts/phase17/track_t6/case10_result.md`, `artifacts/phase17/track_t7/case10_result.md`). No case-10 v21 candidate.
-3. **Case 7 trajectories — CLOSED**: T4 forced K=4..6 from the accepted three-trajectory portfolio with both `select_unclipped` flags; every addition was inert (`artifacts/phase17/track_t4/case7_result.md`). T6 seeded all eight flag combinations and T7 evaluated `93,752` pair states; the best remained the coordinated `[1,1,1]` flip at `+1,972` training and `+1,081` / `+1,058` / `+955` on the gates, below the bar (`artifacts/phase17/track_t6/case7_result.md`, `artifacts/phase17/track_t7/case7_result.md`). No case-7 v21 candidate.
-4. **Stop** rate 3/4, case 2, further rate-2/3 tuning, any `energy_lambda` tuning, and all further v21 trajectory search.
+2. **Case 10 trajectories**: the legacy-score T4 additions were inert, T5 proved `energy_lambda` is ignored by the K-spin energy-combine path, and T6/T7 peaked below the gate. These results were computed with incomparable per-trajectory energies and are no longer the deciding evidence.
+3. **Case 7 trajectories**: the same legacy-score limitation produced inert T4 additions and sub-gate T6/T7 results. Superseded by Phase 18.
+4. **Stop** rate 3/4, case 2, further rate-2/3 tuning, and any `energy_lambda` tuning.
 
-**v21 decision: no candidate exists.** U is closed, T4/T5 are inert, and T6/T7 cannot clear the per-case gate on cases 10 or 7. Keep accepted v20 at `2,102,884` as the best source and make no further submission unless a v20 regression is discovered. Do not submit v21.
+**Historical v21 decision: no candidate exists** under the legacy scorer. It is superseded: the user found that `kspin_energy_score` used a different `g`, clipping rule, unclipped-selection flag, and joint/per-bit channel model for each trajectory, so portfolio energies were not comparable. Phase 18 replaces cross-trajectory selection with one shared exact re-encoded codeword likelihood per case, while keeping the same trajectories and at most six candidates. v20 remained the best accepted source until the shared-exact candidate was built and verified.
+
+## Phase 18 — shared-exact portfolio selection
+
+The exporter, validator, scalar Python decoder, batched energy path, C++ research harness, and manifest builder now accept opt-in per-case `selection_metric: "shared_exact"`. Every candidate trajectory still runs the same QAIA dynamics; only the final portfolio scorer changes to the exact full codeword likelihood that an unclipped K-spin energy minimizes. In joint cases the metric is `E = -sum_pairs(a*s0 + b*s1 + d*s0*s1)` and in per-bit cases it is `E = -sum_bits L_i*S_i`; C++ uses `linear = [2a,2b]` and `pair_d = 2d` so the argmin is unchanged. v20 manifests keep `legacy` and re-export byte-identically (`0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF`).
+
+Verification so far: strict C++17 build is clean; scalar, batched, and C++ hard decisions are bit-identical on case 7 and case 10 smoke manifests; the validator accepts shared-exact manifests; the focused exporter tests and the full 37-test suite pass. `tools/phase18_t4_shared_exact.py` runs the bounded greedy search for any case, using the accepted K-spin trajectory as the harness base for every case and the R-track K-spin tuning histories for cases `5`, `8`, and `11`. `tools/phase18_collect_finalists.py` builds a manifest config, `tools/phase18_make_v21.py` turns finalist reports into the manifest and source, `tools/phase18_v20_gate.py` checks candidate-vs-v20 binaries on identical frames, and `tools/phase18_final_gate.py` wraps the full checklist against v20. Cases `5`, `8`, and `11` produced no finalist and stay byte-identical to v20; cases `1`, `4`, `7`, and `10` all produced passing finalists.
+
+All four winning cases cleared the shared-exact per-case gate on seeds `2024`/`31337` at 1,000 frames and fresh `6060` at 300, each with a positive paired-bootstrap lower bound: case `1` K=6 `+3,778.3`/`+3,705.4` (`+3,610.1` fresh), case `4` K=6 `+4,889.5`/`+5,783.3` (`+4,324.7` fresh), case `7` K=6 `+3,682.4`/`+2,366.6` (`+3,114.1` fresh), and case `10` K=6 `+4,156.1`/`+5,998.2` (`+3,817.2` fresh). Cases `5`, `8`, and `11` found no finalist and stay byte-identical to v20. An independent binary-level gate of the case-7 finalist against v20 passed both seeds and kept all other cases byte-identical (`artifacts/phase18/case7_v20_binary_gate.json`). The v21 manifest and source are at `artifacts/phase18/v21_build/`; source size is `56,051` bytes and SHA-256 is `38BE5071CE25AD7C61541E30652729750679D150EE3677946DDB53D341768BDA`. The **user submitted v21 manually** and it was accepted at `2,123,197`, a `+20,313` gain over v20 (`submissions/v21/judge_result.json`). The agent did not submit. The local v20-anchored gate in `artifacts/phase18/final_v21/` was still running at submission time and is now informational only; the official judge result supersedes it.
 
 ## Submission history
 
@@ -337,6 +345,7 @@ v21 work order, in priority order:
 | v18b | `2,051,900` | `+13,106` vs v17 | accepted new best: energy-selected tau/xi portfolios on cases 7, 10 |
 | v19 | `2,081,900` | `+30,000` vs v18b | accepted new best: eliminated-spin K-spin decoder on cases 1, 4, 7, 10 |
 | v20_rt | `2,102,884` | `+20,984` vs v19 | accepted new best: fully gated R+T portfolios on cases 1, 5, 8, 10, 11; all five changed cases gained |
+| v21 | `2,123,197` | `+20,313` vs v20 | accepted new best: shared exact codeword-likelihood selection on cases 1, 4, 7, 10; cases 5, 8, 11 stay at v20 |
 
 Rate-level totals show where all durable progress came from:
 
@@ -358,8 +367,9 @@ Rate-level totals show where all durable progress came from:
 | v18b | `589,694` | `723,947` | `738,259` | `2,051,900` |
 | v19 | `619,694` | `723,947` | `738,259` | `2,081,900` |
 | v20_rt | `631,772` | `732,853` | `738,259` | `2,102,884` |
+| v21 | `652,085` | `732,853` | `738,259` | `2,123,197` |
 
-v17 per-case judge scores were not published, so its rate split is omitted. v18b's split is computed from its published per-case scores: all `R=2/3` and `R=3/4` totals remain at v15/v16 levels, while `R=1/2` rises to `589,694`. v19 leaves both high-rate totals unchanged and lifts `R=1/2` to `619,694`. v20 adds `+12,078` at `R=1/2` and `+8,906` at `R=2/3` while leaving `R=3/4` unchanged.
+v17 per-case judge scores were not published, so its rate split is omitted. v18b's split is computed from its published per-case scores: all `R=2/3` and `R=3/4` totals remain at v15/v16 levels, while `R=1/2` rises to `589,694`. v19 leaves both high-rate totals unchanged and lifts `R=1/2` to `619,694`. v20 adds `+12,078` at `R=1/2` and `+8,906` at `R=2/3` while leaving `R=3/4` unchanged. v21 adds all `+20,313` at `R=1/2` and leaves both high-rate totals exactly at v20 levels.
 
 Through v12, `R=1/2` had never improved over v1 and every durable gain came from high-rate per-case tuning. v13c changed that: scheduled bSB lifted `R=1/2` from `360,797` to `454,231` while leaving the eight high-rate cases bit-identical to v12. v14 completed the transition by replacing all eight high-rate dSB portfolios with tuned bSB trajectories, adding `+97,040` at `R=2/3` and `+50,156` at `R=3/4` with no regression in any case.
 
@@ -380,6 +390,7 @@ v15 changed the landscape rather than the schedules. The v14 trajectories were k
 11. **Fixing the continuous landscape, not just the schedule.** v15 kept v14's schedules and added an Onsager/TAP reaction term that is the gradient of a polynomial constant on `±1` spins. It improved all 12 cases and added `+167,981`, showing that plain bSB behaves like mean-field SB and that the reaction correction is the dominant remaining QAIA-internal lever.
 12. **Energy-selected compliant trajectory portfolios at `R=1/2`.** v18b combined five tuned bSB trajectories on case 7 and three on case 10 with exact energy selection, adding `+13,106` while all unchanged cases stayed byte-identical and judge runtime stayed below `14 s` per case.
 13. **Changing the spin variables can beat changing the schedule.** v19 eliminates parity spins on all four rate-1/2 cases. It passed both validation seeds, fresh seed `6060`, and runtime, then added exactly `+30,000` on the judge, confirming the `+28k/+35k` validation range.
+14. **Portfolio members need a shared, exact selection metric.** The legacy per-trajectory energy used different `g`, clipping, unclipped-selection, and channel models, so its energies were not comparable. v21 scores every candidate in a case with one exact re-encoded codeword likelihood, then selects the minimum. This added `+20,313` on cases `1`, `4`, `7`, and `10` without changing any high-rate case.
 
 ## Assumptions and directions that proved wrong
 

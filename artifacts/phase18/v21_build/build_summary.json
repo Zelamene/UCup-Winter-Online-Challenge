@@ -1,0 +1,17 @@
+{
+  "changed_cases": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "manifest": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase18\\v21_build\\manifest.json",
+  "selection_metrics": [
+    "legacy",
+    "shared_exact"
+  ],
+  "source": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase18\\v21_build\\submission.cpp",
+  "source_bytes": 56051,
+  "source_sha256": "38BE5071CE25AD7C61541E30652729750679D150EE3677946DDB53D341768BDA",
+  "version": "v21"
+}

@@ -64,7 +64,12 @@ def v19_manifest() -> dict[str, Any]:
     return json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
 
 
-def eval_case(index: int, trajectory_sets: list[list[dict[str, Any]]], note: str) -> dict[str, Any]:
+def eval_case(
+    index: int,
+    trajectory_sets: list[list[dict[str, Any]]],
+    note: str,
+    selection_metric: str | None = None,
+) -> dict[str, Any]:
     case = dict(v19_manifest()["cases"][index - 1])
     trajectories = [clean_config(traj) for traj in trajectory_sets[0]]
     case["trajectories"] = trajectories
@@ -73,6 +78,8 @@ def eval_case(index: int, trajectory_sets: list[list[dict[str, Any]]], note: str
     case["combine"] = "energy"
     case["steps"] = 50
     case["note"] = note
+    if selection_metric is not None:
+        case["selection_metric"] = selection_metric
     return case
 
 
@@ -80,11 +87,14 @@ def build_manifest(
     index: int,
     trajectory_sets: list[list[dict[str, Any]]],
     tag: str,
+    selection_metric: str | None = None,
 ) -> tuple[Path, Path, Path]:
     WORK.mkdir(parents=True, exist_ok=True)
     manifest = v19_manifest()
     manifest["cases"] = [
-        eval_case(index, [trajectories], f"phase17 {tag} config {position}")
+        eval_case(
+            index, [trajectories], f"phase17 {tag} config {position}", selection_metric
+        )
         for position, trajectories in enumerate(trajectory_sets)
     ]
     manifest["version"] = f"phase17_eval_{tag}"
@@ -133,6 +143,8 @@ def patch_main(source: str) -> str:
         if marker not in source:
             raise RuntimeError("cannot find iostream marker in generated source")
         source = source.replace(marker, marker + "#include <iomanip>\n", 1)
+    exact_metric = "static double shared_exact_energy(" in source
+    per_case_metric = "int shared_exact_energy;" in source
 
     old_main = "int main() {"
     helpers = """static bool apply_traj_override(
@@ -306,10 +318,7 @@ static std::vector<std::string> split_top_level(const std::string& text) {
                 const std::vector<double> weights = kspin_parity_weights(
                     row, k, m, cfg.g, cfg.clip
                 );
-                const double energy = kspin_energy_score(
-                    info_hards, row, k, info_starts, info_cols, weights,
-                    pair_linear, pair_d, cfg.select_unclipped
-                );
+                const double energy = __HARD_ENERGY_EXPR__;
                 int errors = 0;
                 for (int col = 0; col < k; ++col) {
                     if (info_hards[static_cast<size_t>(col)]
@@ -330,6 +339,26 @@ static std::vector<std::string> split_top_level(const std::string& text) {
         }
 
 """
+    legacy_hard_energy_expr = """kspin_energy_score(
+                        info_hards, row, k, info_starts, info_cols, weights,
+                        pair_linear, pair_d, cfg.select_unclipped
+                    )"""
+    exact_hard_energy_expr = """shared_exact_energy(
+                        encode_kspin_parity(info_hards, k, info_starts, info_cols),
+                        frame_joint ? frame_tables[0].linear : row,
+                        frame_joint ? &frame_tables[0].d : nullptr
+                    )"""
+    if exact_metric and per_case_metric:
+        hard_energy_expr = (
+            "(active->shared_exact_energy\n"
+            "                        ? " + exact_hard_energy_expr
+            + "\n                        : " + legacy_hard_energy_expr + ")"
+        )
+    elif exact_metric:
+        hard_energy_expr = exact_hard_energy_expr
+    else:
+        hard_energy_expr = legacy_hard_energy_expr
+    new_dispatch = new_dispatch.replace("__HARD_ENERGY_EXPR__", hard_energy_expr)
     source = source[:start] + new_dispatch + source[end:]
 
     output_start = source.index("        for (int col = 0; col < n; ++col) {\n            std::cout << decided")

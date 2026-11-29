@@ -26,6 +26,227 @@ U_TOKENS = (
     "__U_STRUCT_FIELDS__", "__U_G_UPDATE__", "__U_TAU_VALUE__",
     "__U_XI_MULT__", "__U_REACTION_COND__", "__U_BETA_VALUE__",
 )
+SELECTION_METRICS = {"legacy": False, "shared_exact": True}
+
+LEGACY_KSPIN_SELECTION = """            if (active->combine == Combine::Energy) {
+                double best_energy = kspin_energy_score(
+                    selected_info, row, k, info_starts, info_cols, kweights[0],
+                    active->trajectories[0].joint_pairs == 1 && frame_joint
+                        ? &frame_tables[0].linear : nullptr,
+                    active->trajectories[0].joint_pairs == 1 && frame_joint
+                        ? &frame_tables[0].d : nullptr,
+                    active->trajectories[0].select_unclipped
+                );
+                for (int index = 1; index < active->count; ++index) {
+                    const TrajectoryConfig& cfg = active->trajectories[static_cast<size_t>(index)];
+                    const bool traj_joint = (cfg.joint_pairs == 1 && frame_joint);
+                    const double value = kspin_energy_score(
+                        info_hards[static_cast<size_t>(index)], row, k,
+                        info_starts, info_cols, kweights[static_cast<size_t>(index)],
+                        traj_joint ? &frame_tables[0].linear : nullptr,
+                        traj_joint ? &frame_tables[0].d : nullptr,
+                        cfg.select_unclipped
+                    );
+                    if (value < best_energy) {
+                        best_energy = value;
+                        selected_info = info_hards[static_cast<size_t>(index)];
+                    }
+                }
+            } else if (active->combine == Combine::Vote) {
+                for (int col = 0; col < k; ++col) {
+                    int ones = 0;
+                    for (int index = 0; index < active->count; ++index) {
+                        ones += info_hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    selected_info[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
+                }
+            } else {
+                for (int col = 0; col < k; ++col) {
+                    double total = 0.0;
+                    for (int index = 0; index < active->count; ++index) {
+                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    selected_info[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
+                }
+            }"""
+
+SHARED_KSPIN_SELECTION = """            if (active->combine == Combine::Energy) {
+                const std::vector<double>& metric_linear =
+                    frame_joint ? frame_tables[0].linear : row;
+                const std::vector<double>* metric_d =
+                    frame_joint ? &frame_tables[0].d : nullptr;
+                std::vector<int> best_hard = encode_kspin_parity(
+                    info_hards[0], k, info_starts, info_cols
+                );
+                double best_energy = shared_exact_energy(best_hard, metric_linear, metric_d);
+                for (int index = 1; index < active->count; ++index) {
+                    std::vector<int> hard = encode_kspin_parity(
+                        info_hards[static_cast<size_t>(index)], k, info_starts, info_cols
+                    );
+                    const double value = shared_exact_energy(hard, metric_linear, metric_d);
+                    if (value < best_energy) {
+                        best_energy = value;
+                        best_hard = std::move(hard);
+                    }
+                }
+                for (int col = 0; col < k; ++col) {
+                    selected_info[static_cast<size_t>(col)] = best_hard[static_cast<size_t>(col)];
+                }
+            } else if (active->combine == Combine::Vote) {
+                for (int col = 0; col < k; ++col) {
+                    int ones = 0;
+                    for (int index = 0; index < active->count; ++index) {
+                        ones += info_hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    selected_info[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
+                }
+            } else {
+                for (int col = 0; col < k; ++col) {
+                    double total = 0.0;
+                    for (int index = 0; index < active->count; ++index) {
+                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    selected_info[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
+                }
+            }"""
+
+LEGACY_BSB_SELECTION = """            if (active->combine == Combine::Energy) {
+                double best_energy = energy_score(
+                    decided, *row_channel, starts, cols, lambdas[0],
+                    active->trajectories[0].joint_pairs == 1 ? frame_d : nullptr,
+                    active->trajectories[0].pair_scale
+                );
+                for (int index = 1; index < active->count; ++index) {
+                    const double value = energy_score(
+                        hards[static_cast<size_t>(index)], *row_channel, starts, cols,
+                        lambdas[static_cast<size_t>(index)],
+                        active->trajectories[static_cast<size_t>(index)].joint_pairs == 1
+                            ? frame_d : nullptr,
+                        active->trajectories[static_cast<size_t>(index)].pair_scale
+                    );
+                    if (value < best_energy) {
+                        best_energy = value;
+                        decided = hards[static_cast<size_t>(index)];
+                    }
+                }
+            } else if (active->combine == Combine::Vote) {
+                for (int col = 0; col < n; ++col) {
+                    int ones = 0;
+                    for (int index = 0; index < active->count; ++index) {
+                        ones += hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    decided[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
+                }
+            } else {
+                for (int col = 0; col < n; ++col) {
+                    double total = 0.0;
+                    for (int index = 0; index < active->count; ++index) {
+                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    decided[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
+                }
+            }"""
+
+SHARED_BSB_SELECTION = """            if (active->combine == Combine::Energy) {
+                const std::vector<double>& metric_linear =
+                    frame_joint ? frame_tables[0].linear : *row_channel;
+                const std::vector<double>* metric_d =
+                    frame_joint ? &frame_tables[0].d : nullptr;
+                double best_energy = shared_exact_energy(decided, metric_linear, metric_d);
+                for (int index = 1; index < active->count; ++index) {
+                    const double value = shared_exact_energy(
+                        hards[static_cast<size_t>(index)], metric_linear, metric_d
+                    );
+                    if (value < best_energy) {
+                        best_energy = value;
+                        decided = hards[static_cast<size_t>(index)];
+                    }
+                }
+            } else if (active->combine == Combine::Vote) {
+                for (int col = 0; col < n; ++col) {
+                    int ones = 0;
+                    for (int index = 0; index < active->count; ++index) {
+                        ones += hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    decided[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
+                }
+            } else {
+                for (int col = 0; col < n; ++col) {
+                    double total = 0.0;
+                    for (int index = 0; index < active->count; ++index) {
+                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
+                    }
+                    decided[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
+                }
+            }"""
+
+SHARED_SELECTION_HELPERS = """
+// One likelihood scale for every trajectory in a case: the exact Gray-pair
+// codeword log-likelihood scaled by the channel LLR convention.  Parity spins
+// are re-encoded from each candidate's information bits before scoring.
+static double shared_exact_energy(
+    const std::vector<int>& hard,
+    const std::vector<double>& linear,
+    const std::vector<double>* pair_d
+) {
+    double value = 0.0;
+    for (size_t col = 0; col < hard.size(); ++col) {
+        const double spin = (hard[col] == 0) ? 1.0 : -1.0;
+        value -= linear[col] * spin;
+    }
+    if (pair_d != nullptr) {
+        for (size_t pair = 0; pair < hard.size() / 2; ++pair) {
+            const double first = (hard[2 * pair] == 0) ? 1.0 : -1.0;
+            const double second = (hard[2 * pair + 1] == 0) ? 1.0 : -1.0;
+            value -= (*pair_d)[2 * pair] * first * second;
+        }
+    }
+    return value;
+}
+"""
+
+
+def _indent_block(block: str) -> str:
+    return "\n".join(
+        ("    " + line) if line.strip() else line for line in block.splitlines()
+    )
+
+
+def _conditional_selection(shared: str, legacy: str) -> str:
+    """Wrap both scorers so the choice remains per-case at runtime."""
+    return (
+        "            if (active->shared_exact_energy) {\n"
+        + _indent_block(shared)
+        + "\n            } else {\n"
+        + _indent_block(legacy)
+        + "\n            }"
+    )
+
+
+def selection_token_replacements(shared_exact: bool) -> dict[str, str]:
+    """Return template expansions for the opt-in shared likelihood scorer.
+
+    The legacy expansions reproduce the accepted exporter byte-for-byte.  When
+    any case opts in, the generated source branches on the per-case flag so
+    untouched cases keep their original selection behavior.
+    """
+    if not shared_exact:
+        return {
+            "__CASE_SELECTION_FIELDS__": "",
+            "__CASE_SELECTION_HELPERS__": "",
+            "__CASE_SELECTION_KSPIN__": LEGACY_KSPIN_SELECTION,
+            "__CASE_SELECTION_BSB__": LEGACY_BSB_SELECTION,
+        }
+    return {
+        "__CASE_SELECTION_FIELDS__": "\n    int shared_exact_energy;",
+        "__CASE_SELECTION_HELPERS__": SHARED_SELECTION_HELPERS,
+        "__CASE_SELECTION_KSPIN__": _conditional_selection(
+            SHARED_KSPIN_SELECTION, LEGACY_KSPIN_SELECTION
+        ),
+        "__CASE_SELECTION_BSB__": _conditional_selection(
+            SHARED_BSB_SELECTION, LEGACY_BSB_SELECTION
+        ),
+    }
 
 
 def u_token_replacements(enabled: bool) -> dict[str, str]:
@@ -116,7 +337,7 @@ struct CaseConfig {
     Combine combine;
     Mode mode;
     int count;
-    const TrajectoryConfig* trajectories;
+    const TrajectoryConfig* trajectories;__CASE_SELECTION_FIELDS__
 };
 
 __ARRAYS__
@@ -709,7 +930,7 @@ static double energy_score(
     }
     return channel_energy + 0.5 * lambd * penalty;
 }
-
+__CASE_SELECTION_HELPERS__
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -847,47 +1068,7 @@ int main() {
             }
 
             std::vector<int> selected_info = info_hards[0];
-            if (active->combine == Combine::Energy) {
-                double best_energy = kspin_energy_score(
-                    selected_info, row, k, info_starts, info_cols, kweights[0],
-                    active->trajectories[0].joint_pairs == 1 && frame_joint
-                        ? &frame_tables[0].linear : nullptr,
-                    active->trajectories[0].joint_pairs == 1 && frame_joint
-                        ? &frame_tables[0].d : nullptr,
-                    active->trajectories[0].select_unclipped
-                );
-                for (int index = 1; index < active->count; ++index) {
-                    const TrajectoryConfig& cfg = active->trajectories[static_cast<size_t>(index)];
-                    const bool traj_joint = (cfg.joint_pairs == 1 && frame_joint);
-                    const double value = kspin_energy_score(
-                        info_hards[static_cast<size_t>(index)], row, k,
-                        info_starts, info_cols, kweights[static_cast<size_t>(index)],
-                        traj_joint ? &frame_tables[0].linear : nullptr,
-                        traj_joint ? &frame_tables[0].d : nullptr,
-                        cfg.select_unclipped
-                    );
-                    if (value < best_energy) {
-                        best_energy = value;
-                        selected_info = info_hards[static_cast<size_t>(index)];
-                    }
-                }
-            } else if (active->combine == Combine::Vote) {
-                for (int col = 0; col < k; ++col) {
-                    int ones = 0;
-                    for (int index = 0; index < active->count; ++index) {
-                        ones += info_hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
-                    }
-                    selected_info[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
-                }
-            } else {
-                for (int col = 0; col < k; ++col) {
-                    double total = 0.0;
-                    for (int index = 0; index < active->count; ++index) {
-                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
-                    }
-                    selected_info[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
-                }
-            }
+__CASE_SELECTION_KSPIN__
             decided = encode_kspin_parity(selected_info, k, info_starts, info_cols);
         } else {
             std::vector<std::vector<int>> hards(static_cast<size_t>(active->count));
@@ -918,42 +1099,7 @@ int main() {
             }
 
             decided = hards[0];
-            if (active->combine == Combine::Energy) {
-                double best_energy = energy_score(
-                    decided, *row_channel, starts, cols, lambdas[0],
-                    active->trajectories[0].joint_pairs == 1 ? frame_d : nullptr,
-                    active->trajectories[0].pair_scale
-                );
-                for (int index = 1; index < active->count; ++index) {
-                    const double value = energy_score(
-                        hards[static_cast<size_t>(index)], *row_channel, starts, cols,
-                        lambdas[static_cast<size_t>(index)],
-                        active->trajectories[static_cast<size_t>(index)].joint_pairs == 1
-                            ? frame_d : nullptr,
-                        active->trajectories[static_cast<size_t>(index)].pair_scale
-                    );
-                    if (value < best_energy) {
-                        best_energy = value;
-                        decided = hards[static_cast<size_t>(index)];
-                    }
-                }
-            } else if (active->combine == Combine::Vote) {
-                for (int col = 0; col < n; ++col) {
-                    int ones = 0;
-                    for (int index = 0; index < active->count; ++index) {
-                        ones += hards[static_cast<size_t>(index)][static_cast<size_t>(col)];
-                    }
-                    decided[static_cast<size_t>(col)] = (2 * ones >= active->count) ? 1 : 0;
-                }
-            } else {
-                for (int col = 0; col < n; ++col) {
-                    double total = 0.0;
-                    for (int index = 0; index < active->count; ++index) {
-                        total += softs[static_cast<size_t>(index)][static_cast<size_t>(col)];
-                    }
-                    decided[static_cast<size_t>(col)] = (total < 0.0) ? 1 : 0;
-                }
-            }
+__CASE_SELECTION_BSB__
         }
 
         for (int col = 0; col < n; ++col) {
@@ -1028,6 +1174,9 @@ def validate_case(case: object, label: str) -> dict:
         raise ValueError(f"{label}: invalid mode {mode!r}")
     if combine not in COMBINES:
         raise ValueError(f"{label}: invalid combine {combine!r}")
+    selection_metric = case.get("selection_metric", "legacy")
+    if selection_metric not in SELECTION_METRICS:
+        raise ValueError(f"{label}: invalid selection_metric {selection_metric!r}")
     if int(case.get("steps", -1)) != STEPS:
         raise ValueError(f"{label}: steps must be {STEPS}, got {case.get('steps')!r}")
 
@@ -1137,6 +1286,8 @@ def validate_case(case: object, label: str) -> dict:
         "snr": snr,
         "mode": mode,
         "combine": combine,
+        "selection_metric": selection_metric,
+        "shared_exact": SELECTION_METRICS[selection_metric],
         "trajectories": trajectories,
         "dt": dt,
         "schedules": schedules,
@@ -1147,7 +1298,13 @@ def validate_case(case: object, label: str) -> dict:
     }
 
 
-def make_case_block(index: int, case: dict, u_extended: bool = False) -> tuple[str, str]:
+def make_case_block(
+    index: int,
+    case: dict,
+    u_extended: bool = False,
+    shared_exact: bool = False,
+    shared_exact_enabled: bool = False,
+) -> tuple[str, str]:
     prefix = f"TRAJ_{index}"
     schedule_blocks: list[str] = []
     case_dt_values = _schedule_values(case["dt"], f"{prefix} dt")
@@ -1268,7 +1425,9 @@ def make_case_block(index: int, case: dict, u_extended: bool = False) -> tuple[s
     )
     entry = (
         f"{{{case['n']}, {case['k']}, {_fmt(case['snr'])}, "
-        f"{COMBINES[case['combine']]}, {MODES[case['mode']]}, {len(rows)}, {prefix}}}"
+        f"{COMBINES[case['combine']]}, {MODES[case['mode']]}, {len(rows)}, {prefix}"
+        + (f", {1 if shared_exact else 0}" if shared_exact_enabled else "")
+        + "}"
     )
     return "\n".join(schedule_blocks + [array]), entry
 
@@ -1293,8 +1452,11 @@ def main() -> None:
         case = validate_case(raw, "fallback" if index == 0 else f"case {index}")
         validated.append(case)
     u_extended = any(case["u_extended"] for case in validated)
+    shared_exact = any(case["shared_exact"] for case in validated)
     for index, case in enumerate(validated):
-        array, entry = make_case_block(index, case, u_extended)
+        array, entry = make_case_block(
+            index, case, u_extended, case["shared_exact"], shared_exact
+        )
         pieces.append(array)
         if index == 0:
             pieces.append(f"static const CaseConfig FALLBACK = {entry};")
@@ -1316,6 +1478,8 @@ def main() -> None:
         .replace("__COUNT__", str(case_count))
     )
     for token, replacement in u_token_replacements(u_extended).items():
+        source = source.replace(token, replacement)
+    for token, replacement in selection_token_replacements(shared_exact).items():
         source = source.replace(token, replacement)
     if "__" in source:
         raise ValueError("unreplaced template token remains")

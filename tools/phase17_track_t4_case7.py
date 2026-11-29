@@ -79,10 +79,10 @@ def greedy_additions(
     pool: list[dict[str, Any]],
     start: list[int],
     frames: int,
+    reference_errors: np.ndarray,
 ) -> tuple[list[list[int]], list[dict[str, Any]]]:
     k = tt.dims(INDEX)[1]
-    baseline = tt.baseline_errors(INDEX, tt.TRAIN_SEED, frames)
-    baseline_score = tt.score(baseline, k)
+    baseline_score = tt.score(reference_errors, k)
     errors, energies = cache.hards(
         tt.TRAIN_SEED, frames, [variant["spec"] for variant in pool]
     )
@@ -144,6 +144,7 @@ def greedy_additions(
 
 def gate(
     cache: tt.EvalCache,
+    reference_cache: tt.EvalCache,
     pool: list[dict[str, Any]],
     selections: list[list[int]],
     history: list[dict[str, Any]],
@@ -158,8 +159,9 @@ def gate(
         spec = tt.portfolio_spec(INDEX, [item["config"] for item in chosen])
         seed_rows: list[dict[str, Any]] = []
         for seed in tt.GATE_SEEDS:
-            errors = cache.errors(seed, 1000, [spec, base_spec])
-            report = tt.compare(errors[spec], errors[base_spec], k)
+            errors = cache.errors(seed, 1000, spec)
+            reference = reference_cache.errors(seed, 1000, base_spec)
+            report = tt.compare(errors[spec], reference[base_spec], k)
             seed_rows.append({
                 "seed": int(seed), "frames": 1000, **report,
                 "v19": tt.v19_report(INDEX, seed, errors[spec]),
@@ -170,8 +172,9 @@ def gate(
                 f"{report['gain_ci_95'][1]:+.1f}]",
                 flush=True,
             )
-        errors = cache.errors(tt.FRESH_SEED, 300, [spec, base_spec])
-        fresh = tt.compare(errors[spec], errors[base_spec], k)
+        errors = cache.errors(tt.FRESH_SEED, 300, spec)
+        reference = reference_cache.errors(tt.FRESH_SEED, 300, base_spec)
+        fresh = tt.compare(errors[spec], reference[base_spec], k)
         fresh["seed"] = int(tt.FRESH_SEED)
         fresh["frames"] = 300
         fresh["v19"] = tt.v19_report(INDEX, tt.FRESH_SEED, errors[spec])
@@ -210,6 +213,7 @@ def gate(
     return {
         "case": INDEX,
         "baseline": "accepted v20/v19 case-7 portfolio",
+        "selection_metric": getattr(cache, "selection_metric", "legacy"),
         "training_seed": tt.TRAIN_SEED,
         "training_frames": tt.training_frames(INDEX),
         "gate_rule": (
@@ -227,16 +231,35 @@ def gate(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=int, default=tt.training_frames(INDEX))
+    parser.add_argument(
+        "--selection-metric", choices=("legacy", "shared_exact"), default="legacy"
+    )
     parser.add_argument("--out", type=Path, default=OUT_DIR / "greedy_N7.json")
     args = parser.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     pool, start = variants()
     print(f"T4 case {INDEX}: {len(pool)} variants; v20 start {start}", flush=True)
-    exe = tt.build_exe(INDEX, tt.Registry(INDEX), "t4_N7")
+    exact = args.selection_metric == "shared_exact"
+    exe = tt.build_exe(
+        INDEX, tt.Registry(INDEX), "t4_N7", args.selection_metric
+    )
     cache = tt.EvalCache(exe, INDEX)
-    selections, history = greedy_additions(cache, pool, start, args.frames)
-    report = gate(cache, pool, selections, history)
+    cache.selection_metric = args.selection_metric
+    legacy_cache = cache
+    reference_errors = tt.baseline_errors(INDEX, tt.TRAIN_SEED, args.frames)
+    if exact:
+        legacy_exe = tt.build_exe(INDEX, tt.Registry(INDEX), "t4_N7_legacy")
+        legacy_cache = tt.EvalCache(legacy_exe, INDEX)
+        base_configs = [pool[position]["config"] for position in start]
+        base_spec = tt.portfolio_spec(INDEX, base_configs)
+        reference_errors = legacy_cache.errors(
+            tt.TRAIN_SEED, args.frames, base_spec
+        )[base_spec]
+    selections, history = greedy_additions(
+        cache, pool, start, args.frames, reference_errors
+    )
+    report = gate(cache, legacy_cache, pool, selections, history)
     tt.write_json(args.out, report)
     print(
         f"Saved {args.out}; finalist="

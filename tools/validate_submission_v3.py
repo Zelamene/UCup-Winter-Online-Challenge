@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODES = {"dsb", "bsb", "kspin"}
 COMBINES = {"energy", "vote", "soft_vote"}
+SELECTION_METRICS = {"legacy", "shared_exact"}
 
 # Phase 13 ceiling analysis is offline-only.  Reject generated sources that
 # mention any of the isolation markers or helper symbols from tools/ceiling.
@@ -46,6 +47,9 @@ def validate_case(case: dict, label: str) -> tuple[dict, list[str]]:
         errors.append(f"{label}: invalid mode {case.get('mode')!r}")
     if case.get("combine") not in COMBINES:
         errors.append(f"{label}: invalid combine {case.get('combine')!r}")
+    selection_metric = case.get("selection_metric", "legacy")
+    if selection_metric not in SELECTION_METRICS:
+        errors.append(f"{label}: invalid selection_metric {selection_metric!r}")
 
     dt_value = case.get("dt", 0.2)
     if isinstance(dt_value, (list, tuple)):
@@ -163,6 +167,7 @@ def validate_case(case: dict, label: str) -> tuple[dict, list[str]]:
         "snr": case.get("snr"),
         "mode": case.get("mode"),
         "combine": case.get("combine"),
+        "selection_metric": selection_metric,
         "trajectory_count": len(trajectories),
     }, errors
 

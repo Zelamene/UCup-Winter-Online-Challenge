@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPORTER = ROOT / "tools" / "export_submission_cpp_v3.py"
 V19_MANIFEST = ROOT / "artifacts" / "phase16_case_manifest_v19.json"
 V19_SOURCE_SHA256 = "9A940D50831F1A2FAAE7E3BF9435E588259C5868BDC784EAF0FDE1516F2696B7"
+V20_MANIFEST = ROOT / "artifacts" / "phase17" / "manifest_rt_v2.json"
+V20_SOURCE_SHA256 = "0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF"
 
 
 def export(manifest: dict, directory: Path) -> Path:
@@ -77,6 +80,66 @@ class ExportUnfoldTapsTests(unittest.TestCase):
                 exporter.validate_case(
                     {**manifest["cases"][3], "trajectories": [traj]}, "case 4"
                 )
+        finally:
+            sys.path.pop(0)
+
+    def test_v20_manifest_reexports_byte_identical_source(self) -> None:
+        manifest = json.loads(V20_MANIFEST.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            source = export(manifest, Path(tmp))
+            digest = hashlib.sha256(source.read_bytes()).hexdigest().upper()
+            self.assertEqual(digest, V20_SOURCE_SHA256)
+
+    def test_shared_exact_selection_metric_is_exported(self) -> None:
+        manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
+        manifest["cases"][6]["selection_metric"] = "shared_exact"
+        with tempfile.TemporaryDirectory() as tmp:
+            text = export(manifest, Path(tmp)).read_text(encoding="utf-8")
+        self.assertIn("static double shared_exact_energy(", text)
+        self.assertIn("int shared_exact_energy;", text)
+        self.assertNotIn("__CASE_SELECTION_", text)
+
+    def test_shared_exact_selection_is_per_case(self) -> None:
+        manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
+        manifest["cases"][6]["selection_metric"] = "shared_exact"
+        with tempfile.TemporaryDirectory() as tmp:
+            text = export(manifest, Path(tmp)).read_text(encoding="utf-8")
+        block = re.search(
+            r"static const CaseConfig CASES\[\d+\] = \{(.*)\};", text
+        ).group(1)
+        entries = [item.strip() for item in block.split("}, {")]
+        entries[0] = entries[0].lstrip("{").strip()
+        entries[-1] = entries[-1].rstrip("}").strip()
+        self.assertEqual(len(entries), len(manifest["cases"]))
+        self.assertTrue(entries[6].endswith(", 1"))
+        for index, entry in enumerate(entries):
+            if index != 6:
+                self.assertTrue(entry.endswith(", 0"), index)
+        self.assertEqual(text.count("if (active->shared_exact_energy) {"), 2)
+
+    def test_validator_accepts_shared_exact_selection_metric(self) -> None:
+        manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
+        manifest["cases"][6]["selection_metric"] = "shared_exact"
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            import validate_submission_v3 as validator
+            summary, errors = validator.validate_case(manifest["cases"][6], "case 7")
+        finally:
+            sys.path.pop(0)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["selection_metric"], "shared_exact")
+
+    def test_invalid_selection_metric_is_rejected(self) -> None:
+        manifest = json.loads(V19_MANIFEST.read_text(encoding="utf-8"))
+        manifest["cases"][6]["selection_metric"] = "bogus"
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            import export_submission_cpp_v3 as exporter
+            import validate_submission_v3 as validator
+            with self.assertRaisesRegex(ValueError, "invalid selection_metric"):
+                exporter.validate_case(manifest["cases"][6], "case 7")
+            _, errors = validator.validate_case(manifest["cases"][6], "case 7")
+            self.assertTrue(any("invalid selection_metric" in item for item in errors))
         finally:
             sys.path.pop(0)
 

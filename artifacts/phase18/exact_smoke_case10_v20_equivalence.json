@@ -1,0 +1,29 @@
+{
+  "all_passed": true,
+  "binary": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase18\\exact_smoke_case10_v20.exe",
+  "frames": 3,
+  "manifest": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase18\\exact_smoke_case10_v20_manifest.json",
+  "results": [
+    {
+      "all_equal": true,
+      "batched_equals_cpp_selected": true,
+      "frames": 3,
+      "k": 1944,
+      "n": 3888,
+      "per_trajectory_scalar_equals_batched": [
+        true,
+        true
+      ],
+      "scalar_equals_batched_selected": true,
+      "scalar_equals_cpp_selected": true,
+      "selected_indices": [
+        1,
+        1,
+        0
+      ],
+      "snr": 6.0,
+      "trajectory_count": 2
+    }
+  ],
+  "seed": 911
+}

@@ -333,6 +333,23 @@ def check_penalty(workspace: CaseWorkspace, spins: np.ndarray) -> np.ndarray:
     return np.sum(1.0 - products, axis=1)
 
 
+def shared_exact_energy(
+    workspace: CaseWorkspace,
+    hard: np.ndarray,
+    joint_pairs: bool,
+) -> np.ndarray:
+    """Shared full-codeword likelihood score for batched portfolio selection."""
+    spins = 1.0 - 2.0 * np.asarray(hard, dtype=np.float64)
+    if joint_pairs:
+        channel, pair_d = pair_channel(workspace.tables, workspace.frames)
+        value = -np.sum(channel * spins, axis=1)
+        value -= np.sum(
+            pair_d[:, 0::2] * spins[:, 0::2] * spins[:, 1::2], axis=1
+        )
+        return value
+    return -np.sum(workspace.case["llr"] * spins, axis=1)
+
+
 def trajectory_energies(
     workspace: CaseWorkspace,
     hard: np.ndarray,
@@ -340,6 +357,10 @@ def trajectory_energies(
     energy_lambda: float | None = None,
 ) -> np.ndarray:
     """Exact C++ energy-combine score for one trajectory's hard decisions."""
+    if config.get("selection_metric", "legacy") == "shared_exact":
+        return shared_exact_energy(
+            workspace, hard, bool(config.get("selection_joint_pairs", 0))
+        )
     if str(config.get("mode", "bsb")) == "kspin":
         joint = int(config.get("joint_pairs", 0))
         return workspace.sim.compute_kspin_energies(

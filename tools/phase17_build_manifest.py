@@ -77,6 +77,10 @@ def main() -> None:
     parser.add_argument("--configs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--version", default="v20")
+    parser.add_argument(
+        "--selection-metric", choices=("legacy", "shared_exact"), default=None,
+        help="selection metric for every replaced case",
+    )
     args = parser.parse_args()
 
     manifest = json.loads(args.base.read_text(encoding="utf-8"))
@@ -117,6 +121,9 @@ def main() -> None:
             "steps": int(raw_case.get("steps", base_case.get("steps", 50))),
             "trajectories": trajectories,
         })
+        selection_metric = raw_case.get("selection_metric", args.selection_metric)
+        if selection_metric is not None:
+            case["selection_metric"] = selection_metric
         note = str(raw_case.get("note", f"{args.version} selected decoder for case {index}"))
         case["note"] = note
         for key in ("tau_cls", "xi_cls", "beta_cls", "beta_values", "g_values"):

@@ -29,6 +29,7 @@ DEFAULT_OUTPUT = ROOT / "artifacts" / "phase8_python_v3_public.out"
 
 MODES = ("dsb", "bsb", "kspin")
 COMBINES = ("energy", "vote", "soft_vote")
+SELECTION_METRICS = ("legacy", "shared_exact")
 MAX_TRAJECTORIES = 6
 MANIFEST_STEPS = 50
 SCHEDULE_KEYS = ("tau", "xi", "lambd", "delta", "dt")
@@ -314,7 +315,7 @@ def decode_trajectory(
     )
 
 
-def _validate_case(case: dict) -> tuple[str, str, list[dict], float, int]:
+def _validate_case(case: dict) -> tuple[str, str, str, list[dict], float, int]:
     if not isinstance(case, dict):
         raise ValueError(f"case must be a dict, got {type(case).__name__}")
     mode = case.get("mode")
@@ -323,6 +324,11 @@ def _validate_case(case: dict) -> tuple[str, str, list[dict], float, int]:
         raise ValueError(f"invalid mode {mode!r}; expected one of {MODES}")
     if combine not in COMBINES:
         raise ValueError(f"invalid combine {combine!r}; expected one of {COMBINES}")
+    selection_metric = case.get("selection_metric", "legacy")
+    if selection_metric not in SELECTION_METRICS:
+        raise ValueError(
+            f"invalid selection_metric {selection_metric!r}; expected one of {SELECTION_METRICS}"
+        )
 
     trajectories = case.get("trajectories")
     if not isinstance(trajectories, (list, tuple)):
@@ -364,7 +370,7 @@ def _validate_case(case: dict) -> tuple[str, str, list[dict], float, int]:
                 raise ValueError(
                     f"trajectory {index} energy_lambda must be non-negative, got {energy_lambda}"
                 )
-    return mode, combine, list(trajectories), dt, MANIFEST_STEPS
+    return mode, combine, selection_metric, list(trajectories), dt, MANIFEST_STEPS
 
 
 def _energy(
@@ -392,6 +398,21 @@ def _energy(
     return channel + 0.5 * lambd * penalty
 
 
+def _shared_exact_energy(
+    hard: np.ndarray,
+    rates: np.ndarray,
+    tables: tuple[np.ndarray, np.ndarray, np.ndarray] | None,
+) -> float:
+    """Exact full-codeword likelihood, identical for every trajectory in a case."""
+    spins = 1.0 - 2.0 * np.asarray(hard, dtype=np.float64)
+    if tables is None:
+        return float(-np.sum(rates * spins))
+    linear, pair_d = _pair_channel_field(rates, tables)
+    value = -float(np.sum(linear * spins))
+    value -= float(np.sum(pair_d[0::2] * spins[0::2] * spins[1::2]))
+    return value
+
+
 def _encode_kspin_parity(h: np.ndarray, k: int, info_bits: np.ndarray) -> np.ndarray:
     """Re-encode parity positions from decoded information bits."""
     _m, supports, _degree = kspin_ref.info_topology(h, k)
@@ -412,6 +433,7 @@ def _decode_kspin_frame(
     case: dict,
     trajectories: list[dict],
     steps: int,
+    selection_metric: str,
 ) -> list[int]:
     """Scalar K-spin frame decode, mirroring the exported C++ operation order."""
     rates = np.asarray(llr, dtype=np.float64)
@@ -432,6 +454,19 @@ def _decode_kspin_frame(
 
     if len(results) == 1:
         info_bits = results[0][0]
+    elif selection_metric == "shared_exact" and case["combine"] == "energy":
+        tables = (
+            build_pair_tables(rates, float(case["snr"]))
+            if any(int(traj.get("joint_pairs", 0)) for traj in trajectories)
+            else None
+        )
+        energies = [
+            _shared_exact_energy(
+                _encode_kspin_parity(h, k, info), rates, tables
+            )
+            for info, _soft in results
+        ]
+        info_bits = results[int(np.argmin(energies))][0]
     elif case["combine"] == "energy":
         energies = [
             kspin_ref.energy(
@@ -452,9 +487,11 @@ def _decode_kspin_frame(
 
 def decode_frame(llr: np.ndarray, h: np.ndarray, case: dict) -> list[int]:
     """Decode one frame using the combine rule declared by ``case``."""
-    mode, combine, trajectories, dt, steps = _validate_case(case)
+    mode, combine, selection_metric, trajectories, dt, steps = _validate_case(case)
     if mode == "kspin":
-        return _decode_kspin_frame(llr, h, case, trajectories, steps)
+        return _decode_kspin_frame(
+            llr, h, case, trajectories, steps, selection_metric
+        )
 
     sparse = _build_sparse(h)
     rates = np.asarray(llr, dtype=np.float64)
@@ -469,18 +506,24 @@ def decode_frame(llr: np.ndarray, h: np.ndarray, case: dict) -> list[int]:
     ]
 
     if combine == "energy":
-        energies = [
-            _energy(
-                hard,
-                _pair_channel_field(rates, tables)[0] if tables is not None and int(traj.get("joint_pairs", 0)) else rates,
-                sparse,
-                _finite(traj["energy_lambda"], f"trajectory {index} energy_lambda"),
-                tables if int(traj.get("joint_pairs", 0)) else None,
-                _finite(traj.get("pair_scale", 1.0), f"trajectory {index} pair_scale"),
-            )
-            for index, (hard, _x) in enumerate(results)
-            for traj in (trajectories[index],)
-        ]
+        if selection_metric == "shared_exact":
+            energies = [
+                _shared_exact_energy(hard, rates, tables)
+                for hard, _x in results
+            ]
+        else:
+            energies = [
+                _energy(
+                    hard,
+                    _pair_channel_field(rates, tables)[0] if tables is not None and int(traj.get("joint_pairs", 0)) else rates,
+                    sparse,
+                    _finite(traj["energy_lambda"], f"trajectory {index} energy_lambda"),
+                    tables if int(traj.get("joint_pairs", 0)) else None,
+                    _finite(traj.get("pair_scale", 1.0), f"trajectory {index} pair_scale"),
+                )
+                for index, (hard, _x) in enumerate(results)
+                for traj in (trajectories[index],)
+            ]
         return results[int(np.argmin(energies))][0]
 
     if combine == "vote":

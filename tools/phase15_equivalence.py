@@ -41,6 +41,10 @@ def trajectory_config(case: dict, traj: dict) -> dict:
     config["n"] = int(case["n"])
     config["k"] = int(case["k"])
     config["snr"] = float(case["snr"])
+    config["selection_metric"] = case.get("selection_metric", "legacy")
+    config["selection_joint_pairs"] = int(
+        any(int(traj.get("joint_pairs", 0)) for traj in case.get("trajectories", []))
+    )
     return config
 
 

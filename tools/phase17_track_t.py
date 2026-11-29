@@ -269,9 +269,13 @@ class EvalCache:
         return errors, energies
 
 
-def build_exe(index: int, registry: Registry, tag: str) -> Path:
+def build_exe(
+    index: int, registry: Registry, tag: str, selection_metric: str | None = None
+) -> Path:
     sets = [[config] for config in registry.configs]
-    _manifest, _source, exe = ce.build_manifest(index, sets, tag)
+    _manifest, _source, exe = ce.build_manifest(
+        index, sets, tag, selection_metric=selection_metric
+    )
     return exe
 
 
