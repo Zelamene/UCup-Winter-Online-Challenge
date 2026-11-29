@@ -17,10 +17,10 @@ Objective: increase the judge score beyond the current accepted best while keepi
 
 | Item | Value |
 |---|---:|
-| Best accepted | v20_rt, `2,102,884` |
-| Last submitted | v20_rt, `2,102,884` (`+20,984` vs v19); user submitted manually |
-| Local candidate | none; v20 is accepted and is the new base |
-| Active decision | use v20 as the base for all future candidates; v19 is the immediate fallback and v18b the older fallback |
+| Best accepted | v21, `2,123,197` |
+| Last submitted | v21, `2,123,197` (`+20,313` vs v20); user submitted manually |
+| Local candidate | none; v21 is accepted and is the new base |
+| Active decision | use v21 as the base for all future candidates; v20 is the immediate fallback and v19 the older fallback |
 | Public input dispatch | `N=1944, R=3/4, SNR≈10.3` (nearest configured `10.5`) |
 | Public BER, v8–v13c | `0.024784636` |
 | Public BER, v14 | `0.019216735` |
@@ -36,6 +36,9 @@ Objective: increase the judge score beyond the current accepted best while keepi
 | v20 per-case scores | `[140701,177394,185451,154670,182680,183299,159042,186556,184485,177359,186223,185024]` |
 | v20 judge runtime | `392–7,821ms` per case; total `26,174ms` — well under the 2-minute limit |
 | v20 source | `47,323` bytes; SHA-256 `0D15F67DB48FB7AC678AC1216EF0BF26B4ECD84BC512F79D359D25EB36D2FAAF` |
+| v21 per-case scores | `[142049,177394,185451,162524,182680,183299,166462,186556,184485,181050,186223,185024]` |
+| v21 judge runtime | `390–16,507ms` per case; total `43,037ms` — well under the 2-minute limit |
+| v21 source | `56,051` bytes; SHA-256 `38BE5071CE25AD7C61541E30652729750679D150EE3677946DDB53D341768BDA` |
 | Torch | `2.15.0+cpu` installed from the CPU wheel index; no numpy-adjoint fallback needed |
 | Phase 17 baseline | `artifacts/baseline_cache_v19/` (generated from the submitted v19 source) |
 | Phase 17 gate | `tools/phase17_case_gate.py` — 1,000-frame seeds against v19 |
