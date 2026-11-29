@@ -1,0 +1,46 @@
+Contest Clarifications
+Subject: General Issue | Jury @ 2 days ago
+Several teams have asked variants of the same question, so here is one consolidated answer.
+
+What is judged. The output is B·N bits, but the output is not the only thing being judged. The Requirements are part of the problem statement, not suggestions. A submission that reaches a lower BER by violating Requirement 1 or 2 is invalid regardless of its output, and a violation cannot be made acceptable by renaming or restructuring the algorithm. Compliance is checked on the submitted code and report. If you are unsure whether a design is compliant, ask before submitting — describing the actual update rule, not its name.
+
+The limit of 6 (Requirement 2). 6 is a hard cap on the total number of initial guesses generated per codeword. It applies whether the initial states are random or deterministic, whether they are generated at the start or during decoding, and whether they run in parallel or sequentially. In particular, the following are not allowed:
+
+running 6 trajectories, detecting failure (parity check, likelihood, …), and then launching additional trajectories for that frame;
+restarting from a different perturbed state, or from the same state with a different cost function, as a new trajectory;
+keeping the best of 6 and spawning 6 more from it. Failure detection itself is allowed, and may be used to select the best of the ≤6 candidates. It may not be used to trigger additional trajectories.
+The limit of 50 steps. N_steps ≤ 50 is cumulative across all stages that run sequentially, per the definition in the statement (Module A 50 + Module B 50 = 100 is over the limit). Parallel replicas each have their own 50-step budget; sequential stages share one.
+
+Boundary with BP (Requirement 1). The limitation lies in the update mechanism. When updating the variable x_i corresponding to the spin, the force/gradient must be a function of the bit state or of {x_i}. If the state includes independent per-edge variables (one copy of a spin per check it belongs to) and the update is a tanh/atanh-product over the other members of a check whose fixed points coincide with the stationary points of the Bethe free energy, that is belief propagation in continuous variables and is invalid. The analytic form of the force may otherwise be nonlinear (e.g. a saturating function of a product of spins); the cost function may be designed freely.
+
+If your scheme needs more attempts. Spend the budget differently rather than exceeding it: fewer steps per trajectory, deterministic perturbations that are part of a single trajectory's update rather than new initial guesses, or a better cost function.
+
+多支队伍问了同一问题的不同变体，此处统一答复。
+
+判什么。 输出是 B·N 个比特，但被判的不只是输出。Requirements 是题面的一部分，不是建议。通过违反 Requirement 1 或 2 换来更低 BER 的提交无效，与输出无关；违规也不能通过给算法改名或改结构变得可接受。合规性依据提交的代码和报告检查。若不确定设计是否合规，请在提交前询问——描述实际的更新规则，而不是它的名字。
+
+6 的限制（Requirement 2）。 6 是每个码字生成的初始猜测总数的硬上限。无论初态是随机还是确定性、在开始时生成还是在译码过程中生成、并行还是串行，都适用。特别是以下不允许：
+
+跑 6 条轨迹，检测到失败（校验、似然……），再为该帧启动额外轨迹；
+从扰动后的不同状态重启，或从同一状态换代价函数重启，作为一条新轨迹；
+保留 6 个中最好的，再从它派生 6 个。 失败检测本身允许，可用于从 ≤6 个候选中选最优；不可用于触发额外轨迹。
+50 步的限制。 N_steps ≤ 50 对所有串行阶段累计，按题面定义（模块 A 50 步 + 模块 B 50 步 = 100，超限）。并行副本各有 50 步预算；串行阶段共享一个。
+
+与 BP 的边界（Requirement 1）。 限制的是更新机制，更新自旋对应的变量x_i时，作用力/或梯度必须是比特状态或者{x_i}的函数。若状态含独立的每边变量（自旋在其所属每个校验处各有一份副本），且更新是对校验内其他成员的 tanh/atanh 乘积、不动点与 Bethe 自由能驻点重合，那它就是以连续变量写成的 BP，无效。除此之外，作用力的解析形式可以非线性（如自旋乘积的饱和函数）；代价函数可自由设计。
+
+若方案需要更多尝试。 换一种花预算的方式，而不是超出预算：每条轨迹减少步数、把确定性扰动做成单条轨迹更新的一部分而非新的初始猜测，或改进代价函数。
+
+Subject: General Issue | Jury @ 3 days ago
+此前预告的大样例现已公布，供大家参考。我们也修正了题面中的几处笔误。请前往比赛页面查看新增样例。
+
+The additional large sample cases we mentioned earlier are now available on the contest page. We’ve also corrected a few typos in the problem statement.
+
+Subject: General Issue | Jury @ 4 days ago
+经出题方确认，本次比赛不会公开数据生成器。出题方将于今天晚些时候生成并公布更多大样例。题面表述给大家造成了困惑，我们深表歉意。
+
+The problem setters have since confirmed that they will not release the generator. The setters will generate and publish additional large sample cases later today. We apologize for the confusion caused by the wording in the statement.
+
+Subject: General Issue | Jury @ 4 days ago
+由于配置问题，比赛题目未能按时上线。由此给各位选手带来的不便，我们深表歉意。目前题目已上线，选手可前往比赛页面查看并提交解答。
+
+A configuration issue delayed the release of the contest problems. We sincerely apologize for the inconvenience. The problems are now available on the contest page, and you can submit your solutions.
