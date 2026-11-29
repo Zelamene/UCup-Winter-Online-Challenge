@@ -1,0 +1,14 @@
+{
+  "input": "C:\\Users\\shazi\\Downloads\\UCup-Winter-Online-Challenge\\Problem statements\\publish.in",
+  "answer": "C:\\Users\\shazi\\Downloads\\UCup-Winter-Online-Challenge\\Problem statements\\publish.ans",
+  "binary": "artifacts\\phase18\\sample_eval\\v21.exe",
+  "n": 1944,
+  "k": 1458,
+  "frames": 500,
+  "snr": 10.3,
+  "errors": 12753,
+  "bits": 729000,
+  "ber": 0.017493827160493827,
+  "score": 175711.51686311894,
+  "seconds": 8.083
+}
