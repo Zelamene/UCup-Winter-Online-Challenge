@@ -1,0 +1,134 @@
+[
+  {
+    "case": 1,
+    "seed": 911,
+    "frames": 300,
+    "k": 324,
+    "exe": "N1_p18_t4_N1_d1f00e6a3ec4",
+    "cache": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\cpp\\hards_N1_s911_f300_b10e0233de0b9bf1.npz",
+    "positions": [
+      0,
+      2,
+      54,
+      48,
+      72,
+      22
+    ],
+    "errors_per_trajectory": {
+      "0": 3901,
+      "1": 3960,
+      "2": 4250,
+      "3": 5329,
+      "4": 4842,
+      "5": 4453
+    },
+    "realized_errors": 3271,
+    "oracle_errors": 2709,
+    "recoverable_errors": 562,
+    "realized_ber": 0.0336522633744856,
+    "oracle_ber": 0.027870370370370372,
+    "realized_score": 147298.5720801293,
+    "oracle_score": 155485.72598931062,
+    "oracle_minus_realized_score": 8187.153909181332,
+    "frames_where_oracle_better": 103
+  },
+  {
+    "case": 4,
+    "seed": 911,
+    "frames": 300,
+    "k": 648,
+    "exe": "N4_p18_t4_N4_2fd62ae677ae",
+    "cache": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\cpp\\hards_N4_s911_f300_1300f12d5a2e43e3.npz",
+    "positions": [
+      0,
+      70,
+      94,
+      20,
+      84,
+      114
+    ],
+    "errors_per_trajectory": {
+      "0": 6193,
+      "1": 8671,
+      "2": 8604,
+      "3": 7424,
+      "4": 7266,
+      "5": 7604
+    },
+    "realized_errors": 5416,
+    "oracle_errors": 4441,
+    "recoverable_errors": 975,
+    "realized_ber": 0.02786008230452675,
+    "oracle_ber": 0.022844650205761315,
+    "realized_score": 155501.7604913168,
+    "oracle_score": 164121.54874165799,
+    "oracle_minus_realized_score": 8619.788250341197,
+    "frames_where_oracle_better": 109
+  },
+  {
+    "case": 7,
+    "seed": 911,
+    "frames": 300,
+    "k": 972,
+    "exe": "N7_t4_N7_4c750a86a2e8",
+    "cache": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\cpp\\hards_N7_s911_f300_c73a17f31a8b9c09.npz",
+    "positions": [
+      0,
+      2,
+      4,
+      40,
+      114,
+      72
+    ],
+    "errors_per_trajectory": {
+      "0": 7767,
+      "1": 8002,
+      "2": 7666,
+      "3": 9431,
+      "4": 11439,
+      "5": 9870
+    },
+    "realized_errors": 6258,
+    "oracle_errors": 5567,
+    "recoverable_errors": 691,
+    "realized_ber": 0.021460905349794238,
+    "oracle_ber": 0.01909122085048011,
+    "realized_score": 166835.19608357624,
+    "oracle_score": 171916.62983389985,
+    "oracle_minus_realized_score": 5081.433750323602,
+    "frames_where_oracle_better": 100
+  },
+  {
+    "case": 10,
+    "seed": 911,
+    "frames": 200,
+    "k": 1944,
+    "exe": "N10_t4_N10_9ec970bb0e86",
+    "cache": "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase17\\cpp\\hards_N10_s911_f200_d8e5deb0bc9ea323.npz",
+    "positions": [
+      0,
+      2,
+      48,
+      4,
+      56,
+      58
+    ],
+    "errors_per_trajectory": {
+      "0": 6433,
+      "1": 6520,
+      "2": 9060,
+      "3": 8019,
+      "4": 8656,
+      "5": 13075
+    },
+    "realized_errors": 5256,
+    "oracle_errors": 4716,
+    "recoverable_errors": 540,
+    "realized_ber": 0.013518518518518518,
+    "oracle_ber": 0.012129629629629629,
+    "realized_score": 186907.08997025128,
+    "oracle_score": 191615.24598311854,
+    "oracle_minus_realized_score": 4708.156012867257,
+    "frames_where_oracle_better": 67
+  }
+]

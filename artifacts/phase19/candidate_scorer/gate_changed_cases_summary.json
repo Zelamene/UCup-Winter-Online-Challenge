@@ -1,0 +1,146 @@
+[
+  {
+    "seed": 2024,
+    "case": 1,
+    "changed": true,
+    "gain": -414.47726299855276,
+    "gain_ci_95": [
+      -1000.8388788511336,
+      218.6170852138886
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 2024,
+    "case": 4,
+    "changed": true,
+    "gain": -1243.4457883875584,
+    "gain_ci_95": [
+      -1955.4192501311118,
+      -563.0459934021634
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 2024,
+    "case": 7,
+    "changed": true,
+    "gain": -952.2158210088382,
+    "gain_ci_95": [
+      -1765.6570918234327,
+      -75.41823789906998
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 2024,
+    "case": 10,
+    "changed": true,
+    "gain": -966.7643190901726,
+    "gain_ci_95": [
+      -1599.9328775129106,
+      -390.63719380470576
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 31337,
+    "case": 1,
+    "changed": true,
+    "gain": -159.48318636990734,
+    "gain_ci_95": [
+      -869.6214658502352,
+      546.5392813797937
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 31337,
+    "case": 4,
+    "changed": true,
+    "gain": -1348.6151452166378,
+    "gain_ci_95": [
+      -2146.196048938365,
+      -558.8287175018152
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 31337,
+    "case": 7,
+    "changed": true,
+    "gain": -506.32976549642626,
+    "gain_ci_95": [
+      -1198.553982497268,
+      158.42408563049247
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 31337,
+    "case": 10,
+    "changed": true,
+    "gain": -1350.9737869646342,
+    "gain_ci_95": [
+      -2078.7145554714652,
+      -664.206434402585
+    ],
+    "gate_passed": false,
+    "source": "gate_seed2024_31337.json"
+  },
+  {
+    "seed": 6060,
+    "case": 1,
+    "changed": true,
+    "gain": -715.9986414044397,
+    "gain_ci_95": [
+      -2215.532283710419,
+      661.0235326170339
+    ],
+    "gate_passed": false,
+    "source": "gate_seed6060.json"
+  },
+  {
+    "seed": 6060,
+    "case": 4,
+    "changed": true,
+    "gain": -696.9134667962207,
+    "gain_ci_95": [
+      -2206.8896928395066,
+      696.3777444893079
+    ],
+    "gate_passed": false,
+    "source": "gate_seed6060.json"
+  },
+  {
+    "seed": 6060,
+    "case": 7,
+    "changed": true,
+    "gain": -1845.1988579527533,
+    "gain_ci_95": [
+      -3161.837564398841,
+      -773.6868024376897
+    ],
+    "gate_passed": false,
+    "source": "gate_seed6060.json"
+  },
+  {
+    "seed": 6060,
+    "case": 10,
+    "changed": true,
+    "gain": -830.6993657689891,
+    "gain_ci_95": [
+      -1770.6078085113338,
+      116.12397123563127
+    ],
+    "gate_passed": false,
+    "source": "gate_seed6060.json"
+  }
+]

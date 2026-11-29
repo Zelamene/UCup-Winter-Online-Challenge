@@ -9,3 +9,6 @@ artifacts/build/
 # throwaway judge-format inputs/outputs from binary validators
 artifacts/phase12_v16_bin_work_*/
 artifacts/phase12_v16_fresh_work/
+# phase-19 raw candidate dumps are regenerable and large
+artifacts/phase19/candidate_scorer/dumps/*.bin
+artifacts/phase19/candidate_scorer/dumps/*.npz
