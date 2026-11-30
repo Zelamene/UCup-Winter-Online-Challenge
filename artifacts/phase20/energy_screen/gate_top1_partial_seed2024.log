@@ -1,0 +1,15 @@
+# Partial output from terminated 5,000-frame gate (seed 2024 only)
+# Command:
+# python tools/phase18_v20_gate.py --base-binary artifacts/phase18/final_v21/phase17_checks/candidate.exe --candidate-binary artifacts/phase20/energy_screen/candidate_top1.exe --changed-cases 1 4 7 10 --seeds 2024 31337 6060 --frames 5000 --min-gain 1000 --bootstrap-resamples 1000 --output artifacts/phase20/energy_screen/gate_top1_5000.json
+# Gate was terminated after ~10h because case 10 appeared stalled; final JSON was not written.
+
+seed 2024 case  1 changed:     +17.4 CI=[-564.0022390669358, 591.080490611321] (FAIL)
+seed 2024 case  2 same:      +0.0 CI=None (PASS)
+seed 2024 case  3 same:      +0.0 CI=None (PASS)
+seed 2024 case  4 changed:     +64.3 CI=[-630.7222171782676, 679.873270935723] (FAIL)
+seed 2024 case  5 same:      +0.0 CI=None (PASS)
+seed 2024 case  6 same:      +0.0 CI=None (PASS)
+seed 2024 case  7 changed:    -938.7 CI=[-1522.9483737835203, -356.50264493875886] (FAIL)
+seed 2024 case  8 same:      +0.0 CI=None (PASS)
+seed 2024 case  9 same:      +0.0 CI=None (PASS)
+seed 2024 case 10 changed:   -2815.4 CI=[-3383.669111968139, -2216.424048959492] (FAIL)
