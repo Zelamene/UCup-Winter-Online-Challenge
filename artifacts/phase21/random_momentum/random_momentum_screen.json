@@ -1,0 +1,692 @@
+{
+  "seeds": [
+    2024,
+    31337
+  ],
+  "frames": 1000,
+  "kill_rule": "< +1500 on both training seeds => stop (per case)",
+  "results": [
+    {
+      "name": "all_y0_0.01",
+      "scales": [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "seed_base": 91001,
+      "case7": [
+        {
+          "gain": -716.1120052739861,
+          "ci95": [
+            -1821.5052579721435,
+            497.4727392718813
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22380,
+          "seed": 2024
+        },
+        {
+          "gain": 644.5471655657166,
+          "ci95": [
+            -741.1373293556971,
+            2170.363306290218
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23609,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -716.1120052739861,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 1502.2453163701284,
+          "ci95": [
+            99.93863303215697,
+            2768.4195317541344
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 28924,
+          "seed": 2024
+        },
+        {
+          "gain": -2085.7557843367977,
+          "ci95": [
+            -3666.423597645524,
+            -507.8207575198023
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 28790,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -2085.7557843367977,
+      "pass_kill_case10": false,
+      "elapsed_s": 3641.495485305786,
+      "pass_kill_either": false
+    },
+    {
+      "name": "all_y0_0.03",
+      "scales": [
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "seed_base": 91001,
+      "case7": [
+        {
+          "gain": 336.6794276085566,
+          "ci95": [
+            -1162.03406413118,
+            1731.3282391929263
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 21844,
+          "seed": 2024
+        },
+        {
+          "gain": 201.64714239205932,
+          "ci95": [
+            -1153.7333349596186,
+            1498.5826107273451
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23851,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": 201.64714239205932,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 1529.2807683040737,
+          "ci95": [
+            19.283067346081953,
+            3155.169398483458
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 28906,
+          "seed": 2024
+        },
+        {
+          "gain": -1180.3394861122943,
+          "ci95": [
+            -2732.3197119591728,
+            339.5931492038806
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 28196,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -1180.3394861122943,
+      "pass_kill_case10": false,
+      "elapsed_s": 3594.3550896644592,
+      "pass_kill_either": false
+    },
+    {
+      "name": "all_y0_0.1",
+      "scales": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "seed_base": 91001,
+      "case7": [
+        {
+          "gain": -11.835249614145141,
+          "ci95": [
+            -1707.0211364171155,
+            1730.2833778600645
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22020,
+          "seed": 2024
+        },
+        {
+          "gain": -411.2804531325237,
+          "ci95": [
+            -1928.0754226472018,
+            1011.4354058764015
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 24190,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -411.2804531325237,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 678.2791507075599,
+          "ci95": [
+            -1061.271216562885,
+            2350.9466740680314
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29478,
+          "seed": 2024
+        },
+        {
+          "gain": -925.4484365783574,
+          "ci95": [
+            -2507.3391024968123,
+            685.8000884738162
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 28031,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -925.4484365783574,
+      "pass_kill_case10": false,
+      "elapsed_s": 4652.038165092468,
+      "pass_kill_either": false
+    },
+    {
+      "name": "all_y0_0.3",
+      "scales": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "seed_base": 91001,
+      "case7": [
+        {
+          "gain": 223.50169539568014,
+          "ci95": [
+            -1768.849722526443,
+            2156.4309056053357
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 21901,
+          "seed": 2024
+        },
+        {
+          "gain": 16.314934292371618,
+          "ci95": [
+            -1645.5487801851982,
+            1790.9867078408133
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23953,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": 16.314934292371618,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 715.1268631132843,
+          "ci95": [
+            -1195.7774190773991,
+            2556.6988323061614
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29453,
+          "seed": 2024
+        },
+        {
+          "gain": -661.2593232981453,
+          "ci95": [
+            -2548.6621750356353,
+            1450.5893676636783
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27861,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -661.2593232981453,
+      "pass_kill_case10": false,
+      "elapsed_s": 3363.011130332947,
+      "pass_kill_either": false
+    },
+    {
+      "name": "all_y0_1",
+      "scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seed_base": 91001,
+      "case7": [
+        {
+          "gain": -5473.697251395119,
+          "ci95": [
+            -7769.149659956645,
+            -3398.795974697701
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 24971,
+          "seed": 2024
+        },
+        {
+          "gain": -4909.7608841384645,
+          "ci95": [
+            -6954.358569352938,
+            -2955.903631688077
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 26830,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -5473.697251395119,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": -11420.435530872463,
+          "ci95": [
+            -13789.832964328798,
+            -9172.46024476567
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 38948,
+          "seed": 2024
+        },
+        {
+          "gain": -13356.916492783726,
+          "ci95": [
+            -15850.882670804287,
+            -11091.446682405664
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 37321,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -13356.916492783726,
+      "pass_kill_case10": false,
+      "elapsed_s": 3611.911777496338,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot0_y0_0.1",
+      "scales": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_base": 92001,
+      "case7": [
+        {
+          "gain": 152.1726892226725,
+          "ci95": [
+            -779.8381514539782,
+            1187.578299346705
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 21937,
+          "seed": 2024
+        },
+        {
+          "gain": -207.93089291473734,
+          "ci95": [
+            -1115.960913490435,
+            785.1950276082374
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 24077,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -207.93089291473734,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 901.3166845962114,
+          "ci95": [
+            -168.82979299764116,
+            2055.596735095107
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29327,
+          "seed": 2024
+        },
+        {
+          "gain": -981.1887606353266,
+          "ci95": [
+            -1987.5267288350121,
+            5.025416022609683
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 28067,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -981.1887606353266,
+      "pass_kill_case10": false,
+      "elapsed_s": 604.1624865531921,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot1_y0_0.1",
+      "scales": [
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_base": 92002,
+      "case7": [
+        {
+          "gain": -433.8171645361872,
+          "ci95": [
+            -1438.291133329719,
+            531.7159151749489
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22235,
+          "seed": 2024
+        },
+        {
+          "gain": -48.90806135695311,
+          "ci95": [
+            -1051.2499658276042,
+            879.9156136950311
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23989,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -433.8171645361872,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": -759.1648197132745,
+          "ci95": [
+            -2105.131105498023,
+            429.6945588109599
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 30470,
+          "seed": 2024
+        },
+        {
+          "gain": -178.4785173542332,
+          "ci95": [
+            -1253.8135135506686,
+            837.9588354642618
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27553,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -759.1648197132745,
+      "pass_kill_case10": false,
+      "elapsed_s": 616.8107316493988,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot2_y0_0.1",
+      "scales": [
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_base": 92003,
+      "case7": [
+        {
+          "gain": -92.62324849210563,
+          "ci95": [
+            -997.6487912143318,
+            868.6371271614211
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22061,
+          "seed": 2024
+        },
+        {
+          "gain": 194.36429356093868,
+          "ci95": [
+            -558.5454979672788,
+            989.3223239368226
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23855,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -92.62324849210563,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": -57.979380068951286,
+          "ci95": [
+            -507.50125899821285,
+            328.0446336332481
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29982,
+          "seed": 2024
+        },
+        {
+          "gain": 206.24068949808134,
+          "ci95": [
+            -101.88456381104987,
+            528.2614307791446
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27310,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -57.979380068951286,
+      "pass_kill_case10": false,
+      "elapsed_s": 622.966078042984,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot3_y0_0.1",
+      "scales": [
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0
+      ],
+      "seed_base": 92004,
+      "case7": [
+        {
+          "gain": -104.43328705031308,
+          "ci95": [
+            -415.54111243270745,
+            205.19583286745544
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22067,
+          "seed": 2024
+        },
+        {
+          "gain": 227.14673525112448,
+          "ci95": [
+            -300.5089619116261,
+            754.6084808052655
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23837,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -104.43328705031308,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 999.1641889674647,
+          "ci95": [
+            209.4135826030193,
+            1806.5323062171235
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29261,
+          "seed": 2024
+        },
+        {
+          "gain": -792.0006917209539,
+          "ci95": [
+            -1918.4825836901523,
+            372.3265396382288
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27945,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -792.0006917209539,
+      "pass_kill_case10": false,
+      "elapsed_s": 612.3869786262512,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot4_y0_0.1",
+      "scales": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seed_base": 92005,
+      "case7": [
+        {
+          "gain": -218.43172302716994,
+          "ci95": [
+            -497.2887464538013,
+            -5.8444082980648115
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22125,
+          "seed": 2024
+        },
+        {
+          "gain": -234.97906679887092,
+          "ci95": [
+            -580.1092467661226,
+            91.9479403258941
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 24092,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -234.97906679887092,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 188.9693467328034,
+          "ci95": [
+            -190.41450514545505,
+            623.3987116434632
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29812,
+          "seed": 2024
+        },
+        {
+          "gain": -154.8288562860689,
+          "ci95": [
+            -530.3763945592851,
+            194.3179437241065
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27538,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": -154.8288562860689,
+      "pass_kill_case10": false,
+      "elapsed_s": 612.4307601451874,
+      "pass_kill_either": false
+    },
+    {
+      "name": "slot5_y0_0.1",
+      "scales": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1
+      ],
+      "seed_base": 92006,
+      "case7": [
+        {
+          "gain": -472.863647894992,
+          "ci95": [
+            -1037.4161741704454,
+            38.29375850277202
+          ],
+          "baseline_errors": 22014,
+          "candidate_errors": 22255,
+          "seed": 2024
+        },
+        {
+          "gain": -30.800385898532113,
+          "ci95": [
+            -426.39603106360664,
+            359.1297812419644
+          ],
+          "baseline_errors": 23962,
+          "candidate_errors": 23979,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case7": -472.863647894992,
+      "pass_kill_case7": false,
+      "case10": [
+        {
+          "gain": 23.213442493142793,
+          "ci95": [
+            -130.7203905098926,
+            189.16339346346052
+          ],
+          "baseline_errors": 29942,
+          "candidate_errors": 29926,
+          "seed": 2024
+        },
+        {
+          "gain": 69.6949496853922,
+          "ci95": [
+            -97.51957049491611,
+            242.86978110730846
+          ],
+          "baseline_errors": 27440,
+          "candidate_errors": 27396,
+          "seed": 31337
+        }
+      ],
+      "min_gain_case10": 23.213442493142793,
+      "pass_kill_case10": false,
+      "elapsed_s": 612.7300045490265,
+      "pass_kill_either": false
+    }
+  ]
+}

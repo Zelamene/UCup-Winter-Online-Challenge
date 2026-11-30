@@ -548,6 +548,23 @@ Stage B at `N=648, R=3/4` found only `+386` of train gain and did not beat flat 
 
 v14 was submitted with explicit authorization and accepted at `1,847,842`. It was the base for v15.
 
+## Post-v21 negative screens
+
+Three post-v21 experiments were rejected locally; none changed the submitted
+decoder.  Phase 19 tried a stronger candidate scorer over the existing six
+v21 trajectories.  An oracle over the same six had `4,355–10,025` points of
+headroom, but every changed-case candidate lost to v21 under paired gates
+(`artifacts/phase19/`).  Phase 20 used a label-free exact-energy screen to
+search for trajectory diversity.  It found large energy gains, but the
+5,000-frame seed-`2024` gate was decisively negative on cases `7` and `10`
+(`-938.7` and `-2815.4`), so the top one-swap candidate was rejected
+(`artifacts/phase20/energy_screen/README.md`).  Phase 21 tested random initial
+momentum directly on cases `7` and `10` with `1,000`-frame BER gates on seeds
+`2024` and `31337`.  All 11 variants failed the `+1.5k` both-seed rule; best
+minimum gains were only `+201.6` and `+23.2`
+(`artifacts/phase21/random_momentum/README.md`).  No C++ implementation, v22
+gate, or judge submission followed from these experiments.
+
 ## Stop condition
 
 Do not submit a structural candidate until it clears the real-bench gate on the v15 base, including fresh-seed checks and, for a changed case 9, a public BER below the accepted v15 value `0.017493827`. Preserve accepted sources and archive each version separately. Submit only after explicit approval.
