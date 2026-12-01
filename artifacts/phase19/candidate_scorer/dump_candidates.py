@@ -112,6 +112,7 @@ def run_one(case: int, seed: int, frames: int) -> dict:
         mean_abs=mean_abs,
         sat_frac=sat_frac,
         hards=hards,
+        answers=answers.astype(np.int8),
         selected=selected.astype(np.int64),
         selected_errors=selected_errors,
         oracle_errors=oracle_errors,

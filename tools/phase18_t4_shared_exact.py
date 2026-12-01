@@ -73,13 +73,21 @@ def r_candidates(index: int) -> list[dict[str, Any]]:
     return candidates
 
 
+def kspin_clean(config: dict[str, Any]) -> dict[str, Any]:
+    cleaned = ce.clean_config(config)
+    # K-spin does not use parity_scale/lambd; exporter requires inert values.
+    cleaned["lambd"] = 1.0
+    cleaned["parity_scale"] = 1.0
+    return cleaned
+
+
 def variants(index: int) -> tuple[list[dict[str, Any]], list[int], str]:
     accepted, label = accepted_trajectories(index)
     raw: list[dict[str, Any]] = []
 
     def add(config: dict[str, Any], name: str, accepted_flag: int | None = None) -> None:
         for flag in (0, 1):
-            cleaned = ce.clean_config(config)
+            cleaned = kspin_clean(config)
             cleaned["select_unclipped"] = flag
             raw.append({
                 "name": name,
@@ -89,19 +97,19 @@ def variants(index: int) -> tuple[list[dict[str, Any]], list[int], str]:
             })
 
     for position, trajectory in enumerate(accepted):
-        cleaned = ce.clean_config(trajectory)
+        cleaned = kspin_clean(trajectory)
         add(cleaned, f"accepted_traj{position}", int(cleaned["select_unclipped"]))
     candidate_pool = (
         r_candidates(index) if index in R_TUNE_FILES else tt.t3_candidates(index)
     )
     for candidate in candidate_pool:
-        add(ce.clean_config(candidate), str(candidate["name"]))
+        add(kspin_clean(candidate), str(candidate["name"]))
 
     unique: list[dict[str, Any]] = []
     seen: set[str] = set()
     start: list[int] = []
     for item in raw:
-        config = ce.clean_config(item["config"])
+        config = kspin_clean(item["config"])
         config["select_unclipped"] = int(item["flag"])
         key = tt.config_key(config)
         if key in seen:
@@ -300,7 +308,7 @@ def main() -> None:
     exact = args.selection_metric == "shared_exact"
     tag = f"p18_t4_N{args.case}"
     registry = tt.Registry(args.case)
-    registry.configs = [ce.clean_config(accepted_trajectories(args.case)[0][0])]
+    registry.configs = [kspin_clean(accepted_trajectories(args.case)[0][0])]
     exe = tt.build_exe(args.case, registry, tag, args.selection_metric)
     cache = tt.EvalCache(exe, args.case)
     cache.selection_metric = args.selection_metric
