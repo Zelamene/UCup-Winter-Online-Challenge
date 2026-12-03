@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -22,8 +24,14 @@ if str(TOOLS_DIR) not in sys.path:
 
 import phase17_track_t as tt  # noqa: E402
 import phase17_cpp_eval as ce  # noqa: E402
+from baseline_cache import cache_path  # noqa: E402
+from binary_io import read_hard  # noqa: E402
+from real_bench import build_case  # noqa: E402
 
 V20_CONFIGS = tt.ROOT / "artifacts" / "phase17" / "v20_rt_configs.json"
+V21_MANIFEST = tt.ROOT / "submissions" / "v21" / "manifest.json"
+V21_SOURCE = tt.ROOT / "submissions" / "v21" / "submission.cpp"
+V21_REF_EXE = ce.WORK / "v21_reference.exe"
 OUT_DIR = tt.ARTIFACTS / "phase18_t4"
 R_TUNE_FILES: dict[int, tuple[str, ...]] = {
     5: ("r23_N1296_kspin_perbit_tune.json", "r23_N1296_kspin_joint_tune.json"),
@@ -33,17 +41,8 @@ R_TUNE_FILES: dict[int, tuple[str, ...]] = {
 
 
 def accepted_trajectories(index: int) -> tuple[list[dict[str, Any]], str]:
-    configs = json.loads(V20_CONFIGS.read_text(encoding="utf-8"))
-    key = str(index)
-    if key in configs:
-        trajectories = configs[key].get("trajectories")
-        if not isinstance(trajectories, list) or not trajectories:
-            raise ValueError(f"v20 case {index} has no trajectories")
-        return trajectories, f"accepted v20 case {index}"
-    trajectories = tt.case_info(index).get("trajectories")
-    if not isinstance(trajectories, list) or not trajectories:
-        raise ValueError(f"v19 case {index} has no trajectories")
-    return trajectories, f"accepted v19 case {index}"
+    trajectories = v21_accepted_trajectories(index)
+    return trajectories, f"accepted v21 case {index}"
 
 
 def r_candidates(index: int) -> list[dict[str, Any]]:
@@ -71,6 +70,55 @@ def r_candidates(index: int) -> list[dict[str, Any]]:
         for position, row in enumerate(tune.get("history", [])):
             add(row.get("config"), f"{stem}_h{position}")
     return candidates
+
+
+def _v21_manifest() -> dict[str, Any]:
+    return json.loads(V21_MANIFEST.read_text(encoding="utf-8"))
+
+
+def _v21_reference_exe() -> Path:
+    """Compile accepted v21 itself; do not use an untuned KSpin reference."""
+    if not V21_REF_EXE.exists() or V21_REF_EXE.stat().st_mtime < V21_SOURCE.stat().st_mtime:
+        ce.WORK.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [str(ce.COMPILER), "-std=c++17", "-O2", "-Wall", "-Wextra", "-pedantic",
+             str(V21_SOURCE), "-o", str(V21_REF_EXE)],
+            check=True,
+        )
+    return V21_REF_EXE
+
+
+def v21_accepted_trajectories(index: int) -> list[dict[str, Any]]:
+    cases = _v21_manifest()["cases"]
+    trajectories = cases[index - 1].get("trajectories")
+    if not isinstance(trajectories, list) or not trajectories:
+        raise ValueError(f"v21 case {index} has no trajectories")
+    return trajectories
+
+
+def v21_baseline_errors(index: int, seed: int, frames: int) -> np.ndarray:
+    """Per-frame information-bit errors from accepted v21 on identical frames.
+
+    This intentionally does not compare against an untuned K-spin ``base_spec``
+    or a stale v19-only cache.  It compiles ``submissions/v21/submission.cpp``
+    and reconstructs exactly the same sliced cached frames used for candidates.
+    """
+    case = _v21_manifest()["cases"][index - 1]
+    n, k, snr = int(case["n"]), int(case["k"]), float(case["snr"])
+    cached = int(np.load(cache_path(ce.V19_CACHE, n, k, seed)).size)
+    if not 1 <= frames <= cached:
+        raise ValueError(f"case {index} seed {seed}: requested {frames}, cached {cached}")
+    generated = build_case(
+        n, k, cached, snr, seed, noise_scale=1.001120, llr_sigma="nominal"
+    )
+    answers = np.asarray(generated["answers"][:frames, :k], dtype=np.int8)
+    input_path = ce.prepare_input(index, seed, frames, snr=snr)
+    with tempfile.TemporaryDirectory(prefix=f"p22_v21_ref_N{index}_s{seed}_") as tmp:
+        output_path = Path(tmp) / "decoded.txt"
+        with input_path.open("rb") as fin, output_path.open("wb") as fout:
+            subprocess.run([str(_v21_reference_exe())], stdin=fin, stdout=fout, check=True)
+        hard = read_hard(output_path, frames, n)
+    return np.count_nonzero(hard[:, :k] != answers, axis=1).astype(np.int64)
 
 
 def kspin_clean(config: dict[str, Any]) -> dict[str, Any]:
@@ -223,11 +271,14 @@ def gate(
             seed_rows.append({
                 "seed": int(seed), "frames": 1000, **report,
                 "v19": tt.v19_report(index, seed, errors[spec]),
+                "v21": tt.compare(
+                    errors[spec], v21_baseline_errors(index, seed, 1000), k
+                ),
             })
             print(
-                f"T4 case {index} K={len(selection)} s{seed}: vs accepted "
-                f"{report['gain']:+.1f} CI=[{report['gain_ci_95'][0]:+.1f},"
-                f"{report['gain_ci_95'][1]:+.1f}]",
+                f"T4 case {index} K={len(selection)} s{seed}: vs accepted v21 "
+                f"{seed_rows[-1]['v21']['gain']:+.1f} CI=[{seed_rows[-1]['v21']['gain_ci_95'][0]:+.1f},"
+                f"{seed_rows[-1]['v21']['gain_ci_95'][1]:+.1f}]",
                 flush=True,
             )
         errors = cache.errors(tt.FRESH_SEED, 300, spec)
@@ -236,16 +287,19 @@ def gate(
         fresh["seed"] = int(tt.FRESH_SEED)
         fresh["frames"] = 300
         fresh["v19"] = tt.v19_report(index, tt.FRESH_SEED, errors[spec])
+        fresh["v21"] = tt.compare(
+            errors[spec], v21_baseline_errors(index, tt.FRESH_SEED, 300), k
+        )
         print(
-            f"T4 case {index} K={len(selection)} s{tt.FRESH_SEED}: vs accepted "
-            f"{fresh['gain']:+.1f} CI=[{fresh['gain_ci_95'][0]:+.1f},"
-            f"{fresh['gain_ci_95'][1]:+.1f}]",
+            f"T4 case {index} K={len(selection)} s{tt.FRESH_SEED}: vs accepted v21 "
+            f"{fresh['v21']['gain']:+.1f} CI=[{fresh['v21']['gain_ci_95'][0]:+.1f},"
+            f"{fresh['v21']['gain_ci_95'][1]:+.1f}]",
             flush=True,
         )
         passed = all(
-            row["gain"] >= min_gain and row["gain_ci_95"][0] > 0.0
+            row["v21"]["gain"] >= min_gain and row["v21"]["gain_ci_95"][0] > 0.0
             for row in seed_rows
-        ) and fresh["gain"] > 0.0 and fresh["gain_ci_95"][0] > 0.0
+        ) and fresh["v21"]["gain"] > 0.0 and fresh["v21"]["gain_ci_95"][0] > 0.0
         rows.append({
             "trajectory_count": len(selection),
             "selected": [item["name"] for item in chosen],
@@ -262,20 +316,20 @@ def gate(
     finalist = max(
         eligible,
         key=lambda row: (
-            min(item["gain"] for item in row["gate_seeds"]),
-            sum(item["gain"] for item in row["gate_seeds"]),
-            row["fresh_seed"]["gain"],
+            min(item["v21"]["gain"] for item in row["gate_seeds"]),
+            sum(item["v21"]["gain"] for item in row["gate_seeds"]),
+            row["fresh_seed"]["v21"]["gain"],
             row["trajectory_count"],
         ),
     ) if eligible else None
     return {
         "case": index,
-        "baseline": "accepted decoder",
+        "baseline": "accepted v21 (submissions/v21/submission.cpp)",
         "selection_metric": getattr(cache, "selection_metric", "legacy"),
         "training_seed": tt.TRAIN_SEED,
         "training_frames": tt.training_frames(index),
         "gate_rule": (
-            f">= {min_gain:+.0f} vs accepted on 2024/31337 at 1000 frames "
+            f">= {min_gain:+.0f} vs accepted v21 on 2024/31337 at 1000 frames "
             "with 1000-resample CI low > 0, positive gain and CI low on 6060/300"
         ),
         "base_spec": base_spec,
@@ -337,7 +391,7 @@ def main() -> None:
     else:
         print(
             f"Saved {out}: finalist K={finalist['trajectory_count']} "
-            f"gains {[row['gain'] for row in finalist['gate_seeds']]}",
+            f"gains {[row['v21']['gain'] for row in finalist['gate_seeds']]}",
             flush=True,
         )
 

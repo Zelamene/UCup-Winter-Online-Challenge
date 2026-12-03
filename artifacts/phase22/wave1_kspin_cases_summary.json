@@ -1,0 +1,12 @@
+{
+  "cases": [
+    5,
+    8,
+    11
+  ],
+  "outputs": [
+    "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase22\\case5_kspin_wide_pool_result.json",
+    "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase22\\case8_kspin_wide_pool_result.json",
+    "C:\\Users\\shazi\\.local\\share\\opencode\\worktree\\bd12e4\\phase12-tap-tuning\\artifacts\\phase22\\case11_kspin_wide_pool_result.json"
+  ]
+}

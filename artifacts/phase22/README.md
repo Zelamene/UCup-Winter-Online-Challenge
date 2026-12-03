@@ -70,12 +70,46 @@ consensus/selection combiners on already-saved candidates.  No C++/v22 work is
 started from Phase 22; no judge submission is made.  The remaining opportunity
 is better trajectory diversity, not better voting among the current six.
 
+## Wave 1 additions
+
+- **Case 2 K-spin:** `case2_wave1_kspin.json`, cached 48-variant pool
+  `case2_wide_pool_seed911.npz`; pure K-spin K=2..6 `any_pass=false`.
+- **Case 2 Bsb:** `case2_bsb_wide_pool.json`, Bsb pool 32; `any_pass=false`.
+- **Case 5/8/11 K-spin wide pools:** `case{5,8,11}_kspin_wide_pool_result.json`,
+  pool size `58`, cached per-trajectory seed-911 results; `any_pass=false`.
+- **R=3/4 Bsb portfolios:** `case{2,3,6}_bsb_wide_pool.json`,
+  `any_pass=false`.  `case9`/`case12` pools are cached in `*_configs.json`, but
+  the long `N=3888` run timed out before finalists were written.
+- Gate baseline is accepted v21 `submissions/v21/submission.cpp`, not untuned
+  K-spin `base_spec` or v19-only cache.
+
+## Wave 2 additions
+
+`tools/bsb_vectorized.py` adds compliant QAIA-only optional nonlinearities on
+K-spin: inner `power`/`tanh` spin shaping inside check products, outer
+`tanh` saturation, scalar `momentum_gamma`, `g(t)` ramp, `pump_power`, `tau_cls`,
+`xi_cls`, and one deterministic mid-run perturbation inside the same trajectory.
+No BP, no per-edge state, no extra trajectory, 50-step cap preserved.
+
+`artifacts/phase22/wave2_case4_prototype.py` prototypes Case 4.  The first
+`1,000`-frame screen on seeds `2024`/`31337` was not completed within `12h`;
+partial results were strongly negative (`inner_power_0.3`, `inner_tanh_*`,
+etc.) and no `wave2_case4_prototype.json` was written.
+
+## Wave 3 additions
+
+`tools/export_submission_cpp_v3.py` adds `(n, k, rw, snr_bucket)` dispatch.
+`rw` is computed from `cols.size()/m`; `snr_bucket` is half-dB
+`floor(snr*2+0.5)`.  rw=7 nominal v21 remains byte-identical; tuned branches
+can match `rw`, `snr_bucket`, or wildcard `snr_bucket=-1`.  `publish_20261125`
+can use the same fields for insurance matching; no rw!=7 tuned branches are
+submitted here.
+
 ## Parallel tracks
 
 - Case 2 wide pool: `case2_wide_pool.json` plus
   `case2_wide_pool_seed911.npz`, `48` unique K-spin variants cached on seed
   `911`, ready for a greedy shared-exact search.
-- Case 6 K-spin pilot: `case6_kspin_tuning.json`, `gate_passed=true`, K=6;
-  s2024/s31337/s6060 gains `+6043.0`, `+6187.0`, `+5502.4`, all CI lower
-  bounds positive.  This is separate from Phase 22 `any_pass=false`; K=5 had
-  the same result and no C++/v22 conversion is made here.
+- Case 6 K-spin pilot: `case6_kspin_tuning.json`.  Step-0 baseline fix means
+  comparison is against accepted v21, not untuned K-spin `base_spec`; `gate_passed=false`.
+  The K-spin portfolio beats untuned K-spin but not v21 Bsb on case 6.

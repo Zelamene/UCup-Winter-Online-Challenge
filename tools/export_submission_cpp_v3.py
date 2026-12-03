@@ -337,7 +337,10 @@ struct CaseConfig {
     Combine combine;
     Mode mode;
     int count;
-    const TrajectoryConfig* trajectories;__CASE_SELECTION_FIELDS__
+    const TrajectoryConfig* trajectories;
+    int rw;           // average row weight bucket; nominal QAIA-row codes use 7
+    int snr_bucket;   // half-dB bucket; -1 wildcard, nominal cases use bucket(snr)
+__CASE_SELECTION_FIELDS__
 };
 
 __ARRAYS__
@@ -985,16 +988,26 @@ int main() {
     static_cast<void>(unused);
 
     const CaseConfig* active = &FALLBACK;
+    const int avg_rw = m > 0 ? static_cast<int>(cols.size() / static_cast<size_t>(m)) : 7;
+    const int snr_bucket = static_cast<int>(std::floor(snr * 2.0 + 0.5));
     double best_diff = std::numeric_limits<double>::infinity();
+    bool have_dispatch_match = false;
     for (size_t index = 0; index < static_cast<size_t>(__COUNT__); ++index) {
         const CaseConfig& candidate = CASES[index];
-        if (candidate.n != n || candidate.k != k) {
+        if (candidate.n != n || candidate.k != k || candidate.rw != avg_rw) {
             continue;
         }
-        const double diff = std::fabs(candidate.snr - snr);
-        if (diff < best_diff) {
+        if (candidate.snr_bucket >= 0 && candidate.snr_bucket != snr_bucket) {
+            continue;
+        }
+        // (n, k, rw, snr_bucket) insurance dispatch.  Untuned rw=7 nominal
+        // cases keep the old nearest-SNR behavior; exact dispatch wins first.
+        const bool exact_bucket = candidate.snr_bucket == snr_bucket;
+        const double diff = std::fabs(candidate.snr - snr) + (exact_bucket ? 0.0 : 1e-6);
+        if ((!have_dispatch_match && candidate.snr_bucket < 0) || diff < best_diff) {
             best_diff = diff;
             active = &candidate;
+            have_dispatch_match = true;
         }
     }
 
@@ -1165,6 +1178,11 @@ def _class_values(value: object, label: str, *, positive: bool) -> list[float]:
     return result
 
 
+def snr_bucket_for(snr: float) -> int:
+    """Half-dB integer bucket for system-insurance dispatch."""
+    return int(math.floor(float(snr) * 2.0 + 0.5))
+
+
 def validate_case(case: object, label: str) -> dict:
     if not isinstance(case, dict):
         raise ValueError(f"{label}: case must be an object")
@@ -1280,10 +1298,16 @@ def validate_case(case: object, label: str) -> dict:
     if mode == "kspin" and (k % 2 != 0 or (n - k) <= 0):
         raise ValueError(f"{label}: kspin requires even K and positive M")
     snr = _finite(case.get("snr"), f"{label}: snr")
+    rw = int(case.get("rw", 7))
+    snr_bucket = int(case.get("snr_bucket", snr_bucket_for(snr)))
+    if snr_bucket < -1:
+        raise ValueError(f"{label}: snr_bucket must be >= -1, got {snr_bucket}")
     return {
         "n": n,
         "k": k,
         "snr": snr,
+        "rw": rw,
+        "snr_bucket": snr_bucket,
         "mode": mode,
         "combine": combine,
         "selection_metric": selection_metric,
@@ -1426,6 +1450,7 @@ def make_case_block(
     entry = (
         f"{{{case['n']}, {case['k']}, {_fmt(case['snr'])}, "
         f"{COMBINES[case['combine']]}, {MODES[case['mode']]}, {len(rows)}, {prefix}"
+        + f", {case['rw']}, {case['snr_bucket']}"
         + (f", {1 if shared_exact else 0}" if shared_exact_enabled else "")
         + "}"
     )

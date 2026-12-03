@@ -15,6 +15,18 @@ EPS = 1e-12
 SCORE_SCALE = 100_000.0
 
 
+def _spin_shape(x: np.ndarray, mode: str = "linear", param: float = 1.0) -> np.ndarray:
+    """Shape soft spins inside check products; no per-edge state is added."""
+    if mode == "linear":
+        return x
+    if mode == "power":
+        return np.sign(x) * np.abs(x) ** float(param)
+    if mode == "tanh":
+        alpha = float(param)
+        return np.tanh(alpha * x) / math.tanh(alpha)
+    raise ValueError(f"unknown spin_shape {mode!r}")
+
+
 def amplitude_pair_spins(
     first: np.ndarray,
     second: np.ndarray,
@@ -135,12 +147,31 @@ class BatchedBSB:
         joint_pairs: int = 0,
         pair_gamma: float = 0.0,
         pair_tables: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None,
-        g: float = 1.0,
+        g: Union[float, Sequence[float], np.ndarray] = 1.0,
         clip: float = 1e30,
         select_unclipped: int = 0,
         debug_finite: bool = False,
+        spin_shape: str = "linear",
+        spin_shape_param: float = 1.0,
+        check_saturation_kappa: float = 0.0,
+        momentum_gamma: float = 1.0,
+        midrun_perturbation: int = 0,
+        midrun_step: int = 25,
+        midrun_threshold: float = 0.3,
+        midrun_pull: float = 1.0,
+        pump_power: float = 1.0,
+        tau_cls: Sequence[float] | np.ndarray | None = None,
+        xi_cls: Sequence[float] | np.ndarray | None = None,
     ) -> np.ndarray:
-        """Run K-spin bSB and return full N-bit hard codewords of shape (B, N)."""
+        """Run K-spin bSB and return full N-bit hard codewords of shape (B, N).
+
+        Optional nonlinearities are QAIA-internal and preserve only per-spin
+        state: ``spin_shape`` shapes x_i inside check products,
+        ``check_saturation_kappa`` saturates excluded check products, and
+        ``momentum_gamma`` damps y_i.  ``midrun_perturbation`` applies one
+        deterministic pull/reset at a fixed step inside the same trajectory;
+        it is not a new initial guess.  No per-edge variables are added.
+        """
         rates = np.asarray(llr, dtype=np.float64)
         b, n_bits = rates.shape
         if n_bits != self.n:
@@ -176,16 +207,27 @@ class BatchedBSB:
             partner_index = None
 
         clip_value = float(clip)
+        parity_llr = rates[:, k:k + self.m].copy()
         if not math.isfinite(clip_value):
-            weights = rates[:, k:k + self.m].copy()
+            parity_unclipped = parity_llr
+            clip_value = None
         else:
             if clip_value <= 0.0:
                 raise ValueError("clip must be positive")
-            weights = float(g) * clip_value * np.tanh(
-                rates[:, k:k + self.m] / clip_value
-            )
-        if not np.all(np.isfinite(weights)):
-            raise ValueError("parity weights contain non-finite values")
+            parity_unclipped = clip_value * np.tanh(parity_llr / clip_value)
+        g_is_seq = isinstance(g, (list, tuple, np.ndarray))
+        if g_is_seq:
+            g_seq = np.asarray(g, dtype=np.float64)
+            if g_seq.ndim != 1 or len(g_seq) != steps:
+                raise ValueError(f"g schedule has {g_seq.size} values, expected {steps}")
+        else:
+            g_scalar = float(g)
+
+        def weights_at(step: int) -> np.ndarray:
+            g_val = float(g_seq[step]) if g_is_seq else g_scalar
+            if clip_value is None:
+                return g_val * parity_unclipped
+            return g_val * parity_unclipped
 
         xi_is_seq = isinstance(xi, (list, tuple, np.ndarray))
         delta_is_seq = isinstance(delta, (list, tuple, np.ndarray))
@@ -202,12 +244,30 @@ class BatchedBSB:
             if beta.ndim != 1 or len(beta) != steps:
                 raise ValueError(f"beta schedule has {beta.size} values, expected {steps}")
 
+        def class_multipliers(values: Sequence[float] | np.ndarray | None, name: str, size: int) -> np.ndarray | None:
+            if values is None:
+                return None
+            mult = np.asarray(values, dtype=np.float64)
+            if mult.shape != (2,) or not np.all(np.isfinite(mult)):
+                raise ValueError(f"{name} must be two finite class multipliers")
+            site = np.empty(size, dtype=np.float64)
+            site[0::2] = mult[0]
+            site[1::2] = mult[1]
+            return site
+
+        tau_mult = class_multipliers(tau_cls, "tau_cls", k)
+        xi_mult = class_multipliers(xi_cls, "xi_cls", k)
         init_tau = float(tau[0]) if isinstance(tau, (list, tuple, np.ndarray)) else float(tau)
-        x = np.tanh(rates[:, :k] / init_tau).astype(np.float64, copy=True)
+        if tau_mult is None:
+            init_tau_site = np.full(k, init_tau, dtype=np.float64)
+        else:
+            init_tau_site = init_tau * tau_mult
+        x = np.tanh(rates[:, :k] / init_tau_site).astype(np.float64, copy=True)
+        initial_x = x.copy()
         y = np.zeros_like(x)
         pref = np.ones((b, self.m, degree + 1), dtype=np.float64)
         suff = np.ones((b, self.m, degree + 1), dtype=np.float64)
-        if beta_is_seq or float(beta) != 0.0:
+        if beta_is_seq or (not beta_is_seq and float(beta) != 0.0):
             pp = np.ones((b, self.m, degree + 1), dtype=np.float64)
             qp = np.zeros((b, self.m, degree + 1), dtype=np.float64)
             ps = np.ones((b, self.m, degree + 1), dtype=np.float64)
@@ -231,10 +291,13 @@ class BatchedBSB:
             else:
                 field = channel_linear
 
-            gathered = soft[:, cols]
+            gathered = _spin_shape(soft[:, cols], spin_shape, spin_shape_param)
             pref[:, :, 1:] = np.cumprod(gathered, axis=2)
             suff[:, :, :-1] = np.cumprod(gathered[:, :, ::-1], axis=2)[:, :, ::-1]
             excluded = pref[:, :, :degree] * suff[:, :, 1:]
+            if check_saturation_kappa > 0.0:
+                excluded = np.tanh(check_saturation_kappa * excluded) / math.tanh(check_saturation_kappa)
+            weights = weights_at(step)
             weighted = (weights[:, :, None] * excluded).reshape(b, -1) @ scatter
 
             beta_val = float(beta[step]) if beta_is_seq else float(beta)
@@ -263,14 +326,22 @@ class BatchedBSB:
             delta_val = float(delta[step]) if delta_is_seq else float(delta)
             dt_val = float(dt[step]) if dt_is_seq else float(dt)
             schedule = step / (steps - 1) if steps > 1 else 0.0
+            schedule = schedule ** float(pump_power) if schedule > 0.0 else schedule
             pump = -(delta_val - schedule) * x
-            y = y + dt_val * (pump + xi_val * force)
+            xi_force = xi_val * force if xi_mult is None else (xi_val * xi_mult) * force
+            y = momentum_gamma * y + dt_val * (pump + xi_force)
             x_new = x + dt_val * y
             clipped = np.abs(x_new) > 1.0
             if np.any(clipped):
                 x_new[clipped] = np.where(x_new[clipped] >= 0.0, 1.0, -1.0)
                 y[clipped] = 0.0
             x = x_new
+            if midrun_perturbation and step == int(midrun_step):
+                uncertain = np.abs(x) < float(midrun_threshold)
+                if np.any(uncertain):
+                    pull = float(midrun_pull)
+                    x[uncertain] = (1.0 - pull) * x[uncertain] + pull * initial_x[uncertain]
+                    y[uncertain] = 0.0
             self._last_kspin_force = force.copy()
             if debug_finite and not (
                 np.all(np.isfinite(x)) and np.all(np.isfinite(y)) and np.all(np.isfinite(force))
